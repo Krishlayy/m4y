@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+:root {
+  /* Brand & Accent */
+  --color-brand: #c2410c;
+  --color-brand-hover: #9a3412;
+  --color-brand-subtle: #fff4eb;
+  --color-brand-border: #fed7aa;
+
+  /* Savings & Verification */
+  --color-savings: #15803d;
+  --color-savings-hover: #166534;
+  --color-savings-bg: #f0fdf4;
+  --color-savings-border: #bbf7d0;
+
+  /* Expired / Error */
+  --color-expired: #b91c1c;
+  --color-expired-bg: #fef2f2;
+  --color-expired-border: #fecaca;
+
+  /* Neutral Canvas & Text (WCAG AA >= 4.5:1) */
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f3ef;
+  --color-border: #e6dfd6;
+  --color-border-strong: #d4c8ba;
+  --color-text: #1c1917;
+  --color-text-secondary: #44403c;
+  --color-text-muted: #57534e;
+
+  /* Consistent Scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
+  --container-max: 1200px;
+
+  /* Legacy alias parity */
+  --bg-canvas: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-subtle: var(--color-brand-subtle);
+  --border-hairline: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --ink-primary: var(--color-text);
+  --ink-secondary: var(--color-text-secondary);
+  --ink-muted: var(--color-text-muted);
+  --accent-saffron: var(--color-brand);
+  --accent-amber: #b45309;
+  --accent-pine: var(--color-savings);
+  --accent-crimson: var(--color-expired);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family:
+      'Inter', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system,
+      BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Motion ---- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes blob-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -24px, 0) scale(1.12); }
+}
+@keyframes shimmer-sweep {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-blob { animation: blob-drift 14s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.marquee-pause:hover .animate-marquee { animation-play-state: paused; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+}
+.btn-shine:hover::after { animation: shimmer-sweep 0.9s ease; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(0, -10px, 0) rotate(var(--r, 0deg)); }
+}
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+/* Children fade up in sequence on mount (cards, dashboard sections). */
+.stagger-in > * { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger-in > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 350ms; }
+.stagger-in > *:nth-child(n + 7) { animation-delay: 420ms; }
