@@ -2,13 +2,14 @@
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "M4Y — Technical Growth Agency",
+    name: "M4Y — Marketing For You | AI, Web & App Technology Studio",
     short_name: "M4Y",
-    description: "Premier digital marketing agency blending performance marketing, AI automation, and founder-level execution.",
+    description:
+      "M4Y (Marketing For You) engineers AI automations, custom AI agents, websites, mobile apps, plus Meta Ads & post designs.",
     start_url: "/",
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#FF5500",
+    background_color: "#FFFFFF",
+    theme_color: "#FFD700",
     icons: [
       {
         src: "/favicon.ico",

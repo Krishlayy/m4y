@@ -1,58 +1,62 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import SplashScreen from "@/components/ui/SplashScreen";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import EasterEgg from "@/components/ui/EasterEgg";
 import MobileBottomBar from "@/components/ui/MobileBottomBar";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 import GoogleScripts from "@/components/analytics/GoogleScripts";
+import { getSiteSettings } from "@/lib/public-data";
+import { getSiteUrl } from "@/lib/site-url";
+import { services } from "@/data/services";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-sans-inter",
   display: "swap",
 });
 
-import { getSiteSettings } from "@/lib/public-data";
-import { getSiteUrl } from "@/lib/site-url";
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-code",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const siteUrl = getSiteUrl();
 
   const title =
     settings?.defaultSeoTitle ||
-    "M4Y — Best Digital Marketing Agency India | Performance, SEO & AI";
+    "M4Y (Marketing For You) — AI Automations, AI Agents, Web & App Development";
   const description =
     settings?.defaultSeoMeta ||
-    "M4Y is India's growth-first digital marketing agency. We engineer data-driven performance ads, high-ranking SEO, AI automation, viral social media, and high-converting websites for aggressive brand scale.";
+    "Marketing For You (M4Y) builds AI automations, custom AI agents, Next.js websites (free 48-hour prototype), iOS & Android apps, SaaS platforms, cloud APIs, SEO/GEO, plus Meta Ads & post designs.";
 
   return {
-    metadataBase: new URL(getSiteUrl()),
+    metadataBase: new URL(siteUrl),
     title: {
       default: title,
-      template: `%s | ${settings?.agencyName || "M4Y Marketing Agency"}`,
+      template: "%s | M4Y — Marketing For You",
     },
-    description: description,
+    description,
     keywords: [
-      "digital marketing agency India",
-      "best digital marketing agency",
-      "performance marketing agency",
-      "SEO agency India",
-      "AI marketing agency",
-      "social media marketing agency",
-      "website development agency India",
-      "lead generation agency",
-      "growth marketing agency",
-      "D2C marketing agency",
-      "influencer marketing agency India",
-      "M4Y world",
-      "M4Y agency",
-      "Kishalay Sharma",
-      "Ayushman Singh",
+      "M4Y",
+      "Marketing For You",
+      "m4y.world",
+      "get website for free prototype",
+      "how to make website with AI",
+      "AI website vs custom website development",
+      "AI automation agency India",
+      "custom AI agents build",
+      "WhatsApp AI chatbot automation",
+      "mobile app development iOS Android",
+      "custom SaaS web app development",
+      "technical SEO and GEO",
+      "Meta ads and post designs",
     ],
     alternates: {
-      canonical: getSiteUrl(),
+      canonical: siteUrl,
     },
     verification: {
       google: "W_bcLY9Kg2I-nvxXY-xbpHZBR4lLpV86Q-e9nrVIFfk",
@@ -70,16 +74,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: getSiteUrl(),
-      siteName: settings?.agencyName || "M4Y — Marketing 4 You",
-      images: [
-        {
-          url: "/logo.png",
-          width: 800,
-          height: 600,
-          alt: "M4Y Digital Marketing Agency Logo",
-        },
-      ],
+      url: siteUrl,
+      siteName: "M4Y — Marketing For You",
+      images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y — Marketing For You" }],
       locale: "en_IN",
       type: "website",
     },
@@ -110,83 +107,135 @@ export default function RootLayout({
 }>) {
   const siteUrl = getSiteUrl();
 
-  const schemaData = {
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": ["ProfessionalService", "MarketingAgency"],
-    "name": "M4Y — Marketing 4 You",
-    "alternateName": "M4Y Digital Marketing Agency",
-    "url": siteUrl,
-    "logo": `${siteUrl}/logo.png`,
-    "image": `${siteUrl}/logo.png`,
-    "description":
-      "India's growth-first digital marketing agency blending performance marketing, search engine optimization (SEO), brand strategy, website engineering, and AI automation.",
-    "priceRange": "₹₹",
-    "areaServed": {
-      "@type": "Country",
-      "name": "India",
-    },
-    "founder": [
+    "@graph": [
       {
-        "@type": "Person",
-        "name": "Kishalay Sharma",
-        "sameAs": "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": `${siteUrl}/#organization`,
+        name: "Marketing For You (M4Y)",
+        alternateName: ["M4Y", "Marketing For You", "m4y.world"],
+        url: siteUrl,
+        logo: `${siteUrl}/logo.png`,
+        image: `${siteUrl}/logo.png`,
+        email: "support.m4y@gmail.com",
+        description:
+          "Technology and AI engineering studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom AI agents, websites (free 48-hour prototype), mobile apps, SaaS platforms, cloud APIs, technical SEO/GEO, plus Meta Ads and social post designs.",
+        knowsAbout: [
+          "AI Automation",
+          "AI Agents",
+          "WhatsApp Cloud API Automation",
+          "Website Development",
+          "How to Make a Website with AI",
+          "Free 48-Hour Website Prototype",
+          "Next.js",
+          "Mobile App Development",
+          "Custom SaaS Platforms",
+          "Cloud & API Integrations",
+          "Technical SEO & GEO",
+          "Meta Ads",
+          "Social Media Post Design",
+        ],
+        founder: [
+          {
+            "@type": "Person",
+            name: "Kishalay Sharma",
+            jobTitle: "Co-Founder · AI Agents & Web Systems",
+            sameAs: "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
+          },
+          {
+            "@type": "Person",
+            name: "Ayushman Singh",
+            jobTitle: "Co-Founder · Apps, Cloud & Meta Ads",
+            sameAs: "https://www.linkedin.com/in/ayushmansingh21/",
+          },
+          {
+            "@type": "Person",
+            name: "Bhairav K Sharma",
+            jobTitle: "Co-Founder · Technology & Product Strategy",
+            sameAs: "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
+          },
+        ],
+        sameAs: [
+          "https://www.instagram.com/m4y.agency/",
+          "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
+          "https://www.linkedin.com/in/ayushmansingh21/",
+          "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
+        ],
+        areaServed: [
+          { "@type": "Country", name: "India" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-9258735381",
+          email: "support.m4y@gmail.com",
+          contactType: "sales and technical support",
+          availableLanguage: ["English", "Hindi"],
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "M4Y Technology & Creative Services",
+          itemListElement: services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: s.shortDescription,
+            },
+          })),
+        },
       },
       {
-        "@type": "Person",
-        "name": "Ayushman Singh",
-        "sameAs": "https://www.linkedin.com/in/ayushmansingh21/",
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "M4Y — Marketing For You",
+        inLanguage: "en-IN",
+        publisher: { "@id": `${siteUrl}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${siteUrl}/services?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
       },
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+91-9258735381",
-      "contactType": "customer support",
-      "availableLanguage": ["English", "Hindi"],
-    },
-    "sameAs": [
-      "https://www.instagram.com/m4y.agency",
-      "https://www.linkedin.com/company/m4y-agency",
-    ],
-    "knowsAbout": [
-      "Digital Marketing",
-      "Performance Marketing",
-      "Search Engine Optimization (SEO)",
-      "Social Media Marketing",
-      "AI Marketing Automation",
-      "Web Development",
-      "Influencer Marketing",
-      "Lead Generation",
     ],
   };
 
   return (
     <html
       lang="en"
-      className={`${inter.variable} antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
       data-scroll-behavior="smooth"
     >
       <head>
-        <link rel="icon" href="/favicon.ico?v=m4y2026" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=m4y2026" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=m4y2026" />
-        <link rel="icon" href="/icon.svg?v=m4y2026" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=m4y2026" />
-        <link rel="shortcut icon" href="/favicon-32x32.png?v=m4y2026" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6460610795977293"
-          crossOrigin="anonymous"
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="M4Y — Marketing For You Tech & SEO Insights RSS"
+          href={`${siteUrl}/feed.xml`}
         />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="M4Y LLMs Context"
+          href={`${siteUrl}/llms.txt`}
+        />
+        <link
+          rel="alternate"
+          type="application/json"
+          title="M4Y Structured AI Summary"
+          href={`${siteUrl}/ai-summary.json`}
+        />
+      </head>
+      <body className="min-h-screen font-sans bg-white text-black selection:bg-[#FFD700] selection:text-black overflow-x-hidden pb-16 md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schemaData),
+            __html: JSON.stringify(schemaGraph).replace(/</g, "\\u003c"),
           }}
         />
-      </head>
-      <body className="min-h-screen font-sans bg-white text-[#000000] selection:bg-[#FFD700] selection:text-[#000000] overflow-x-hidden pb-16 md:pb-0">
         <GoogleScripts />
-        <SplashScreen />
         <EasterEgg />
         <SmoothScroll>{children}</SmoothScroll>
         <MobileBottomBar />

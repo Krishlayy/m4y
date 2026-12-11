@@ -1,126 +1,95 @@
-import Link from "next/link";
-import { ArrowRight, Phone, Mail, Clock, CheckCircle2 } from "lucide-react";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { Phone, Mail, CheckCircle2 } from "lucide-react";
 import BookCallForm from "./BookCallForm";
+import { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 
-export const metadata = {
-  title: "Book a Free Strategy Call — M4Y",
-  description: "30 minutes. Brutally honest audit of your marketing. Zero obligation. Book your free strategy call with M4Y's 2 founders.",
+export const metadata: Metadata = {
+  title: "Book a Free Tech Call — Free 48H Prototype & Custom Package | M4Y",
+  description:
+    "15-minute technical call with Kishalay, Ayushman & Bhairav for AI automations, AI agents, free 48-hour website prototype, mobile apps, or Meta Ads & post designs.",
+  alternates: {
+    canonical: `${getSiteUrl()}/book-call`,
+  },
 };
 
-const steps = [
-  { step: "01", title: "You book the call", desc: "Pick a time that works. Takes 30 seconds." },
-  { step: "02", title: "We prepare for YOU", desc: "We research your brand, your competitors, your market before we even say hello." },
-  { step: "03", title: "Honest audit. Clear plan.", desc: "No pitch deck. No pressure. Just a real conversation about what's holding your growth back — and how to fix it." },
-];
-
 const inclusions = [
-  "Full audit of your current social media presence",
-  "Competitor analysis — what they're doing that you're not",
-  "1 growth channel recommendation specific to your business",
-  "Clear pricing if you want to work together",
-  "Zero obligation — even if you don't hire us, you leave with value",
+  "Clear technical review of your website, workflows, or app idea",
+  "Free 48-hour interactive prototype plan for new website or AI builds",
+  "Custom package scope tailored strictly to the services you choose",
+  "100% source code, repo, domain & ad account ownership",
 ];
 
 export default function BookCallPage() {
   return (
-    <main className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
+      <Navbar />
 
-      {/* Hero */}
-      <section className="border-b-4 border-black py-32 md:py-40 bg-black text-white">
-        <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-4 py-2 border-4 border-[#FF3B00] bg-[#FF3B00] text-white font-black uppercase text-xs tracking-widest mb-8">
-              <span className="w-2 h-2 bg-white animate-pulse" />
-              Free. No Obligation. 30 Minutes.
-            </div>
-            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.85] mb-8">
-              Book Your<br />
-              <span className="text-black bg-[#FFD700] px-3 py-2 border-4 border-white inline-block mt-2">
-                Free Call.
+      <main className="flex-grow w-full">
+        <section className="border-b-4 border-black pt-16 pb-16 sm:pt-24 sm:pb-20 px-5 sm:px-8 bg-[#FFD700]">
+          <div className="max-w-5xl mx-auto">
+            <span className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
+              FREE · NO OBLIGATION · 15 MINUTES
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-5">
+              Book your free{" "}
+              <span className="bg-white px-3 border-4 border-black inline-block mt-1">
+                tech call.
               </span>
             </h1>
-            <p className="text-xl md:text-2xl font-bold text-white/60 max-w-2xl">
-              30 minutes with the actual founders. We&apos;ll audit your marketing, identify your biggest leak, and show you exactly how we&apos;d fix it.
+            <p className="text-lg sm:text-xl font-bold max-w-2xl text-black/85">
+              Speak directly with Kishalay, Ayushman &amp; Bhairav about your AI automation, AI agent, website, mobile app, or Meta creative needs.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* What happens section */}
-      <section className="border-b-4 border-black py-24 bg-white">
-        <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40">
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-16">
-            What Happens<br />On The Call?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-1 border-4 border-black bg-black">
-            {steps.map((s, i) => (
-              <div key={i} className="bg-white p-10 flex flex-col gap-4 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_#000] transition-all duration-150">
-                <span className="text-7xl font-black text-black/10 leading-none">{s.step}</span>
-                <h3 className="text-2xl font-black uppercase tracking-tight">{s.title}</h3>
-                <p className="font-bold text-black/60 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Form + inclusions */}
-      <section className="py-24 bg-white border-b-4 border-black">
-        <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-            {/* What's included */}
-            <div>
-              <h2 className="text-4xl font-black uppercase tracking-tighter mb-10">
-                What&apos;s Included,<br />Free.
+        <section className="py-20 px-5 sm:px-8 bg-[#F4F4F5]">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 bg-white border-4 border-black p-8 shadow-[8px_8px_0_#000]">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight mb-6 border-b-4 border-black pb-3">
+                What&apos;s included, free
               </h2>
-              <ul className="space-y-5">
-                {inclusions.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 group">
-                    <div className="w-8 h-8 border-4 border-black flex items-center justify-center flex-shrink-0 bg-[#FF3B00] mt-0.5">
-                      <CheckCircle2 className="w-4 h-4 text-white" />
-                    </div>
-                    <p className="font-bold text-lg leading-snug">{item}</p>
+              <ul className="space-y-4">
+                {inclusions.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#FF3B00] mt-0.5 shrink-0" />
+                    <p className="text-base font-bold text-black/85">{item}</p>
                   </li>
                 ))}
               </ul>
 
-              {/* Contact alternatives */}
-              <div className="mt-16 border-t-4 border-black pt-10 space-y-4">
-                <p className="font-black text-xs uppercase tracking-widest text-black/40 mb-6">Prefer to reach out directly?</p>
-                <a href="mailto:support.m4y@gmail.com" className="flex items-center gap-4 group hover:text-[#FF3B00] transition-colors">
-                  <div className="w-12 h-12 border-4 border-black flex items-center justify-center group-hover:bg-[#FF3B00] group-hover:border-[#FF3B00] group-hover:text-white transition-all">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <span className="font-black text-xl">support.m4y@gmail.com</span>
+              <div className="mt-10 border-t-4 border-black pt-6 space-y-4">
+                <p className="font-black text-xs uppercase tracking-widest text-black/50">
+                  Prefer direct contact?
+                </p>
+                <a
+                  href="mailto:support.m4y@gmail.com"
+                  className="flex items-center gap-3 text-base font-black text-black hover:text-[#FF3B00] transition-colors"
+                >
+                  <Mail className="w-5 h-5 text-[#FF3B00]" />
+                  support.m4y@gmail.com
                 </a>
-                <a href="https://wa.me/919258735381" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group hover:text-[#FF3B00] transition-colors">
-                  <div className="w-12 h-12 border-4 border-black flex items-center justify-center group-hover:bg-[#FF3B00] group-hover:border-[#FF3B00] group-hover:text-white transition-all">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <span className="font-black text-xl">+91 92587 35381</span>
+                <a
+                  href="https://wa.me/919258735381"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-base font-black text-black hover:text-[#25D366] transition-colors"
+                >
+                  <Phone className="w-5 h-5 text-[#25D366]" />
+                  +91 92587 35381
                 </a>
               </div>
             </div>
 
-            {/* Form */}
-            <BookCallForm />
-
+            <div className="lg:col-span-7">
+              <BookCallForm />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Exclusive Roster Banner */}
-      <section className="py-16 bg-[#FFD700] border-b-4 border-black">
-        <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 text-center">
-          <p className="font-black text-2xl md:text-3xl uppercase tracking-tight text-black">
-            🔥 Exclusive Q3 Roster Active — Strictly{" "}
-            <span className="bg-black text-[#FFD700] px-2 py-1">2 Client Slots</span>{" "}
-            Open This Month.
-          </p>
-        </div>
-      </section>
-
-    </main>
+      <Footer />
+    </div>
   );
 }

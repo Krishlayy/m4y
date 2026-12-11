@@ -1,178 +1,227 @@
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getServiceBySlug } from '@/lib/public-data';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import FloatingCTA from '@/components/ui/FloatingCTA';
-import Link from 'next/link';
-import { ArrowRight, CheckCircle2, CircleDot } from 'lucide-react';
-import { Prisma } from '@prisma/client';
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getServiceBySlug } from "@/lib/public-data";
+import { services as staticServices } from "@/data/services";
+import { getSiteUrl } from "@/lib/site-url";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+} from "@/lib/seo-schema";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleDot, PackagePlus } from "lucide-react";
 
 export const revalidate = 60;
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const service = await getServiceBySlug(params.slug);
-  if (!service) return { title: 'Service Not Found' };
-  
+export function generateStaticParams() {
+  return staticServices.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = await getServiceBySlug(slug);
+  if (!service) return { title: "Service Not Found" };
+
+  const siteUrl = getSiteUrl();
+  const title = `${service.name} | M4Y — Marketing For You`;
   return {
-    title: `${service.name} | M4Y Digital Agency`,
+    title,
     description: service.shortDescription,
+    alternates: {
+      canonical: `${siteUrl}/services/${slug}`,
+    },
     openGraph: {
-      title: `${service.name} | M4Y`,
+      title,
       description: service.shortDescription,
-    }
+      url: `${siteUrl}/services/${slug}`,
+      images: [{ url: "/logo.png", width: 800, height: 600, alt: service.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: service.shortDescription,
+      images: ["/logo.png"],
+    },
   };
 }
 
-export default async function ServicePage({ params }: { params: { slug: string } }) {
-  const service = await getServiceBySlug(params.slug);
+export default async function ServicePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const service = await getServiceBySlug(slug);
   if (!service || !service.isActive) notFound();
 
   const deliverables = (service.deliverables as string[]) || [];
   const benefits = (service.benefits as string[]) || [];
-  const process = (service.process as { step: string, desc: string }[]) || [];
-  const faqs = (service.faq as { q: string, a: string }[]) || [];
+  const process = (service.process as { step: string; desc: string }[]) || [];
+  const faqs = (service.faq as { q: string; a: string }[]) || [];
+
+  const schemas: Record<string, unknown>[] = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: service.name, path: `/services/${slug}` },
+    ]),
+    buildServiceJsonLd({
+      name: service.name,
+      description: service.fullDescription || service.shortDescription,
+      path: `/services/${slug}`,
+      serviceType: service.category || service.name,
+    }),
+  ];
+  if (faqs.length > 0) {
+    schemas.push(buildFaqJsonLd(faqs));
+  }
 
   return (
     <>
+      {schemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
       <Navbar />
-      <main className="min-h-screen bg-[#F4F4F5] pt-40 pb-24 border-b-8 border-black">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          
-          {/* Breadcrumbs */}
-          <div className="text-sm font-bold uppercase tracking-widest text-gray-500 mb-12">
-            <Link href="/" className="hover:text-black">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-black">Services</Link>
-            <span className="mx-2">/</span>
-            <span className="text-black">{service.name}</span>
-          </div>
+      <main className="min-h-screen bg-[#F4F4F5] pt-16 pb-24 border-b-4 border-black text-black">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 font-black uppercase tracking-widest text-sm hover:text-[#FF3B00] mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            All 12 Services
+          </Link>
 
-          {/* Hero */}
-          <div className="mb-20">
+          <div className="mb-14 bg-white border-4 border-black p-8 sm:p-12 shadow-[8px_8px_0_#000]">
             {service.category && (
-              <div className="inline-block px-3 py-1 bg-black text-white text-xs font-black uppercase tracking-widest mb-6">
+              <div className="inline-block px-3 py-1 bg-[#FFD700] text-black border-2 border-black text-xs font-black uppercase tracking-widest mb-4">
                 {service.category}
               </div>
             )}
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8 leading-[0.9]">
+            <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tighter mb-6 leading-[0.95]">
               {service.name}
             </h1>
-            <p className="text-xl md:text-2xl font-bold text-gray-800 max-w-3xl leading-relaxed">
+            <p className="text-lg sm:text-xl font-bold text-black/80 max-w-3xl leading-relaxed">
               {service.fullDescription || service.shortDescription}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            
-            {/* Left Content (≈65%) */}
-            <div className="lg:col-span-8 space-y-20">
-              
-              {/* Deliverables */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8 space-y-10">
               {deliverables.length > 0 && (
-                <section>
-                  <h2 className="text-3xl font-black uppercase tracking-widest border-b-4 border-black pb-4 mb-8">Deliverables</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <section className="modern-card bg-white p-8 sm:p-10">
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
+                    Deliverables
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {deliverables.map((item, i) => (
-                      <div key={i} className="flex items-start gap-4">
-                        <CheckCircle2 className="w-6 h-6 text-[#FF3B00] shrink-0 mt-1" />
-                        <span className="font-bold text-lg text-gray-800">{item}</span>
+                      <div key={i} className="flex items-start gap-3 p-4 bg-[#F4F4F5] border-2 border-black">
+                        <CheckCircle2 className="w-5 h-5 text-[#FF3B00] shrink-0 mt-0.5" />
+                        <span className="font-bold text-base text-black">{item}</span>
                       </div>
                     ))}
                   </div>
                 </section>
               )}
 
-              {/* Benefits */}
-              {benefits.length > 0 && (
-                <section>
-                  <h2 className="text-3xl font-black uppercase tracking-widest border-b-4 border-black pb-4 mb-8">The Impact</h2>
-                  <div className="space-y-6">
-                    {benefits.map((benefit, i) => (
-                      <div key={i} className="modern-card bg-white p-6">
-                        <p className="font-bold text-lg text-black">{benefit}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Process */}
               {process.length > 0 && (
-                <section>
-                  <h2 className="text-3xl font-black uppercase tracking-widest border-b-4 border-black pb-4 mb-8">Our Process</h2>
-                  <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-black before:via-black before:to-transparent">
+                <section className="modern-card bg-white p-8 sm:p-10">
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
+                    How We Build It
+                  </h2>
+                  <div className="space-y-4">
                     {process.map((p, i) => (
-                      <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-black bg-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10">
-                          <span className="font-black text-sm">{i + 1}</span>
-                        </div>
-                        <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] modern-card bg-white p-6">
-                          <h3 className="font-black uppercase text-xl mb-2">{p.step}</h3>
-                          <p className="font-bold text-gray-600 text-sm">{p.desc}</p>
-                        </div>
+                      <div key={i} className="border-4 border-black bg-[#FFD700]/25 p-6">
+                        <h3 className="font-black uppercase text-xl mb-2 text-black">{p.step}</h3>
+                        <p className="font-bold text-black/80 text-base">{p.desc}</p>
                       </div>
                     ))}
                   </div>
                 </section>
               )}
 
-              {/* FAQs */}
+              {benefits.length > 0 && (
+                <section className="modern-card bg-white p-8 sm:p-10">
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
+                    Why M4Y
+                  </h2>
+                  <div className="space-y-3">
+                    {benefits.map((b, i) => (
+                      <div key={i} className="flex items-start gap-3 font-bold text-base">
+                        <CheckCircle2 className="w-5 h-5 text-[#FF3B00] shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {faqs.length > 0 && (
-                <section>
-                  <h2 className="text-3xl font-black uppercase tracking-widest border-b-4 border-black pb-4 mb-8">FAQs</h2>
+                <section className="modern-card bg-white p-8 sm:p-10">
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
+                    FAQs
+                  </h2>
                   <div className="space-y-4">
                     {faqs.map((faq, i) => (
-                      <div key={i} className="border-4 border-black bg-white p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                        <h4 className="font-black text-lg mb-2 flex items-start gap-3">
-                          <CircleDot className="w-5 h-5 text-[#FFD700] shrink-0 mt-0.5" />
+                      <div key={i} className="border-4 border-black bg-[#F4F4F5] p-6">
+                        <h4 className="font-black text-lg mb-2 flex items-start gap-2.5">
+                          <CircleDot className="w-5 h-5 text-[#FF3B00] shrink-0 mt-0.5" />
                           {faq.q}
                         </h4>
-                        <p className="font-bold text-gray-600 pl-8">{faq.a}</p>
+                        <p className="font-bold text-black/75 pl-7">{faq.a}</p>
                       </div>
                     ))}
                   </div>
                 </section>
               )}
-
             </div>
 
-            {/* Right Sidebar (≈35%) */}
             <div className="lg:col-span-4">
-              <div className="sticky top-32 modern-card bg-black text-white p-8">
-                <h3 className="text-2xl font-black uppercase mb-6 border-b-2 border-white/20 pb-4">Start Your Project</h3>
-                
-                <div className="mb-8">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Pricing</p>
-                  <p className="text-4xl font-black text-[#FFD700]">Custom Quote</p>
-                </div>
-                
-                <Link href={service.ctaLink || "/contact"} className="block w-full bg-white text-black font-black uppercase tracking-widest text-center py-4 border-4 border-white hover:bg-[#FF3B00] hover:text-white hover:border-[#FF3B00] transition-colors shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)]">
-                  {service.ctaText || "Request Consultation"}
-                </Link>
+              <div className="sticky top-28 bg-black text-white border-4 border-black shadow-[8px_8px_0_#FF3B00] p-8">
+                <h3 className="text-2xl font-black uppercase mb-3 border-b-2 border-white/20 pb-4">
+                  Build Custom Package
+                </h3>
+                <p className="font-bold text-sm text-white/75 mb-6">
+                  Select {service.name} alone or combine it with AI agents, apps, SEO, or Meta Ads.
+                </p>
 
-                <div className="mt-8 space-y-4 text-sm font-bold text-gray-400">
-                  <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span>Response Time</span>
-                    <span className="text-white">{'< 12 Hours'}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span>Onboarding</span>
-                    <span className="text-white">Seamless</span>
-                  </div>
-                  <div className="flex justify-between pb-2">
-                    <span>Contracts</span>
-                    <span className="text-white">Flexible</span>
-                  </div>
-                </div>
+                <Link
+                  href={`/pricing?selected=${encodeURIComponent(service.name)}#custom-builder`}
+                  className="btn-accent w-full justify-center text-base mb-3"
+                >
+                  <PackagePlus className="w-5 h-5 mr-2" />
+                  Add to Package
+                </Link>
+                <Link href="/book-call" className="btn-outline w-full justify-center text-base mb-3">
+                  Book Free Tech Call
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+                <a
+                  href="https://wa.me/919258735381"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-center font-black text-xs uppercase tracking-widest text-[#25D366] hover:underline pt-2"
+                >
+                  Or Chat on WhatsApp ↗
+                </a>
               </div>
             </div>
-
           </div>
         </div>
       </main>
       <Footer />
-      <FloatingCTA />
     </>
   );
 }

@@ -1,32 +1,29 @@
 import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { services } from "@/data/services";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Services — Performance, SEO, AI & Web Dev | M4Y",
+  title: "12 Technology Services & Custom Packages — AI, Web, Apps & Meta Ads",
   description:
-    "Comprehensive digital marketing services by M4Y: Performance Marketing, SEO, Social Media, AI Automation, Influencer PR, Brand Design & Web Development built for high ROI.",
+    "Explore M4Y (Marketing For You) technology services: AI Automations, AI Agents, Website Development (free 48-hour prototype), iOS & Android Apps, Custom SaaS, Cloud APIs, E-Commerce, UI/UX, Technical SEO/GEO, BI Dashboards, Meta Ads & Post Designs.",
   keywords: [
-    "digital marketing services",
-    "performance marketing agency",
-    "SEO services India",
-    "social media marketing services",
-    "AI marketing automation",
-    "influencer marketing services",
-    "web development services",
-    "brand design agency",
+    "AI automation agency India",
+    "custom AI agents build",
+    "website development beyond AI builders",
+    "get website for free prototype",
+    "how to make website with AI",
+    "mobile app development iOS Android",
+    "custom SaaS development",
+    "technical SEO and GEO",
+    "Meta ads and post design",
   ],
   openGraph: {
-    title: "Digital Marketing Services | M4Y",
+    title: "12 Technology Services & Custom Packages | M4Y",
     description:
-      "Performance marketing, SEO, brand design, AI automation, influencer PR, and custom software by M4Y.",
+      "AI automations, AI agents, Next.js websites (free 48H preview), mobile apps, SaaS, cloud APIs, SEO/GEO & Meta creatives.",
     url: `${getSiteUrl()}/services`,
-    images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Digital Marketing Services | M4Y",
-    description:
-      "Full-stack digital growth services: Performance Ads, SEO, AI, Social & Web Dev.",
+    images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y" }],
   },
   alternates: {
     canonical: `${getSiteUrl()}/services`,
@@ -38,5 +35,33 @@ export default function ServicesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const schemas = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ]),
+    buildItemListJsonLd({
+      name: "M4Y Technology & Creative Services",
+      items: services.map((s) => ({
+        name: s.name,
+        url: `/services/${s.slug}`,
+        description: s.shortDescription,
+      })),
+    }),
+  ];
+
+  return (
+    <>
+      {schemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
+      {children}
+    </>
+  );
 }

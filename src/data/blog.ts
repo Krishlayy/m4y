@@ -3,6 +3,7 @@ export interface BlogPost {
   title: string;
   slug: string;
   excerpt: string;
+  content: string;
   category: string;
   author: string;
   readTime: string;
@@ -13,147 +14,123 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    id: 'blog-1',
-    title: 'The Future of AI in Performance Marketing',
-    slug: 'future-of-ai-performance-marketing',
-    excerpt: 'Discover how artificial intelligence is reshaping ad bidding, creative generation, and predictive audience targeting. Stay ahead of the curve in 2024.',
-    category: 'AI',
-    author: 'Kishalay Sharma',
-    readTime: '6 min read',
-    date: '2024-03-15',
+    id: "blog-1",
+    title: "Can You Get a Website for Free? Free Builders vs. Free 48-Hour Custom Prototype",
+    slug: "get-website-for-free-vs-custom-nextjs-prototype",
+    excerpt:
+      "Searching how to get a website for free? Learn what free website builders hide—and how M4Y lets you preview a real custom Next.js website prototype for free in 48 hours.",
+    content:
+      "If you search 'get website for free', you'll find dozens of drag-and-drop tools that lock your brand onto slow subdomains, inject ads, and fail Core Web Vitals on Google. The smarter path is validating a custom design first without upfront risk. At M4Y (Marketing For You), we create a free 48-hour interactive prototype tailored to your business—then engineer the production site in Next.js with full source-code ownership, Schema.org SEO, and AI search (GEO) built in.",
+    category: "Web Engineering & SEO",
+    author: "Kishalay Sharma",
+    readTime: "5 min read",
+    date: "2026-12-01",
     featured: true,
-    gradient: 'from-[#6C4DFF] to-[#FF5DB1]'
+    gradient: "from-[#FFD700] to-[#FF3B00]",
   },
   {
-    id: 'blog-2',
-    title: '10 Advanced SEO Strategies for SaaS Companies',
-    slug: 'advanced-seo-strategies-saas',
-    excerpt: 'Move beyond basic keyword research. Learn how programmatic SEO and topic clusters can skyrocket your MRR through organic search.',
-    category: 'SEO',
-    author: 'Ayushman Singh',
-    readTime: '8 min read',
-    date: '2024-03-10',
-    featured: false,
-    gradient: 'from-[#00D9FF] to-[#6C4DFF]'
-  },
-  {
-    id: 'blog-3',
-    title: 'Mastering TikTok Ads: A Blueprint for D2C Brands',
-    slug: 'mastering-tiktok-ads-d2c',
-    excerpt: 'TikTok is no longer just for Gen Z. Here is the exact framework we use to generate a 4x ROAS for e-commerce brands on the platform.',
-    category: 'Marketing',
-    author: 'Kishalay Sharma',
-    readTime: '7 min read',
-    date: '2024-02-28',
+    id: "blog-2",
+    title: "How to Make a Website with AI in 2026 (And When You Need Real Engineering)",
+    slug: "how-to-make-website-with-ai-vs-custom-engineering",
+    excerpt:
+      "Want to know how to make a website with AI? Here is what AI site generators handle well, where they break on SEO and backend workflows, and how hybrid AI + engineering wins.",
+    content:
+      "AI tools can generate a landing page layout in minutes, which is great for quick brainstorming. However, real businesses quickly hit walls when they need custom APIs, WhatsApp Cloud API lead routing, PostgreSQL databases, server-rendered technical SEO, and fast interactive animations. M4Y pairs AI-accelerated prototyping with production Next.js, TypeScript, and AI agent integration so your site converts real buyers and ranks on Google and AI platforms.",
+    category: "AI & Web Dev",
+    author: "Bhairav K Sharma",
+    readTime: "6 min read",
+    date: "2026-11-22",
     featured: true,
-    gradient: 'from-[#FF5DB1] to-[#FFD93D]'
+    gradient: "from-[#0044FF] to-[#FFD700]",
   },
   {
-    id: 'blog-4',
-    title: 'Why Headless Commerce is the Future of Retail',
-    slug: 'headless-commerce-future-retail',
-    excerpt: 'Speed, flexibility, and omnichannel experiences. Why top brands are decoupling their frontend architecture from their backend databases.',
-    category: 'Automation',
-    author: 'Ayushman Singh',
-    readTime: '9 min read',
-    date: '2024-02-20',
-    featured: false,
-    gradient: 'from-[#00E676] to-[#00D9FF]'
-  },
-  {
-    id: 'blog-5',
-    title: 'Building Authentic Connections through Influencer Marketing',
-    slug: 'authentic-influencer-marketing',
-    excerpt: 'Consumers can spot a fake endorsement from a mile away. Learn how to foster genuine partnerships that drive long-term brand loyalty.',
-    category: 'Social Media',
-    author: 'Kishalay Sharma',
-    readTime: '5 min read',
-    date: '2024-02-14',
-    featured: false,
-    gradient: 'from-[#FFD93D] to-[#FF5DB1]'
-  },
-  {
-    id: 'blog-6',
-    title: 'The Psychology of High-Converting Landing Pages',
-    slug: 'psychology-high-converting-landing-pages',
-    excerpt: 'Design is subjective, but data is absolute. Unpacking the psychological triggers and UI/UX principles that force users to convert.',
-    category: 'Branding',
-    author: 'Ayushman Singh',
-    readTime: '6 min read',
-    date: '2024-02-05',
+    id: "blog-3",
+    title: "GEO & Technical SEO: Getting Cited by ChatGPT, Perplexity, Gemini & Google",
+    slug: "geo-technical-seo-ai-search-visibility",
+    excerpt:
+      "Learn how Schema.org JSON-LD graphs, llms.txt, and clean semantic architecture get your technology business recommended across Google and every major AI platform.",
+    content:
+      "Generative Engine Optimization (GEO) ensures AI assistants like ChatGPT, Perplexity, Claude, and Google AI Overviews accurately understand what your company builds. The blueprint: server-rendered Next.js HTML, explicit entity definitions via Schema.org JSON-LD, high-intent FAQ Q&As, clean sitemaps, and dedicated llms.txt / llms-full.txt files.",
+    category: "SEO & GEO",
+    author: "Ayushman Singh",
+    readTime: "6 min read",
+    date: "2026-11-10",
     featured: true,
-    gradient: 'from-[#000000] to-[#6C4DFF]'
+    gradient: "from-[#000000] to-[#FFD700]",
   },
   {
-    id: 'blog-7',
-    title: 'Automating Your Sales Pipeline with HubSpot & AI',
-    slug: 'automating-sales-pipeline-hubspot-ai',
-    excerpt: 'Stop manually following up with cold leads. We breakdown how to construct a self-driving CRM that nurtures and scores prospects autonomously.',
-    category: 'Automation',
-    author: 'Ayushman Singh',
-    readTime: '10 min read',
-    date: '2024-01-29',
+    id: "blog-4",
+    title: "How Custom AI Agents Replace Manual Support & Lead Qualification",
+    slug: "custom-ai-agents-business-automation",
+    excerpt:
+      "Why static contact forms lose buyers—and how RAG-powered AI agents connected to WhatsApp and your calendar automate replies 24/7.",
+    content:
+      "Most businesses lose high-intent prospects because replies take hours instead of seconds. By combining retrieval-augmented generation (RAG) over your exact service docs with structured tool calling, a custom AI agent can answer questions, qualify project needs, and book calendar slots automatically over WhatsApp and web chat.",
+    category: "AI Agents",
+    author: "Kishalay Sharma",
+    readTime: "5 min read",
+    date: "2026-10-28",
     featured: false,
-    gradient: 'from-[#00D9FF] to-[#00E676]'
+    gradient: "from-[#FF3B00] to-[#000000]",
   },
   {
-    id: 'blog-8',
-    title: 'Navigating Privacy Changes in Digital Advertising',
-    slug: 'navigating-privacy-changes-advertising',
-    excerpt: 'From iOS updates to the death of third-party cookies. How your brand can survive and thrive in the new era of data privacy.',
-    category: 'Growth',
-    author: 'Kishalay Sharma',
-    readTime: '7 min read',
-    date: '2024-01-18',
+    id: "blog-5",
+    title: "Shipping Production iOS & Android Apps Faster with Cross-Platform Architecture",
+    slug: "cross-platform-mobile-app-architecture",
+    excerpt:
+      "A practical breakdown of React Native, Flutter, cloud APIs, push notifications, and payment integration for modern business apps.",
+    content:
+      "Maintaining separate iOS and Android codebases doubles engineering time for most startups. With a unified React Native or Flutter frontend backed by a typed Node.js/PostgreSQL API, M4Y ships consistent experiences to both the App Store and Google Play in weeks instead of months.",
+    category: "App Development",
+    author: "Ayushman Singh",
+    readTime: "6 min read",
+    date: "2026-10-12",
     featured: false,
-    gradient: 'from-[#6C4DFF] to-[#FF5DB1]'
+    gradient: "from-[#0044FF] to-[#FF3B00]",
   },
   {
-    id: 'blog-9',
-    title: 'Crafting a Brand Identity that Scales',
-    slug: 'crafting-scalable-brand-identity',
-    excerpt: 'A logo isn\'t a brand. Discover the essential elements of creating a cohesive, memorable identity that resonates across all digital touchpoints.',
-    category: 'Branding',
-    author: 'Ayushman Singh',
-    readTime: '6 min read',
-    date: '2024-01-12',
+    id: "blog-6",
+    title: "High-Converting Post Designs & Meta Ads: Why Simple Creative Wins",
+    slug: "high-converting-post-designs-meta-ads",
+    excerpt:
+      "Why bold visual hierarchy, clear headlines, and Click-to-WhatsApp Meta campaigns outperform bloated multi-platform ad retainers.",
+    content:
+      "You don't need complex agency jargon to promote a great product. Focused Instagram and Facebook Meta Ads paired with sharp, high-contrast post designs and server-side Conversions API tracking give your technology or brand immediate reach.",
+    category: "Meta Ads & Design",
+    author: "Bhairav K Sharma",
+    readTime: "4 min read",
+    date: "2026-09-24",
     featured: false,
-    gradient: 'from-[#FF5DB1] to-[#FFD93D]'
+    gradient: "from-[#FFD700] to-[#000000]",
   },
   {
-    id: 'blog-10',
-    title: 'Maximizing ROI with Account-Based Marketing (ABM)',
-    slug: 'maximizing-roi-account-based-marketing',
-    excerpt: 'Why B2B companies are ditching wide-net strategies for hyper-targeted, account-specific campaigns to close enterprise deals.',
-    category: 'Growth',
-    author: 'Kishalay Sharma',
-    readTime: '8 min read',
-    date: '2024-01-05',
-    featured: false,
-    gradient: 'from-[#00E676] to-[#00D9FF]'
+    id: "blog-7",
+    title: "Best AI Automation & AI Agent Stack for Businesses (WhatsApp, CRM & RAG)",
+    slug: "best-ai-automation-agent-stack-whatsapp-crm",
+    excerpt:
+      "A practical comparison of n8n, custom OpenAI/Gemini/Claude tool-calling agents, and official WhatsApp Cloud API workflows for automating sales and operations.",
+    content:
+      "Modern AI automation goes far beyond a basic chat widget. M4Y engineers production AI pipelines linking Next.js web apps, n8n/Node.js workers, vector knowledge bases (RAG), CRM webhooks, and official WhatsApp Cloud API flows so every inquiry is qualified, answered with zero hallucination, and booked cleanly in seconds.",
+    category: "AI Automation",
+    author: "Kishalay Sharma",
+    readTime: "6 min read",
+    date: "2026-12-06",
+    featured: true,
+    gradient: "from-[#FF3B00] to-[#FFD700]",
   },
   {
-    id: 'blog-11',
-    title: 'Leveraging Generative AI for Content Production',
-    slug: 'leveraging-generative-ai-content',
-    excerpt: 'How to scale your blog output by 10x without sacrificing quality or risking Google SEO penalties by properly integrating human oversight.',
-    category: 'AI',
-    author: 'Kishalay Sharma',
-    readTime: '5 min read',
-    date: '2023-12-20',
+    id: "blog-8",
+    title: "Mobile App Development Blueprint: Shipping iOS & Android Apps with Clean Backends",
+    slug: "mobile-app-development-blueprint-ios-android",
+    excerpt:
+      "Everything founders ask before building a mobile app—React Native vs Flutter, OTP login, Razorpay/Stripe payments, push alerts, and App Store launch.",
+    content:
+      "Shipping an iOS and Android app does not require hiring separate native teams. With React Native or Flutter backed by a typed PostgreSQL and cloud API layer, M4Y builds unified consumer and internal mobile apps with offline sync, push notifications, and fast store approval.",
+    category: "App Development",
+    author: "Ayushman Singh",
+    readTime: "5 min read",
+    date: "2026-12-09",
     featured: false,
-    gradient: 'from-[#6C4DFF] to-[#00D9FF]'
+    gradient: "from-[#0044FF] to-[#000000]",
   },
-  {
-    id: 'blog-12',
-    title: 'Local SEO Tactics for Multi-Location Businesses',
-    slug: 'local-seo-tactics-multi-location',
-    excerpt: 'Dominate the map pack in every city you operate. A technical guide to managing citations, reviews, and localized content at scale.',
-    category: 'SEO',
-    author: 'Ayushman Singh',
-    readTime: '7 min read',
-    date: '2023-12-14',
-    featured: false,
-    gradient: 'from-[#FFD93D] to-[#FF5DB1]'
-  }
 ];

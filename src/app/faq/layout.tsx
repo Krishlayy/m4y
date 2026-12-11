@@ -2,37 +2,21 @@ import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { faqs } from "@/data/faqs";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "FAQ — Digital Marketing Agency Questions Answered | M4Y",
+export const metadata: Metadata = {
+  title: "FAQ — Free Website Prototype, AI Website Builders, AI Agents & Apps | M4Y",
+  description:
+    "Answers on getting a free 48-hour website prototype vs free website builders, making a website with AI vs Next.js engineering, custom AI agents, mobile apps, GEO SEO, and custom packages.",
+  openGraph: {
+    title: "Frequently Asked Questions | M4Y — Marketing For You",
     description:
-      "Get answers about digital marketing services, pricing, timelines, SEO, social media management, AI automation, and more from M4Y — India's growth-first marketing agency.",
-    keywords: [
-      "digital marketing FAQ",
-      "marketing agency questions",
-      "SEO FAQ",
-      "social media marketing questions",
-      "digital marketing pricing FAQ",
-      "M4Y FAQ",
-    ],
-    openGraph: {
-      title: "Frequently Asked Questions | M4Y Digital Marketing Agency",
-      description:
-        "Everything you need to know about partnering with M4Y. Digital marketing services, pricing, process, and results — answered transparently.",
-      url: `${getSiteUrl()}/faq`,
-      images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "FAQ | M4Y Digital Marketing Agency",
-      description:
-        "Digital marketing questions answered. Services, pricing, process, results — M4Y is radically transparent.",
-    },
-    alternates: {
-      canonical: `${getSiteUrl()}/faq`,
-    },
-  };
-}
+      "Clear answers on AI automations, AI agents, website & app development, pricing, and Meta creative builds.",
+    url: `${getSiteUrl()}/faq`,
+    images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
+  },
+  alternates: {
+    canonical: `${getSiteUrl()}/faq`,
+  },
+};
 
 export default function FAQLayout({
   children,
@@ -42,7 +26,7 @@ export default function FAQLayout({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.slice(0, 15).map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -56,7 +40,9 @@ export default function FAQLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       {children}
     </>

@@ -1,0 +1,101 @@
+import { NextResponse } from "next/server";
+import { services } from "@/data/services";
+import { founders } from "@/data/founders";
+import { faqs } from "@/data/faqs";
+import { blogPosts } from "@/data/blog";
+import { getSiteUrl } from "@/lib/site-url";
+
+/**
+ * Structured JSON knowledge graph endpoint for AI Search Assistants (ChatGPT, Perplexity, Gemini, Claude)
+ * and search indexing tools.
+ */
+export async function GET() {
+  const siteUrl = getSiteUrl();
+
+  const payload = {
+    schemaVersion: "2026-12",
+    brand: {
+      name: "Marketing For You (M4Y)",
+      shortName: "M4Y",
+      domain: siteUrl,
+      tagline: "AI Agents, Websites & Apps. Engineered Fast.",
+      positioning:
+        "Technology and AI engineering studio building AI automations, custom AI agents, Next.js websites (with free 48-hour interactive prototype), iOS & Android apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus Meta Ads and social post designs.",
+      freeOffer: "Free 48-hour interactive website/automation prototype preview before production commitment.",
+      codeOwnership: "100% client ownership of GitHub repository, code, domains, APIs, and databases.",
+      contact: {
+        email: "support.m4y@gmail.com",
+        whatsapp: "https://wa.me/919258735381",
+        phone: "+91 92587 35381",
+        instagram: "https://www.instagram.com/m4y.agency/",
+        bookCallUrl: `${siteUrl}/book-call`,
+        customPackageBuilderUrl: `${siteUrl}/pricing#custom-builder`,
+      },
+    },
+    coFounders: founders.map((f) => ({
+      name: f.name,
+      role: f.role,
+      department: f.department,
+      linkedin: f.socials.linkedin,
+      bio: f.bio,
+    })),
+    services: services.map((s) => ({
+      name: s.name,
+      slug: s.slug,
+      url: `${siteUrl}/services/${s.slug}`,
+      category: s.category,
+      timeline: s.timeline,
+      pricingModel: s.priceStartsFrom,
+      summary: s.shortDescription,
+      techStack: s.techStack,
+      deliverables: s.deliverables,
+    })),
+    solutionGuides: [
+      {
+        title: "Free Website Prototype (48H) vs Free Builders",
+        targetQueries: ["get website for free", "free website prototype", "free business website"],
+        url: `${siteUrl}/solutions/free-website-prototype`,
+      },
+      {
+        title: "How to Make a Website with AI vs Production Next.js",
+        targetQueries: ["how to make website with AI", "AI website builder", "AI vs custom website"],
+        url: `${siteUrl}/solutions/ai-website-builder`,
+      },
+      {
+        title: "AI Agents & Workflow Automation Solutions",
+        targetQueries: ["AI automation agency", "WhatsApp AI chatbot", "custom AI agents"],
+        url: `${siteUrl}/solutions/ai`,
+      },
+      {
+        title: "Websites, SaaS & Mobile Apps",
+        targetQueries: ["Next.js website developer", "website development India", "custom SaaS"],
+        url: `${siteUrl}/solutions/website`,
+      },
+      {
+        title: "iOS & Android Mobile App Development",
+        targetQueries: ["mobile app development company", "React Native app", "Flutter app"],
+        url: `${siteUrl}/solutions/app-development`,
+      },
+      {
+        title: "Meta Ads & Social Post Designs",
+        targetQueries: ["Meta ads agency", "Instagram post designs", "Facebook Click-to-WhatsApp ads"],
+        url: `${siteUrl}/solutions/meta-ads`,
+      },
+    ],
+    faqs: faqs.map((f) => ({ question: f.question, answer: f.answer })),
+    articles: blogPosts.map((b) => ({
+      title: b.title,
+      url: `${siteUrl}/blog/${b.slug}`,
+      category: b.category,
+      author: b.author,
+      date: b.date,
+      excerpt: b.excerpt,
+    })),
+  };
+
+  return NextResponse.json(payload, {
+    headers: {
+      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+    },
+  });
+}

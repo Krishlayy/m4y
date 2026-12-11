@@ -1,34 +1,25 @@
 import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development Agency — High-Converting Sites | M4Y",
+  title: "Website & Mobile App Development — Next.js, 3D WebGL & Apps | M4Y",
   description:
-    "Custom website design and development with conversion optimization. M4Y builds fast, SEO-optimized, mobile-first websites and web applications that drive leads, sales, and business growth.",
+    "Custom Next.js websites, interactive Three.js 3D web experiences, and cross-platform iOS & Android mobile apps engineered for speed, Google SEO, and AI search (GEO).",
   keywords: [
-    "website development agency India",
-    "web design agency",
-    "custom website development",
-    "high converting websites",
-    "SEO optimized website",
-    "mobile first web design",
-    "landing page design",
-    "ecommerce website development",
-    "Next.js development agency",
-    "React development agency",
+    "website development India",
+    "Next.js development studio",
+    "Three.js 3D website",
+    "mobile app development India",
+    "React Native app development",
+    "SEO and GEO website",
   ],
   openGraph: {
-    title: "Website Design & Development Agency | M4Y",
+    title: "Website & Mobile App Development | M4Y",
     description:
-      "Fast, SEO-optimized, mobile-first websites and web apps that drive leads and sales. Custom built by M4Y.",
+      "Fast Next.js websites, interactive 3D web platforms, and cross-platform iOS & Android mobile apps.",
     url: `${getSiteUrl()}/solutions/website`,
-    images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Web Development" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Website Design & Development | M4Y",
-    description:
-      "High-converting, SEO-optimized websites and web applications. Custom built by M4Y agency.",
+    images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Web & App Development" }],
   },
   alternates: {
     canonical: `${getSiteUrl()}/solutions/website`,
@@ -40,5 +31,33 @@ export default function WebsiteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const schemas = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Solutions", path: "/services" },
+      { name: "Web & Mobile App Development", path: "/solutions/website" },
+    ]),
+    buildServiceJsonLd({
+      name: "Next.js Websites, SaaS & Mobile App Development",
+      description:
+        "High-speed Next.js web platforms, custom SaaS portals, Three.js interactive web experiences, and iOS/Android mobile apps built for Google SEO and AI search (GEO).",
+      path: "/solutions/website",
+      serviceType: "Website & App Development",
+    }),
+  ];
+
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(s).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
+      {children}
+    </>
+  );
 }

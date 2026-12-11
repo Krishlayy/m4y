@@ -2,29 +2,15 @@ import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Meet the Founders — Kishalay Sharma & Ayushman Singh | M4Y",
+  title: "Meet the 3 Founders — Kishalay, Ayushman & Bhairav K Sharma | M4Y",
   description:
-    "Kishalay Sharma & Ayushman Singh — young founders building India's fastest-growing digital marketing agency. Performance marketing, AI automation & brand strategy experts.",
-  keywords: [
-    "M4Y founders",
-    "Kishalay Sharma",
-    "Ayushman Singh",
-    "digital marketing founders India",
-    "young marketing entrepreneurs",
-    "marketing agency founders",
-  ],
+    "Kishalay Sharma, Ayushman Singh & Bhairav K Sharma—the three co-founders of M4Y (Marketing For You), building AI agents, workflow automations, websites, mobile apps, and Meta creatives.",
   openGraph: {
-    title: "Meet the Founders | M4Y Digital Marketing Agency",
+    title: "Meet the Founders | M4Y — Marketing For You",
     description:
-      "Kishalay Sharma & Ayushman Singh — young founders building India's fastest-growing digital marketing agency.",
+      "Kishalay Sharma, Ayushman Singh & Bhairav K Sharma—the engineering founders behind M4Y.",
     url: `${getSiteUrl()}/founders`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Meet the Founders | M4Y",
-    description:
-      "Kishalay Sharma & Ayushman Singh — the technical founders engineering digital growth at M4Y.",
   },
   alternates: {
     canonical: `${getSiteUrl()}/founders`,

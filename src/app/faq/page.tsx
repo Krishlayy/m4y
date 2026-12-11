@@ -1,88 +1,99 @@
-'use client';
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import FloatingCTA from '@/components/ui/FloatingCTA';
-import { faqs } from '@/data/faqs';
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { faqs } from "@/data/faqs";
 
 export default function FAQPage() {
-  const [openFaq, setOpenFaq] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.id || null);
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
       <Navbar />
-      <main className="min-h-screen bg-white text-[#0A0A0A] overflow-hidden">
-        
-        {/* Header Section */}
-        <section className="relative pt-32 pb-16 md:pt-44 md:pb-20 border-b border-black/10 bg-gray-50">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 max-w-[1400px] mx-auto text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight mb-8 leading-[1.05]"
-            >
-              Frequently <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF3B00] to-[#FFD700]">Asked Questions</span>
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl md:text-2xl font-medium max-w-2xl mx-auto"
-            >
-              Everything you need to know about partnering with M4Y. 
-              Radical transparency, zero fluff.
-            </motion.p>
+
+      <main className="flex-grow w-full">
+        <section className="px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 border-b-4 border-black bg-[#FFD700] text-center">
+          <div className="max-w-4xl mx-auto">
+            <span className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
+              FAQ · M4Y (MARKETING FOR YOU)
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-5">
+              Frequently Asked Questions
+            </h1>
+            <p className="text-lg sm:text-xl font-bold max-w-2xl mx-auto text-black/85">
+              Plain-English answers on AI automations, AI agents, website &amp; app development, SEO/GEO, and Meta Ads.
+            </p>
           </div>
         </section>
 
-        {/* FAQs */}
-        <section className="py-24 relative z-10">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 max-w-[1000px] mx-auto">
-            <div className="space-y-6">
-              {faqs.map((faq) => (
-                <div 
-                  key={faq.id} 
-                  className="modern-card overflow-hidden bg-white hover:bg-gray-50 transition-colors"
+        <section className="px-5 sm:px-8 py-20 bg-[#F4F4F5]">
+          <div className="max-w-4xl mx-auto space-y-5">
+            {faqs.map((faq) => {
+              const isOpen = openFaq === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-white border-4 border-black shadow-[6px_6px_0_#000] overflow-hidden"
                 >
                   <button
-                    onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
-                    className="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none"
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                    className="w-full flex items-center justify-between gap-4 p-6 sm:p-8 text-left cursor-pointer hover:bg-[#FFD700]/20 transition-colors"
                   >
-                    <span className="text-2xl md:text-3xl font-black uppercase tracking-tight pr-8">{faq.question}</span>
-                    <div className="w-12 h-12 rounded-full border-4 border-black shrink-0 flex items-center justify-center bg-white">
-                      {openFaq === faq.id ? (
+                    <span className="text-lg sm:text-2xl font-black uppercase tracking-tight pr-4">
+                      {faq.question}
+                    </span>
+                    <div className="w-11 h-11 border-4 border-black shrink-0 flex items-center justify-center bg-[#FFD700]">
+                      {isOpen ? (
                         <ChevronUp className="w-6 h-6" strokeWidth={3} />
                       ) : (
                         <ChevronDown className="w-6 h-6" strokeWidth={3} />
                       )}
                     </div>
                   </button>
-                  <AnimatePresence>
-                    {openFaq === faq.id && (
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
+                        animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 md:px-8 pb-8 pt-2 text-lg md:text-xl font-medium leading-relaxed">
+                        <div className="px-6 sm:px-8 pb-7 pt-4 border-t-4 border-black font-bold text-base sm:text-lg text-black/80 leading-relaxed bg-[#F4F4F5]">
                           {faq.answer}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
-              ))}
+              );
+            })}
+          </div>
+
+          <div className="max-w-4xl mx-auto mt-14 bg-black text-white border-4 border-black p-8 sm:p-10 shadow-[8px_8px_0_#FF3B00] flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#FFD700] mb-1">
+                Have another question?
+              </h2>
+              <p className="font-bold text-white/80">
+                Talk directly with Kishalay, Ayushman &amp; Bhairav in a free 15-min call.
+              </p>
             </div>
+            <Link href="/book-call" className="btn-accent shrink-0 text-base">
+              Book Free Tech Call
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
           </div>
         </section>
-
       </main>
+
       <Footer />
-      <FloatingCTA />
-    </>
+    </div>
   );
 }

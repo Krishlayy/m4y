@@ -1,152 +1,144 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Palette, Code2, Search, Zap, ShieldCheck, BarChart, Server, Wrench, ArrowRight
-} from 'lucide-react';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import FloatingCTA from '@/components/ui/FloatingCTA';
-import { SectionHeading, GlassCard } from '@/components/ui/Shared';
-import AuroraBackground from '@/components/ui/AuroraBackground';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Code2,
+  Globe,
+  Layers,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  ArrowRight,
+  Check,
+} from "lucide-react";
+import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-const services = [
+const capabilities = [
   {
-    icon: Palette,
-    title: 'Design',
-    description: 'Pixel-perfect UI/UX design that captivates users and builds trust in your brand.',
-    techs: ['Figma', 'Framer', 'Tailwind CSS']
+    icon: Globe,
+    title: "Fast Next.js Business Websites",
+    desc: "Clean, high-speed websites built with Next.js App Router and TypeScript—zero slow page builders.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Core Web Vitals"],
+    bg: "bg-white",
   },
   {
-    icon: Code2,
-    title: 'Development',
-    description: 'Robust, scalable architecture built on modern frameworks for maximum reliability.',
-    techs: ['React', 'Next.js', 'TypeScript']
+    icon: Smartphone,
+    title: "iOS & Android Mobile Apps",
+    desc: "Cross-platform mobile apps with OTP auth, payments, push notifications, and Play Store / App Store release.",
+    stack: ["React Native", "Flutter", "Expo", "Firebase"],
+    bg: "bg-[#FFD700]",
   },
   {
     icon: Search,
-    title: 'SEO',
-    description: 'Built-in optimization to ensure your site ranks high on search engines.',
-    techs: ['Next SEO', 'Lighthouse', 'Semrush']
+    title: "Technical SEO & AI Search (GEO)",
+    desc: "Structured Schema.org JSON-LD, XML sitemaps, and llms.txt so Google, ChatGPT, Perplexity, and Gemini index you cleanly.",
+    stack: ["Schema.org", "llms.txt", "Sitemap", "SSR"],
+    bg: "bg-[#D0E5FF]",
   },
   {
-    icon: Zap,
-    title: 'Speed',
-    description: 'Performance-first approach for lightning-fast load times and smooth interactions.',
-    techs: ['Edge CDN', 'Web Vitals', 'Image Optimization']
+    icon: Code2,
+    title: "Custom SaaS & Admin Portals",
+    desc: "Client dashboards, booking portals, multi-role admin systems, and REST/GraphQL backends built to scale.",
+    stack: ["PostgreSQL", "Prisma", "Node.js", "NextAuth"],
+    bg: "bg-white",
+  },
+  {
+    icon: Layers,
+    title: "Payments, CRM & API Integrations",
+    desc: "Seamless connections to Razorpay, Stripe, WhatsApp Cloud API, Google Sheets, and your internal tools.",
+    stack: ["Razorpay", "Stripe", "Webhooks", "REST APIs"],
+    bg: "bg-white",
   },
   {
     icon: ShieldCheck,
-    title: 'Security',
-    description: 'Enterprise-grade security protocols to protect your data and user privacy.',
-    techs: ['OAuth', 'JWT', 'WAF']
+    title: "100% Ownership & Clean Handoff",
+    desc: "Zero vendor lock-in. You own the full Git repository, domain, database, and cloud deployment.",
+    stack: ["GitHub", "Vercel", "Cloudflare", "Docker"],
+    bg: "bg-[#FFD700]",
   },
-  {
-    icon: BarChart,
-    title: 'Analytics',
-    description: 'Built-in tracking and custom dashboards to measure conversions and user behavior.',
-    techs: ['Google Analytics', 'PostHog', 'Mixpanel']
-  },
-  {
-    icon: Server,
-    title: 'Hosting',
-    description: 'Managed cloud hosting solutions that scale automatically with your traffic.',
-    techs: ['Vercel', 'AWS', 'Cloudflare']
-  },
-  {
-    icon: Wrench,
-    title: 'Maintenance',
-    description: 'Ongoing support, updates, and monitoring to keep your app running smoothly.',
-    techs: ['Sentry', 'Datadog', 'GitHub Actions']
-  }
 ];
 
 export default function WebsiteSolutionsPage() {
   return (
-    <>
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
       <Navbar />
-      <main className="min-h-screen bg-[#09090B] text-white">
-        <section className="relative pt-32 pb-20 overflow-hidden">
-          <AuroraBackground />
-          <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-7xl font-extrabold mb-6"
-            >
-              Websites That Convert. <br /> <span className="text-gradient">Apps That Scale.</span>
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10"
-            >
-              We craft high-performance digital experiences that merge stunning design with cutting-edge engineering.
-            </motion.p>
-            <motion.button 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="bg-[#FF5DB1] hover:bg-[#e04596] text-white px-8 py-4 rounded-full font-bold text-lg transition-colors"
-            >
-              Start Your Project
-            </motion.button>
-          </div>
-        </section>
 
-        <section className="py-24">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 mx-auto">
-            <SectionHeading title="End-to-End Excellence" subtitle="Everything you need for a dominant digital presence." />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-              {services.map((service, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <GlassCard className="h-full p-8 group hover:border-[#FF5DB1]/50 transition-colors flex flex-col">
-                    <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-6 border border-white/10 group-hover:bg-[#FF5DB1]/10 transition-colors">
-                      <service.icon className="w-7 h-7 text-[#00D9FF]" />
-                    </div>
-                    <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                    <p className="text-gray-400 text-sm mb-6 flex-grow">{service.description}</p>
-                    <div className="flex flex-wrap gap-2 mt-auto">
-                      {service.techs.map((tech, tIdx) => (
-                        <span key={tIdx} className="text-xs font-semibold bg-white/10 px-3 py-1 rounded-full text-gray-300">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </GlassCard>
-                </motion.div>
-              ))}
+      <main className="flex-grow w-full">
+        <section className="px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 border-b-4 border-black bg-[#D0E5FF]">
+          <div className="max-w-5xl mx-auto">
+            <span className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
+              WEB &amp; APP ENGINEERING · M4Y
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-5">
+              Websites &amp; Apps{" "}
+              <span className="bg-[#FFD700] px-3 border-4 border-black inline-block mt-1">
+                Built To Scale.
+              </span>
+            </h1>
+            <p className="text-lg sm:text-xl font-bold text-black/85 max-w-2xl mb-8">
+              From fast Next.js websites and SaaS portals to iOS &amp; Android mobile apps—engineered clean, fast, and search-ready.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/book-call" className="btn-primary text-base">
+                Start Your Web or App Build
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+              <Link href="/work" className="btn-outline text-base">
+                View Blueprints
+              </Link>
             </div>
           </div>
         </section>
 
-        <section className="py-24 bg-gradient-to-b from-transparent to-[#6C4DFF]/10">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 mx-auto text-center">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="max-w-4xl mx-auto glass-card rounded-3xl p-12 border border-[#6C4DFF]/30 shadow-[0_0_50px_rgba(108,77,255,0.1)]"
-            >
-              <h2 className="text-4xl font-extrabold mb-6">Ready to upgrade your tech stack?</h2>
-              <p className="text-xl text-gray-300 mb-10">Let's build a platform that outperforms your competition.</p>
-              <button className="bg-white text-black hover:bg-gray-200 px-10 py-4 rounded-full font-bold text-lg flex items-center mx-auto transition-colors">
-                Book a Strategy Call <ArrowRight className="w-5 h-5 ml-2" />
-              </button>
-            </motion.div>
+        <section className="px-5 sm:px-8 py-20 bg-[#F4F4F5]">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {capabilities.map((cap, idx) => {
+              const Icon = cap.icon;
+              return (
+                <motion.div
+                  key={cap.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: (idx % 2) * 0.08 }}
+                  className={`${cap.bg} border-4 border-black p-8 sm:p-10 shadow-[8px_8px_0_#000] flex flex-col justify-between gap-6`}
+                >
+                  <div>
+                    <div className="w-14 h-14 bg-black text-[#FFD700] border-4 border-black flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black uppercase mb-3">{cap.title}</h2>
+                    <p className="font-bold text-base text-black/80 leading-relaxed mb-6">
+                      {cap.desc}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {cap.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-white text-black border-2 border-black font-black text-xs uppercase"
+                        >
+                          <Check className="w-3.5 h-3.5 text-[#FF3B00]" />
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Link href="/book-call" className="btn-primary w-full justify-center text-sm sm:text-base">
+                    Discuss This Build
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </section>
       </main>
+
       <Footer />
-      <FloatingCTA />
-    </>
+    </div>
   );
 }

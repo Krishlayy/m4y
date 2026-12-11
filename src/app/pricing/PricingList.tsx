@@ -4,14 +4,27 @@ import { motion } from "framer-motion";
 import { Check, ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 
-export default function PricingList({ plans }: { plans: any[] }) {
+type PricingPlanItem = {
+  id: string;
+  name: string;
+  idealClient?: string | null;
+  description?: string | null;
+  deliverables?: unknown;
+  addOns?: unknown;
+  timeline?: string | null;
+  ctaLink?: string | null;
+  ctaText?: string | null;
+  isPopular?: boolean;
+};
+
+export default function PricingList({ plans }: { plans: PricingPlanItem[] }) {
   if (!plans || plans.length === 0) return null;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
       {plans.map((plan, index) => {
-        const deliverables = plan.deliverables || [];
-        const addOns = plan.addOns || [];
+        const deliverables = Array.isArray(plan.deliverables) ? (plan.deliverables as string[]) : [];
+        const addOns = Array.isArray(plan.addOns) ? (plan.addOns as string[]) : [];
 
         return (
           <motion.div
@@ -43,7 +56,7 @@ export default function PricingList({ plans }: { plans: any[] }) {
               </p>
 
               <div className="space-y-4 mb-8">
-                <h4 className="font-black uppercase tracking-widest text-sm border-b-2 border-black pb-2">What's Included</h4>
+                <h4 className="font-black uppercase tracking-widest text-sm border-b-2 border-black pb-2">What&apos;s Included</h4>
                 {deliverables.map((item: string, i: number) => (
                   <div key={i} className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-[#FF3B00] shrink-0 mt-0.5" />

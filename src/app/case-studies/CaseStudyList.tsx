@@ -1,10 +1,9 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, TrendingUp } from 'lucide-react';
-import Link from 'next/link';
-import BrutalistChart from '@/components/ui/BrutalistChart';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Cpu } from "lucide-react";
+import Link from "next/link";
 
 type CaseStudy = {
   id: string;
@@ -14,62 +13,62 @@ type CaseStudy = {
   industry: string | null;
   results: string;
   problem: string;
-  metrics: any;
+  metrics: unknown;
 };
 
 export default function CaseStudyList({ caseStudies }: { caseStudies: CaseStudy[] }) {
   if (!caseStudies || caseStudies.length === 0) {
     return (
-      <div className="text-center py-20 text-gray-500">
-        <h3 className="text-2xl font-bold mb-4">No case studies found</h3>
-        <p>Check back later for new content.</p>
+      <div className="bg-white border-4 border-black p-12 text-center shadow-[8px_8px_0_#000]">
+        <h3 className="text-2xl font-black uppercase mb-2">No case studies yet</h3>
+        <p className="font-bold text-black/70">Check back soon for new engineering breakdowns.</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       {caseStudies.map((study, index) => (
         <motion.div
           key={study.id}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
+          transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
+          className="bg-white border-4 border-black p-8 sm:p-10 shadow-[8px_8px_0_#000] flex flex-col justify-between gap-6"
         >
-          <div className="modern-card h-full flex flex-col bg-white">
-            <div className="flex justify-between items-start mb-8 gap-4">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-[1.1] mb-4">{study.title}</h2>
-                <div className="flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-widest">
-                  <span className="bg-gray-100 px-3 py-1 text-black">{study.client}</span>
-                  {study.industry && (
-                    <span className="bg-gray-100 px-3 py-1 text-[#FF3B00]">{study.industry}</span>
-                  )}
-                </div>
-              </div>
-              <div className="bg-[#FFD700] text-black px-4 py-2 font-black uppercase tracking-widest flex items-center gap-2 border-2 border-black shadow-[4px_4px_0_0_#000] shrink-0">
-                <TrendingUp size={18} strokeWidth={3} />
-                {study.results || 'High ROI'}
-              </div>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b-4 border-black/15">
+              {study.industry && (
+                <span className="px-3 py-1 bg-[#FFD700] text-black border-2 border-black font-black text-xs uppercase tracking-wider">
+                  {study.industry}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-white font-black text-xs uppercase tracking-wider">
+                <Cpu className="w-3.5 h-3.5 text-[#FFD700]" />
+                {study.results || "Production Build"}
+              </span>
             </div>
-            
-            <p className="text-lg font-medium mb-10 text-gray-700 line-clamp-3">
+
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight mb-3">
+              {study.title}
+            </h2>
+            <p className="font-bold text-base text-black/75 leading-relaxed">
               {study.problem}
             </p>
-            
-            <div className="mb-10 -mx-6 px-6">
-              <BrutalistChart />
-            </div>
-            
-            <div className="mt-auto pt-8 border-t-2 border-black">
-              <Link 
-                href={`/case-studies/${study.slug}`}
-                className="inline-flex items-center gap-2 text-xl font-black uppercase tracking-tight hover:text-[#FF3B00] transition-colors group"
-              >
-                Read Case Study <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform" strokeWidth={3} />
-              </Link>
-            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <Link
+              href={`/case-studies/${study.slug}`}
+              className="btn-primary flex-1 justify-center text-sm sm:text-base"
+            >
+              Read Case Study
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+            <Link href="/book-call" className="btn-outline justify-center text-sm sm:text-base">
+              Build Similar
+            </Link>
           </div>
         </motion.div>
       ))}

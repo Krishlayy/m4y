@@ -2,57 +2,27 @@
 
 import { motion } from "framer-motion";
 import { submitEmailCapture } from "@/lib/public-actions";
-import { useState, useEffect, useRef } from "react";
-import { Target, Play } from "lucide-react";
-
-type GameState = "idle" | "playing" | "gameover";
+import { useEffect, useState } from "react";
+import { ArrowRight, CheckCircle2, MessageCircle, PackagePlus } from "lucide-react";
+import Link from "next/link";
 
 export default function EmailCapture() {
-  const [gameState, setGameState] = useState<GameState>("idle");
-  const [score, setScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(10);
-  const [targetPos, setTargetPos] = useState({ top: 50, left: 50 });
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  
-  const gameAreaRef = useRef<HTMLDivElement>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/919258735381");
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (gameState === "playing" && timeLeft > 0) {
-      timer = setInterval(() => {
-        setTimeLeft((prev) => prev - 1);
-      }, 1000);
-    } else if (timeLeft === 0 && gameState === "playing") {
-      setGameState("gameover");
-    }
-    return () => clearInterval(timer);
-  }, [gameState, timeLeft]);
-
-  const startGame = () => {
-    setScore(0);
-    setTimeLeft(10);
-    setGameState("playing");
-    moveTarget();
-  };
-
-  const moveTarget = () => {
-    // Keep target within 10% to 90% bounds so it doesn't clip off edges
-    const top = Math.floor(Math.random() * 80) + 10;
-    const left = Math.floor(Math.random() * 80) + 10;
-    setTargetPos({ top, left });
-  };
-
-  const handleTargetClick = (e: React.MouseEvent) => {
-    e.stopPropagation(); // prevent clicking through
-    if (gameState !== "playing") return;
-    setScore((prev) => prev + 1);
-    moveTarget();
-  };
+    if (formStatus !== "success" || !whatsappUrl) return;
+    const timer = setTimeout(() => {
+      window.location.assign(whatsappUrl);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [formStatus, whatsappUrl]);
 
   const handleSubmit = async (formData: FormData) => {
     setFormStatus("loading");
     const result = await submitEmailCapture(formData);
     if (result.success) {
+      if (result.whatsappUrl) setWhatsappUrl(result.whatsappUrl);
       setFormStatus("success");
     } else {
       setFormStatus("error");
@@ -60,115 +30,83 @@ export default function EmailCapture() {
   };
 
   return (
-    <section className="bg-[#FF3B00] border-t-4 border-b-4 border-black py-16 md:py-32 px-4 relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-10 left-10 text-black/10 font-black text-9xl pointer-events-none rotate-12">
-        $
-      </div>
-      <div className="absolute bottom-10 right-10 text-black/10 font-black text-9xl pointer-events-none -rotate-12">
-        %
-      </div>
-
-      <div className="max-w-5xl mx-auto relative z-10 flex flex-col items-center text-center">
+    <section className="py-20 md:py-28 bg-[#FFD700] text-black px-5 sm:px-8">
+      <div className="max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="bg-white border-4 border-black shadow-[16px_16px_0_#000] w-full flex flex-col overflow-hidden"
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="bg-white border-4 border-black shadow-[12px_12px_0_#000] p-8 sm:p-14 text-center"
         >
-          {/* Game Header */}
-          <div className="bg-black text-white p-4 flex justify-between items-center border-b-4 border-black">
-            <div className="font-black uppercase tracking-widest flex items-center gap-2 text-[#FFD700]">
-              <Target className="w-5 h-5" /> 
-              Lead Catcher v1.0
-            </div>
-            {gameState === "playing" && (
-              <div className="font-black text-xl">
-                TIME: <span className="text-[#FF3B00]">{timeLeft}s</span> | SCORE: <span className="text-[#FFD700]">{score}</span>
-              </div>
-            )}
-          </div>
+          <p className="font-black text-xs uppercase tracking-widest text-[#FF3B00] mb-3">
+            05 · FREE 48-HOUR PROTOTYPE &amp; ROADMAP
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter mb-4">
+            Get a clear plan for your build.
+          </h2>
+          <p className="text-base sm:text-lg font-bold text-black/80 max-w-xl mx-auto mb-8">
+            Drop your email and Kishalay, Ayushman &amp; Bhairav K Sharma will send a tailored architecture plan—or build your own custom package below.
+          </p>
 
-          {/* Game Area */}
-          <div 
-            ref={gameAreaRef}
-            className="relative h-[400px] md:h-[500px] w-full bg-gray-50 flex flex-col items-center justify-center p-6 cursor-crosshair"
-          >
-            {/* IDLE STATE */}
-            {gameState === "idle" && (
-              <div className="text-center z-10 p-6 bg-white border-4 border-black shadow-[8px_8px_0_#000] max-w-lg">
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4 leading-none">
-                  How Fast Are You?
-                </h2>
-                <p className="font-bold text-lg mb-8">
-                  Engineers love performance. You have 10 seconds to catch as many falling leads as possible.
-                </p>
-                <button 
-                  onClick={startGame}
-                  className="bg-[#FFD700] text-black border-4 border-black font-black uppercase text-2xl px-8 py-4 shadow-[4px_4px_0_#000] hover:shadow-[8px_8px_0_#000] hover:-translate-y-1 transition-all flex items-center justify-center gap-3 w-full"
-                >
-                  <Play className="w-6 h-6 fill-black" />
-                  Start Game
-                </button>
-              </div>
-            )}
-
-            {/* PLAYING STATE */}
-            {gameState === "playing" && (
-              <button
-                onClick={handleTargetClick}
-                style={{ top: `${targetPos.top}%`, left: `${targetPos.left}%` }}
-                className="absolute w-16 h-16 bg-[#FF3B00] border-4 border-black rounded-full flex items-center justify-center shadow-[4px_4px_0_#000] -translate-x-1/2 -translate-y-1/2 active:scale-90 active:shadow-none transition-transform"
+          {formStatus === "success" ? (
+            <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-[#25D366] text-black border-4 border-black px-6 py-4 font-black uppercase text-sm sm:text-base shadow-[4px_4px_0_#000]">
+              <CheckCircle2 className="w-6 h-6 shrink-0" />
+              <span>Received! Redirecting you to WhatsApp...</span>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 bg-black text-[#FFD700] border-2 border-black text-xs"
               >
-                <div className="text-[#FFD700] font-black text-2xl">$</div>
+                Open WhatsApp →
+              </a>
+            </div>
+          ) : (
+            <form
+              action={handleSubmit}
+              className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto"
+            >
+              <input
+                type="email"
+                name="email"
+                required
+                aria-label="Your email address"
+                disabled={formStatus === "loading"}
+                placeholder="YOU@COMPANY.COM"
+                className="flex-1 border-4 border-black bg-[#F4F4F5] px-5 py-4 text-base font-bold text-black placeholder:text-black/45 focus:outline-none focus:bg-white disabled:opacity-50"
+              />
+              <button
+                type="submit"
+                disabled={formStatus === "loading"}
+                className="btn-primary shrink-0 text-base px-8 py-4 disabled:opacity-50"
+              >
+                {formStatus === "loading" ? "Sending..." : "Send Roadmap"}
+                <ArrowRight className="w-5 h-5 ml-2" />
               </button>
-            )}
+            </form>
+          )}
 
-            {/* GAMEOVER STATE */}
-            {gameState === "gameover" && (
-              <div className="text-center z-10 p-6 bg-white border-4 border-black shadow-[8px_8px_0_#000] max-w-2xl w-full">
-                <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4 leading-[0.9]">
-                  You caught {score} lead{score !== 1 ? 's' : ''}!
-                </h2>
-                <p className="text-lg md:text-xl font-bold mb-8">
-                  Not bad for a human. We build automated systems that do this 24/7. Drop your email to see how we systematically scale brands.
-                </p>
+          {formStatus === "error" && (
+            <p className="text-[#FF3B00] font-bold text-sm mt-4">
+              Couldn&apos;t send right now — please tap WhatsApp below.
+            </p>
+          )}
 
-                {formStatus === "success" ? (
-                  <div className="bg-[#25D366] text-white p-6 border-4 border-black font-black uppercase text-xl">
-                    You're on the list. Keep an eye on your inbox!
-                  </div>
-                ) : (
-                  <form action={handleSubmit} className="flex flex-col sm:flex-row gap-4">
-                    <input 
-                      type="email" 
-                      name="email" 
-                      required
-                      disabled={formStatus === "loading"}
-                      placeholder="ENTER YOUR EMAIL..." 
-                      className="flex-grow border-4 border-black p-4 text-xl font-medium focus:outline-none focus:ring-4 focus:ring-[#FFD700] bg-[#f0f0f0] transition-all disabled:opacity-50"
-                    />
-                    <button 
-                      type="submit"
-                      disabled={formStatus === "loading"}
-                      className="bg-black text-[#FFD700] font-black uppercase text-xl px-8 py-4 border-4 border-black shadow-[4px_4px_0_#000] hover:translate-y-1 transition-all shrink-0 disabled:opacity-50"
-                    >
-                      {formStatus === "loading" ? "Sending..." : "Submit"}
-                    </button>
-                  </form>
-                )}
-                
-                {formStatus === "error" && (
-                  <p className="text-[#FF3B00] font-bold mt-4">Failed to submit. Please try again.</p>
-                )}
-                
-                <div className="mt-6 flex justify-between items-center text-sm font-bold uppercase tracking-widest opacity-50">
-                  <span>No spam. Unsubscribe anytime.</span>
-                  <button onClick={startGame} className="underline hover:text-[#FF3B00]">Play Again</button>
-                </div>
-              </div>
-            )}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/pricing#custom-builder" className="btn-accent !py-3 !px-6 text-sm">
+              <PackagePlus className="w-4 h-4 mr-2" />
+              Build Custom Package
+            </Link>
+            <a
+              href="https://wa.me/919258735381"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline !py-3 !px-6 text-sm"
+            >
+              <MessageCircle className="w-4 h-4 mr-2 text-[#25D366] fill-[#25D366]" />
+              Chat on WhatsApp
+            </a>
           </div>
         </motion.div>
       </div>

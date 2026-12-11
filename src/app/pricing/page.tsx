@@ -1,180 +1,184 @@
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import Link from 'next/link';
-
-import { Metadata } from 'next';
-import { getSiteUrl } from '@/lib/site-url';
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import CustomPackageBuilder from "@/components/shared/CustomPackageBuilder";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
+import { packages } from "@/data/packages";
+import { faqs } from "@/data/faqs";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Packages & Pricing — Transparent Rates | M4Y',
-  description: 'Transparent digital marketing pricing starting at ₹15,000/mo. Honest performance marketing, SEO, social media, and web development packages with zero hidden fees.',
-  keywords: [
-    'digital marketing pricing',
-    'digital marketing packages India',
-    'SEO package pricing',
-    "social media marketing cost",
-    'affordable marketing agency',
-    'performance marketing cost India',
-    'M4Y pricing',
-  ],
-  openGraph: {
-    title: 'Digital Marketing Packages & Pricing | M4Y',
-    description: 'Transparent digital marketing packages starting at ₹15,000/mo. Performance, SEO, Social & Web Dev with zero hidden fees.',
-    url: `${getSiteUrl()}/pricing`,
-    images: [{ url: '/logo.png', width: 800, height: 600, alt: 'M4Y Pricing' }],
-  },
+  title: "Custom Packages & Service Builder — AI, Web, Apps & Meta Ads | M4Y",
+  description:
+    "Build your own custom technology package at M4Y (Marketing For You). Mix AI automations, AI agents, Next.js websites (free 48H prototype), mobile apps, SaaS, SEO/GEO, and Meta Ads.",
   alternates: {
     canonical: `${getSiteUrl()}/pricing`,
   },
 };
 
-export default function PricingPage() {
-  const packages = [
-    {
-      name: 'Starter',
-      price: '₹15,000',
-      period: '/mo',
-      color: 'bg-white',
-      desc: 'Social media management + basic content',
-      deliverables: [
-        '12 Social Media Posts',
-        'Basic Community Management',
-        'Monthly Content Calendar',
-        'Platform Optimization',
-        'Monthly Performance Report'
-      ]
-    },
-    {
-      name: 'Growth',
-      price: '₹35,000',
-      period: '/mo',
-      color: 'bg-[#FFD700]',
-      desc: 'Full digital marketing',
-      deliverables: [
-        'Everything in Starter',
-        'Performance Ads Management',
-        'Ad Copywriting & Creatives',
-        'Basic SEO Setup',
-        'Email Marketing (2/mo)',
-        'Bi-weekly Strategy Calls',
-        'Conversion Rate Optimization',
-        'Custom Dashboard'
-      ]
-    },
-    {
-      name: "Founder's Bundle",
-      price: '₹60,000',
-      period: '/mo',
-      color: 'bg-[#FF3B00]',
-      textColor: 'text-white',
-      desc: 'Everything — unlimited scope, direct founder access',
-      deliverables: [
-        'Everything in Growth',
-        'Unlimited Ad Campaigns',
-        'Full SEO Strategy & Execution',
-        'Advanced Analytics & Tracking',
-        'Influencer Outreach',
-        'Custom Automations (n8n)',
-        'Weekly Strategy Calls',
-        'Direct WhatsApp Group with Founders',
-        'Priority Execution',
-        'Landing Page Creation',
-        'Competitor Analysis',
-        'Brand Identity Consultation'
-      ]
-    }
-  ];
+const cardThemes = [
+  "bg-white text-black",
+  "bg-[#FFD700] text-black",
+  "bg-black text-white",
+  "bg-white text-black",
+];
 
-  const faqs = [
-    { q: 'Why no fixed price?', a: 'Every business is unique. These packages are starting points. We custom-quote based on your exact needs and scale.' },
-    { q: 'Do you require long contracts?', a: 'No. We prefer 3-month initial commitments to show real results, but we operate on month-to-month agreements because we believe our work should keep you, not a contract.' },
-    { q: 'What makes you different from other agencies?', a: 'We are engineers who understand tech deeply, combined with marketing expertise. We build automations, track data religiously, and the founders do the actual work.' },
-    { q: 'Do you work with new businesses?', a: 'Yes! We love launching new brands and setting up their digital infrastructure from day one.' },
-    { q: 'How soon can we start?', a: 'Usually within 7 days of signing the agreement and receiving the first payment. We move fast.' }
+export default async function PricingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ selected?: string }>;
+}) {
+  const { selected } = await searchParams;
+  const initialSelected = selected
+    ? selected
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  const packageFaqs = faqs.slice(0, 4);
+  const pricingSchemas = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Custom Packages", path: "/pricing" },
+    ]),
+    buildFaqJsonLd(packageFaqs.map((f) => ({ q: f.question, a: f.answer }))),
   ];
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans selection:bg-[#FFD700] selection:text-black flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
+      {pricingSchemas.map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(s).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
       <Navbar />
-      
+
       <main className="flex-grow w-full">
         {/* Hero */}
-        <section className="px-6 pt-36 sm:pt-44 md:pt-52 pb-24 text-center border-b-4 border-black bg-white">
+        <section className="px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 text-center border-b-4 border-black bg-[#FFD700]">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">
-              Transparent Pricing.<br />No Surprises.
+            <span className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
+              CUSTOM PACKAGES · ZERO RIGID TIERS
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-6">
+              Build Your{" "}
+              <span className="bg-white px-3 border-4 border-black inline-block mt-1">
+                Custom Package.
+              </span>
             </h1>
-            <p className="text-2xl font-bold max-w-2xl mx-auto">
-              We are a new agency. We're honest about it. These are our founding rates, designed to deliver extreme value.
+            <p className="text-lg sm:text-xl font-bold max-w-2xl mx-auto text-black/85 mb-8">
+              Every project is scoped to your exact technical needs. Select individual technologies below or start from one of our curated blueprints.
             </p>
+            <a href="#custom-builder" className="btn-primary text-base">
+              Pick Your Services Below
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </a>
           </div>
         </section>
 
-        {/* Announcement */}
-        <section className="py-6 bg-[#FFD700] border-b-4 border-black overflow-hidden">
-          <div className="whitespace-nowrap flex animate-marquee">
-            <span className="text-2xl font-black uppercase mx-4">⚠️ FOUNDING CLIENT RATES ACTIVE — PRICES GO UP AFTER OUR FIRST 10 CLIENTS ⚠️</span>
-            <span className="text-2xl font-black uppercase mx-4">⚠️ FOUNDING CLIENT RATES ACTIVE — PRICES GO UP AFTER OUR FIRST 10 CLIENTS ⚠️</span>
-            <span className="text-2xl font-black uppercase mx-4">⚠️ FOUNDING CLIENT RATES ACTIVE — PRICES GO UP AFTER OUR FIRST 10 CLIENTS ⚠️</span>
-          </div>
-        </section>
+        {/* Interactive Custom Package Builder */}
+        <CustomPackageBuilder initialSelected={initialSelected} />
 
-        {/* Packages */}
-        <section className="px-6 py-24 border-b-4 border-black bg-[#f0f0f0]">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {packages.map((pkg, i) => (
-              <div key={i} className={`p-8 border-4 border-black shadow-[8px_8px_0_#000] flex flex-col ${pkg.color} ${pkg.textColor || 'text-black'}`}>
-                <h3 className="text-3xl font-black uppercase mb-2">{pkg.name}</h3>
-                <p className="font-bold text-lg mb-6 h-12">{pkg.desc}</p>
-                <div className="mb-8 pb-8 border-b-4 border-current">
-                  <span className="text-5xl font-black">{pkg.price}</span>
-                  <span className="text-xl font-bold">{pkg.period}</span>
-                </div>
-                <ul className="space-y-4 mb-8 flex-grow">
-                  {pkg.deliverables.map((item, j) => (
-                    <li key={j} className="flex items-start font-bold text-lg">
-                      <span className="mr-2">■</span> {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/book-call" className={`block w-full text-center py-4 border-4 border-current font-black uppercase text-xl hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_currentColor] transition-all bg-black ${pkg.textColor ? 'text-white shadow-[4px_4px_0_#fff]' : 'text-white shadow-[4px_4px_0_#000]'} `}>
-                  Select Plan
-                </Link>
-              </div>
-            ))}
-          </div>
-          <div className="max-w-7xl mx-auto mt-12 bg-black text-white p-6 text-center border-4 border-black shadow-[8px_8px_0_#000]">
-            <p className="text-xl font-bold uppercase tracking-wider">
-              NOTE: ALL PACKAGES INCLUDE DIRECT FOUNDER ACCESS, WEEKLY REPORTS, AND FULL ACCOUNT OWNERSHIP.
-            </p>
-          </div>
-        </section>
+        {/* Curated Blueprint Templates (Zero Prices) */}
+        <section className="px-5 sm:px-8 py-20 border-b-4 border-black bg-[#F4F4F5]">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-12 max-w-3xl">
+              <p className="font-black text-xs uppercase tracking-widest text-[#FF3B00] mb-2">
+                POPULAR COMBINATIONS
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter">
+                Or start from a blueprint.
+              </h2>
+            </div>
 
-        {/* FAQ */}
-        <section className="px-6 py-24 border-b-4 border-black bg-white">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-5xl font-black uppercase tracking-tighter mb-12 text-center">FAQ</h2>
-            <div className="space-y-6">
-              {faqs.map((faq, i) => (
-                <div key={i} className="border-4 border-black p-6 shadow-[4px_4px_0_#000] bg-[#f9f9f9]">
-                  <h3 className="text-2xl font-black uppercase mb-3 text-[#FF3B00]">{faq.q}</h3>
-                  <p className="text-lg font-bold">{faq.a}</p>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {packages.map((pkg, idx) => {
+                const isDark = idx === 2;
+                return (
+                  <div
+                    key={pkg.id}
+                    className={`p-8 sm:p-10 border-4 border-black shadow-[8px_8px_0_#000] flex flex-col justify-between gap-8 ${
+                      cardThemes[idx % cardThemes.length]
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <h3 className="text-2xl sm:text-3xl font-black uppercase">{pkg.name}</h3>
+                        {pkg.isRecommended && (
+                          <span className="px-3 py-1 bg-[#FF3B00] text-white border-2 border-black font-black text-xs uppercase tracking-wider">
+                            {pkg.badge || "Most Requested"}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className={`font-bold text-base mb-5 ${isDark ? "text-white/80" : "text-black/75"}`}>
+                        {pkg.description}
+                      </p>
+
+                      <div
+                        className={`mb-6 pb-4 border-b-4 ${
+                          isDark ? "border-white/20" : "border-black"
+                        } flex items-center justify-between flex-wrap gap-2`}
+                      >
+                        <span className={`font-black text-lg uppercase ${isDark ? "text-[#FFD700]" : "text-[#FF3B00]"}`}>
+                          Tailored Scope
+                        </span>
+                        <span className={`text-xs font-black uppercase tracking-wider ${isDark ? "text-white/65" : "text-black/60"}`}>
+                          Timeline: {pkg.timeline}
+                        </span>
+                      </div>
+
+                      <ul className="space-y-3">
+                        {pkg.features.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 font-bold text-sm sm:text-base">
+                            <Check className={`w-5 h-5 shrink-0 mt-0.5 ${isDark ? "text-[#FFD700]" : "text-[#FF3B00]"}`} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Link
+                      href="/book-call"
+                      className={
+                        isDark
+                          ? "btn-accent w-full justify-center text-base"
+                          : "btn-primary w-full justify-center text-base"
+                      }
+                    >
+                      Request {pkg.name}
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="px-6 py-24 text-center bg-[#FF3B00] text-white">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-5xl font-black uppercase tracking-tighter mb-8 text-black drop-shadow-[2px_2px_0_#fff]">Need a Custom Quote?</h2>
-            <Link 
-              href="/book-call" 
-              className="inline-block bg-black text-white text-2xl font-black uppercase px-12 py-6 border-4 border-white shadow-[8px_8px_0_#fff] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0_#fff] transition-all"
-            >
-              Book A Call
-            </Link>
+        {/* FAQ */}
+        <section className="px-5 sm:px-8 py-20 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tighter mb-10 text-center">
+              Common Questions
+            </h2>
+            <div className="space-y-5">
+              {packageFaqs.map((faq) => (
+                <div key={faq.id} className="border-4 border-black p-6 sm:p-8 shadow-[4px_4px_0_#000] bg-[#F4F4F5]">
+                  <h3 className="text-xl sm:text-2xl font-black uppercase mb-2 text-[#FF3B00]">
+                    {faq.question}
+                  </h3>
+                  <p className="text-base font-bold text-black/85 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>

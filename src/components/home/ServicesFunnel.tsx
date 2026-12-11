@@ -1,92 +1,169 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import { motion } from "framer-motion";
+import { ArrowRight, Bot, Code2, Megaphone, PackagePlus, Server } from "lucide-react";
+import Link from "next/link";
 
-const funnelSteps = [
+const capabilityBoxes = [
   {
-    number: '01',
-    title: 'Get Found',
-    services: ['SEO & Technical SEO', 'Google Ads', 'Content Marketing', 'Local SEO']
+    number: "01",
+    title: "AI Automations & AI Agents",
+    badge: "AUTONOMOUS AI & WORKFLOWS",
+    bg: "bg-white",
+    badgeClass: "bg-[#FFD700] text-black",
+    desc: "Custom AI agents trained on your data (RAG), WhatsApp Cloud API bots, voice receptionists, and CRM/n8n workflow automations.",
+    items: [
+      "24/7 Web, WhatsApp & Voice AI Agents",
+      "CRM, Google Sheets, Notion & API Pipelines",
+      "Automated Lead Qualification & Booking",
+    ],
+    href: "/solutions/ai",
+    cta: "Explore AI Systems",
+    icon: Bot,
   },
   {
-    number: '02',
-    title: 'Look Premium',
-    services: ['Brand Identity & Design', 'Website Development', 'UI/UX Design', 'Reels & Video Production']
+    number: "02",
+    title: "Websites, Mobile Apps & SaaS",
+    badge: "NEXT.JS, MOBILE & UI/UX",
+    bg: "bg-[#FFD700]",
+    badgeClass: "bg-black text-white",
+    desc: "Custom Next.js websites (starting with a free 48-hour prototype), iOS & Android mobile apps, SaaS platforms, and headless e-commerce.",
+    items: [
+      "Free 48-Hour Custom Website Prototype Preview",
+      "Cross-Platform iOS & Android Mobile Apps",
+      "Multi-Tenant SaaS Portals & Interactive Motion UI",
+    ],
+    href: "/solutions/website",
+    cta: "Explore Web & Apps",
+    icon: Code2,
   },
   {
-    number: '03',
-    title: 'Grow Revenue',
-    services: ['Meta & Google Ads', 'Influencer Marketing', 'Email Automation', 'WhatsApp Marketing']
+    number: "03",
+    title: "Cloud, SEO/GEO & Dashboards",
+    badge: "GOOGLE + AI SEARCH + APIS",
+    bg: "bg-[#D0E5FF]",
+    badgeClass: "bg-black text-[#FFD700]",
+    desc: "Technical SEO and AI search (GEO) so you appear on Google, ChatGPT & Perplexity—backed by cloud APIs and live BI dashboards.",
+    items: [
+      "Technical SEO, Schema.org & llms.txt (GEO)",
+      "Custom REST/GraphQL APIs, AWS & Cloudflare",
+      "Real-Time Analytics & Server-Side CAPI",
+    ],
+    href: "/services/technical-seo-geo",
+    cta: "Explore SEO & Cloud",
+    icon: Server,
   },
   {
-    number: '04',
-    title: 'Scale Ruthlessly',
-    services: ['AI Bots & Automation', 'CRO & Funnel Optimization', 'Analytics & Dashboards', 'Performance Scaling']
-  }
+    number: "04",
+    title: "Meta Ads & Post Designs",
+    badge: "FOCUSED CREATIVE MARKETING",
+    bg: "bg-white",
+    badgeClass: "bg-[#FF3B00] text-white",
+    desc: "Clean, high-contrast social post designs, carousels, and targeted Meta (Instagram & Facebook) ad campaigns—zero bloated agency retainers.",
+    items: [
+      "Scroll-Stopping Social Post & Carousel Designs",
+      "Instagram & Facebook Meta Ad Campaigns",
+      "Direct Click-to-WhatsApp & Pixel CAPI Tracking",
+    ],
+    href: "/services/meta-ads",
+    cta: "Explore Ads & Designs",
+    icon: Megaphone,
+  },
 ];
 
 export default function ServicesFunnel() {
   return (
-    <section className="bg-white text-black border-t-4 border-black overflow-hidden relative py-32 md:py-40">
-      <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
-          <div>
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] uppercase">
-              Everything you need.<br /><span className="text-[#FF3B00]">Nothing you don&apos;t.</span>
+    <section id="technologies" className="bg-white text-black border-b-4 border-black py-20 md:py-28">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-14 gap-6">
+          <div className="max-w-2xl">
+            <p className="font-black text-xs uppercase tracking-widest text-[#FF3B00] mb-3">
+              01 · WHAT WE BUILD
+            </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] uppercase">
+              12 Tech Services.{" "}
+              <span className="bg-[#FFD700] px-2.5 border-4 border-black inline-block mt-1">
+                Custom Packages.
+              </span>
             </h2>
           </div>
-          <Link href="/services" className="btn-primary group">
-            View all Services
-            <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300 ml-4" />
-          </Link>
+
+          <div className="flex flex-wrap gap-3">
+            <Link href="/pricing#custom-builder" className="btn-accent text-sm sm:text-base">
+              <PackagePlus className="w-5 h-5 mr-2" />
+              Build Custom Package
+            </Link>
+            <Link href="/services" className="btn-primary text-sm sm:text-base">
+              View All 12 Services
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-4 border-black bg-black gap-1">
-          {funnelSteps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ 
-                scale: 1.02, 
-                rotate: index % 2 === 0 ? -1 : 1,
-                y: -5,
-                transition: { type: "spring", stiffness: 300, damping: 15 } 
-              }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white p-8 hover:bg-white transition-colors duration-150 group flex flex-col relative overflow-hidden shadow-[4px_4px_0_#000] border-2 border-black"
-            >
-              {/* Brutalist corner accent */}
-              <div className="absolute -right-0 -top-0 w-16 h-16 bg-[#FF3B00] opacity-0 group-hover:opacity-100 transition-opacity duration-150 border-l-4 border-b-4 border-black"></div>
+        {/* BIG 2x2 Capability Boxes with tactile motion */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {capabilityBoxes.map((box, index) => {
+            const Icon = box.icon;
+            return (
+              <motion.div
+                key={box.number}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
+                whileHover={{ x: -4, y: -4 }}
+                className={`${box.bg} border-4 border-black p-8 sm:p-10 md:p-12 shadow-[8px_8px_0_#000] hover:shadow-[14px_14px_0_#000] transition-shadow flex flex-col justify-between gap-8 group`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <span
+                      className={`px-3 py-1.5 border-2 border-black font-black text-xs uppercase tracking-widest ${box.badgeClass}`}
+                    >
+                      {box.badge}
+                    </span>
+                    <motion.div
+                      whileHover={{ rotate: 8, scale: 1.08 }}
+                      className="w-14 h-14 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0_#000]"
+                    >
+                      <Icon className="w-7 h-7 text-black" />
+                    </motion.div>
+                  </div>
 
-              <div className="text-6xl font-black text-transparent mb-8 transition-all duration-300 relative z-10" 
-                   style={{ WebkitTextStroke: '2px black', color: 'transparent' }}>
-                {step.number}
-              </div>
-              
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-8 h-auto lg:h-16 relative z-10 group-hover:text-[#FF3B00] transition-colors duration-300">
-                {step.title}
-              </h3>
-              
-              <ul className="space-y-5 flex-grow relative z-10">
-                {step.services.map((service, sIndex) => (
-                  <motion.li 
-                    key={sIndex}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 * sIndex }}
-                    className="flex items-start gap-3 group/item cursor-pointer"
-                  >
-                    <span className="text-[#FF3B00] font-black mt-1 group-hover/item:translate-x-1 transition-transform">↳</span>
-                    <span className="font-bold text-gray-800 uppercase text-sm tracking-wide group-hover/item:text-black transition-colors">{service}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                  <div className="flex items-baseline gap-3 mb-3">
+                    <span className="text-3xl sm:text-4xl font-black text-[#FF3B00]">
+                      {box.number}.
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black">
+                      {box.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-base sm:text-lg font-bold text-black/80 leading-relaxed mb-6">
+                    {box.desc}
+                  </p>
+
+                  <ul className="space-y-3 border-t-4 border-black/15 pt-5">
+                    {box.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 font-bold text-sm sm:text-base text-black">
+                        <span className="text-[#FF3B00] font-black">■</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Link href={box.href} className="btn-primary flex-1 justify-center text-sm sm:text-base">
+                    {box.cta}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                  <Link href="/pricing#custom-builder" className="btn-outline justify-center text-sm sm:text-base">
+                    Select in Package
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

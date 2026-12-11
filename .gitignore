@@ -43,3 +43,6 @@ next-env.d.ts
 # data files
 leads_backup.csv
 scripts/
+
+# Local Netlify folder
+.netlify

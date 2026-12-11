@@ -1,206 +1,141 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Bot, Phone, Briefcase, UserCheck, Target, Calendar, 
-  BookOpen, Mic, Mail, Activity, FileText, Zap, ArrowRight,
-  Search, PenTool, Rocket, TrendingUp
-} from 'lucide-react';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import FloatingCTA from '@/components/ui/FloatingCTA';
-import { SectionHeading, GlassCard } from '@/components/ui/Shared';
-import AuroraBackground from '@/components/ui/AuroraBackground';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Bot,
+  Calendar,
+  Database,
+  MessageCircle,
+  Phone,
+  Workflow,
+  ArrowRight,
+  Check,
+} from "lucide-react";
+import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-const aiSolutions = [
+const aiSystems = [
   {
     icon: Bot,
-    title: 'AI Chatbot',
-    description: 'Custom trained on your business data, handles customer queries, guides purchases, and provides instant support.',
-    features: ['24/7 Availability', 'Natural Language Processing', 'Data-driven Responses', 'Seamless Handoff to Humans']
+    title: "Custom AI Support & Sales Agents",
+    desc: "Trained on your exact docs, pricing, and FAQs using RAG so customers get instant, accurate answers 24/7.",
+    features: ["Web Chat & WhatsApp", "Knowledge Base Sync", "Guardrails & Human Handoff"],
+    bg: "bg-white",
   },
   {
-    icon: Phone,
-    title: 'AI Call Agent',
-    description: 'Handles inbound and outbound calls intelligently, books appointments, and qualifies leads conversationally.',
-    features: ['Human-like Voice', 'Smart Call Routing', 'CRM Integration', 'Sentiment Analysis']
-  },
-  {
-    icon: Briefcase,
-    title: 'AI Sales Agent',
-    description: 'Nurtures leads through your sales pipeline and follows up automatically via multiple channels.',
-    features: ['Automated Follow-ups', 'Pipeline Management', 'Personalized Outreach', 'High Conversion Rates']
-  },
-  {
-    icon: UserCheck,
-    title: 'AI Receptionist',
-    description: 'Greets visitors, routes inquiries to the correct department, and manages schedules efficiently.',
-    features: ['Multi-lingual Support', 'Smart Routing', 'Appointment Scheduling', 'Visitor Logs']
-  },
-  {
-    icon: Target,
-    title: 'Lead Qualification',
-    description: 'AI scores and qualifies leads based on your ICP, ensuring your sales team focuses on high-value prospects.',
-    features: ['Behavioral Scoring', 'Data Enrichment', 'Real-time Alerts', 'ICP Matching']
+    icon: Workflow,
+    title: "End-to-End AI Workflow Automations",
+    desc: "Connect website forms, WhatsApp, CRMs, Google Sheets, Notion, and Slack with zero manual copy-pasting.",
+    features: ["n8n / Make / Custom APIs", "Instant Lead Routing", "Automated Follow-ups"],
+    bg: "bg-[#FFD700]",
   },
   {
     icon: Calendar,
-    title: 'Appointment Booking',
-    description: 'Smart scheduling that integrates with your calendar and prevents double booking automatically.',
-    features: ['Calendar Sync', 'Time Zone Detection', 'Automated Reminders', 'Rescheduling Support']
+    title: "AI Lead Qualification & Booking",
+    desc: "Qualifies prospects conversationally, checks live calendar availability, and books calls automatically.",
+    features: ["Calendar Sync", "Budget & Scope Scoring", "Reminder Notifications"],
+    bg: "bg-[#D0E5FF]",
   },
   {
-    icon: BookOpen,
-    title: 'Knowledge Base',
-    description: 'AI-powered FAQ and documentation system that finds answers instantly from your company resources.',
-    features: ['Semantic Search', 'Document Parsing', 'Auto-updating', 'Contextual Answers']
+    icon: Phone,
+    title: "AI Voice & Receptionist Agents",
+    desc: "Natural voice agents that answer inbound inquiries, capture details, and route urgent calls cleanly.",
+    features: ["Low-Latency Voice", "Call Summaries to CRM", "24/7 Availability"],
+    bg: "bg-white",
   },
   {
-    icon: Mic,
-    title: 'AI Voice Assistant',
-    description: 'Natural voice interactions for customer service, allowing users to speak directly to your application.',
-    features: ['Speech-to-Text', 'Text-to-Speech', 'Voice Biometrics', 'Multi-language']
+    icon: MessageCircle,
+    title: "WhatsApp Cloud API Systems",
+    desc: "Official WhatsApp automation for instant replies, catalog sharing, order updates, and appointment confirmations.",
+    features: ["Official Cloud API", "Template & Flow Automation", "CRM Webhook Sync"],
+    bg: "bg-white",
   },
   {
-    icon: Mail,
-    title: 'AI Email Agent',
-    description: 'Automated email responses, follow-ups, and nurturing sequences tailored to individual recipients.',
-    features: ['Contextual Replies', 'Inbox Sorting', 'Spam Filtering', 'Draft Generation']
+    icon: Database,
+    title: "Internal AI Co-Pilots & Dashboards",
+    desc: "Custom internal tools that summarize reports, query your database in plain English, and automate repetitive ops.",
+    features: ["Private & Secure", "Role-Based Access", "Custom Tool Calling"],
+    bg: "bg-[#FFD700]",
   },
-  {
-    icon: Activity,
-    title: 'CRM AI',
-    description: 'Intelligent CRM that predicts and prioritizes opportunities based on historical data and trends.',
-    features: ['Predictive Analytics', 'Churn Prevention', 'Deal Scoring', 'Automated Data Entry']
-  },
-  {
-    icon: FileText,
-    title: 'Document AI',
-    description: 'Automated document processing and data extraction from invoices, contracts, and forms.',
-    features: ['OCR Technology', 'Data Extraction', 'Format Conversion', 'Compliance Checks']
-  },
-  {
-    icon: Zap,
-    title: 'Workflow Automation',
-    description: 'End-to-end business process automation with AI agents connecting your diverse tools.',
-    features: ['Custom Triggers', 'Multi-app Integration', 'Error Handling', 'Task Orchestration']
-  }
-];
-
-const workflowSteps = [
-  { icon: Search, title: 'Discovery', description: 'We analyze your workflows and identify AI opportunities.' },
-  { icon: PenTool, title: 'Design', description: 'Architecting custom AI models and conversational flows.' },
-  { icon: Rocket, title: 'Deploy', description: 'Seamless integration into your existing tech stack.' },
-  { icon: TrendingUp, title: 'Optimize', description: 'Continuous learning and performance tuning.' }
 ];
 
 export default function AISolutionsPage() {
   return (
-    <>
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
       <Navbar />
-      <main className="min-h-screen bg-[#09090B] text-white">
-        <section className="relative pt-32 pb-20 overflow-hidden">
-          <AuroraBackground />
-          <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-7xl font-extrabold mb-6"
-            >
-              AI-Powered Solutions <br /> <span className="text-gradient">That Work While You Sleep</span>
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10"
-            >
-              From intelligent chatbots to voice agents — we build AI systems that automate customer interactions, qualify leads, and drive revenue 24/7.
-            </motion.p>
-            <motion.button 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="bg-[#6C4DFF] hover:bg-[#5838ff] text-white px-8 py-4 rounded-full font-bold text-lg transition-colors"
-            >
-              Explore Our AI Solutions
-            </motion.button>
+
+      <main className="flex-grow w-full">
+        <section className="px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 border-b-4 border-black bg-[#FFD700]">
+          <div className="max-w-5xl mx-auto">
+            <span className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
+              AI ENGINEERING · M4Y
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-5">
+              AI Agents &amp;{" "}
+              <span className="bg-white px-3 border-4 border-black inline-block mt-1">
+                Automations.
+              </span>
+            </h1>
+            <p className="text-lg sm:text-xl font-bold text-black/85 max-w-2xl mb-8">
+              Replace slow manual replies and disconnected spreadsheets with reliable AI agents and automated pipelines built directly for your stack.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/book-call" className="btn-primary text-base">
+                Build an AI Agent
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+              <Link href="/pricing" className="btn-outline text-base">
+                View AI Pricing
+              </Link>
+            </div>
           </div>
         </section>
 
-        <section className="py-24">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 mx-auto">
-            <SectionHeading title="Our AI Services" subtitle="Next-generation automation for modern enterprises." />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-              {aiSolutions.map((solution, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
+        <section className="px-5 sm:px-8 py-20 bg-[#F4F4F5]">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {aiSystems.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
                   viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: (idx % 2) * 0.08 }}
+                  className={`${item.bg} border-4 border-black p-8 sm:p-10 shadow-[8px_8px_0_#000] flex flex-col justify-between gap-6`}
                 >
-                  <GlassCard className="h-full flex flex-col p-8 group hover:border-[#6C4DFF]/50 transition-colors">
-                    <solution.icon className="w-12 h-12 text-[#00D9FF] mb-6" />
-                    <h3 className="text-2xl font-bold mb-4">{solution.title}</h3>
-                    <p className="text-gray-400 mb-6 flex-grow">{solution.description}</p>
-                    <ul className="space-y-2 mb-8">
-                      {solution.features.map((feature, fIdx) => (
-                        <li key={fIdx} className="flex items-center text-sm text-gray-300">
-                          <Zap className="w-4 h-4 text-[#FFD93D] mr-2" />
-                          {feature}
+                  <div>
+                    <div className="w-14 h-14 bg-black text-[#FFD700] border-4 border-black flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black uppercase mb-3">{item.title}</h2>
+                    <p className="font-bold text-base text-black/80 leading-relaxed mb-6">
+                      {item.desc}
+                    </p>
+                    <ul className="space-y-2.5">
+                      {item.features.map((f) => (
+                        <li key={f} className="flex items-center gap-2.5 font-bold text-sm sm:text-base">
+                          <Check className="w-5 h-5 text-[#FF3B00] shrink-0" />
+                          <span>{f}</span>
                         </li>
                       ))}
                     </ul>
-                    <button className="flex items-center text-[#00E676] font-bold group-hover:text-white transition-colors mt-auto">
-                      Book Consultation <ArrowRight className="w-5 h-5 ml-2" />
-                    </button>
-                  </GlassCard>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24 bg-white/5 border-t border-b border-white/10">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 mx-auto">
-            <SectionHeading title="How It Works" subtitle="Our proven process to implement AI seamlessly." />
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-16 relative">
-              <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#6C4DFF] to-transparent -translate-y-1/2 opacity-20"></div>
-              {workflowSteps.map((step, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="relative z-10 text-center"
-                >
-                  <div className="w-20 h-20 mx-auto bg-[#09090B] border border-[#6C4DFF]/30 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(108,77,255,0.2)]">
-                    <step.icon className="w-10 h-10 text-[#FF5DB1]" />
                   </div>
-                  <h4 className="text-xl font-bold mb-3">{step.title}</h4>
-                  <p className="text-gray-400">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        <section className="py-24">
-          <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40 mx-auto text-center">
-            <h3 className="text-2xl font-bold mb-10 text-gray-300">Integrates Seamlessly With Your Tools</h3>
-            <div className="flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-              {['Salesforce', 'HubSpot', 'Zendesk', 'Slack', 'Shopify', 'Stripe'].map((logo, idx) => (
-                <div key={idx} className="text-2xl font-extrabold text-white">{logo}</div>
-              ))}
-            </div>
+                  <Link href="/book-call" className="btn-primary w-full justify-center text-sm sm:text-base">
+                    Request This Build
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </section>
       </main>
+
       <Footer />
-      <FloatingCTA />
-    </>
+    </div>
   );
 }

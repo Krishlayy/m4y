@@ -1,71 +1,93 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion';
-import { Target, Zap, Activity, Repeat, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import { motion } from "framer-motion";
+import { ArrowRight, Code2, Cpu, Rocket, SearchCheck } from "lucide-react";
+import Link from "next/link";
 
-const approaches = [
+const steps = [
   {
-    icon: <Zap className="w-10 h-10" />,
-    title: 'Strategy First',
-    description: 'Before we spend a single rupee of your budget, we audit your market, your competitors, and your funnel. Then we build a growth strategy that\'s unique to your business — not a copy-paste template.'
+    icon: Cpu,
+    step: "01 · Pick Your Services",
+    description:
+      "Use our Custom Package Builder to select AI automations, AI agents, website dev, mobile apps, or Meta Ads—zero bloated bundles.",
   },
   {
-    icon: <Activity className="w-10 h-10" />,
-    title: 'Data, Then Gut',
-    description: 'Every campaign decision is rooted in real numbers. CTR, ROAS, CPL, CAC — we obsess over the metrics that actually move your business, and we optimize weekly, not quarterly.'
+    icon: Code2,
+    step: "02 · Free 48-Hour Prototype",
+    description:
+      "Instead of guessing from AI templates or free builders, preview a real interactive concept of your system in 48 hours.",
   },
   {
-    icon: <Target className="w-10 h-10" />,
-    title: 'Precision Targeting',
-    description: 'We find the exact people who will buy your product — by interest, behavior, income, location, and intent. Your ad budget stops funding irrelevance and starts funding revenue.'
+    icon: SearchCheck,
+    step: "03 · Built For Google & AI Search",
+    description:
+      "Every web build ships with Schema.org JSON-LD, Core Web Vitals, and llms.txt so Google, ChatGPT, and Perplexity index you first.",
   },
   {
-    icon: <Repeat className="w-10 h-10" />,
-    title: 'Iterate. Scale. Repeat.',
-    description: 'What works gets doubled. What doesn\'t gets killed. We test relentlessly and allocate budget with surgical precision. No guesswork. Just compounding growth.'
-  }
+    icon: Rocket,
+    step: "04 · Launch & Meta Creative",
+    description:
+      "Deploy to your cloud or app stores with 100% source ownership—paired with sharp post designs & Meta Ads whenever you're ready.",
+  },
 ];
 
 export default function Approach() {
   return (
-    <section className="bg-white text-black py-32 md:py-40 border-t-4 border-black overflow-hidden relative">
-      
-      <div className="w-full px-6 md:px-16 lg:px-32 xl:px-40">
-        <div className="mb-20 max-w-3xl">
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 uppercase leading-[0.9]">
-            Our <span className="text-white bg-[#FF3B00] px-3 py-1 border-4 border-black shadow-[4px_4px_0px_#000]">Methodology.</span>
+    <section className="bg-[#F4F4F5] text-black py-20 md:py-28 border-b-4 border-black overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="mb-14 max-w-3xl">
+          <p className="font-black text-xs uppercase tracking-widest text-[#FF3B00] mb-3">
+            02 · HOW WE WORK
+          </p>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-5 uppercase leading-[0.95]">
+            Simple from{" "}
+            <span className="text-white bg-[#FF3B00] px-3 py-1 border-4 border-black shadow-[4px_4px_0px_#000] inline-block mt-1">
+              idea to launch.
+            </span>
           </h2>
-          <p className="text-xl md:text-2xl text-black font-bold leading-relaxed border-l-4 border-[#FF3B00] pl-6">
-            No fluff. No vague promises. Just a proven system that turns marketing spend into measurable business growth.
+          <p className="text-lg sm:text-xl text-black font-bold leading-relaxed border-l-4 border-[#FF3B00] pl-5">
+            Custom packages, direct engineering, and 100% ownership from day one.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {approaches.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="border-4 border-black bg-white p-10 md:p-14 flex flex-col group shadow-[4px_4px_0px_#000] hover:shadow-[8px_8px_0px_#000] hover:-translate-y-1 hover:-translate-x-1 transition-all duration-150 relative"
-            >
-              <div className="text-[#FF3B00] mb-8 bg-black group-hover:bg-[#FF3B00] group-hover:text-black transition-colors duration-300 inline-block p-5 border-4 border-black w-fit">
-                {item.icon}
-              </div>
-              <h3 className="text-3xl font-black uppercase tracking-tight mb-5 group-hover:text-[#FF3B00] transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-gray-800 mb-10 flex-grow leading-relaxed font-bold text-lg">
-                {item.description}
-              </p>
-              <Link href="/about" className="flex items-center gap-3 font-black uppercase tracking-widest text-sm hover:text-[#FF3B00] transition-colors w-fit border-b-4 border-black hover:border-[#FF3B00] pb-1">
-                Read more
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {steps.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
+                whileHover={{ x: -3, y: -3 }}
+                className="border-4 border-black bg-white p-8 sm:p-10 flex flex-col justify-between shadow-[8px_8px_0px_#000] hover:shadow-[12px_12px_0px_#000] transition-all"
+              >
+                <div>
+                  <motion.div
+                    whileHover={{ rotate: -6, scale: 1.06 }}
+                    className="text-[#FFD700] mb-6 bg-black inline-block p-4 border-4 border-black"
+                  >
+                    <Icon className="w-8 h-8" />
+                  </motion.div>
+                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight mb-4">
+                    {item.step}
+                  </h3>
+                  <p className="text-black/80 leading-relaxed font-bold text-base sm:text-lg mb-8">
+                    {item.description}
+                  </p>
+                </div>
+
+                <Link
+                  href="/pricing#custom-builder"
+                  className="inline-flex items-center gap-2 font-black uppercase tracking-wider text-sm border-b-4 border-black hover:text-[#FF3B00] hover:border-[#FF3B00] pb-1 w-fit transition-colors"
+                >
+                  Build Custom Package
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
