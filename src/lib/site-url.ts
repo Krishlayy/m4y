@@ -4,7 +4,11 @@
  */
 export function getSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+    // The apex domain 308-redirects to www, so never emit it as canonical.
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "").replace(
+      /^https:\/\/m4y\.world$/,
+      "https://www.m4y.world",
+    );
   }
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
