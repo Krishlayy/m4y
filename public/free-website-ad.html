@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4Y Ad Studio — Free Website Within 24 Hours</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FFD700;
+      --accent-red: #FF3B00;
+      --accent-orange: #FF5500;
+      --secondary: #0044FF;
+      --pastel-blue: #D0E5FF;
+      --dark: #000000;
+      --light: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0d0d0d;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    .brutal-shadow { box-shadow: 10px 10px 0px #000000; }
+    .brutal-shadow-sm { box-shadow: 5px 5px 0px #000000; }
+    .brutal-shadow-lg { box-shadow: 16px 16px 0px #000000; }
+    .brutal-shadow-yellow { box-shadow: 6px 6px 0px #FFD700; }
+    .brutal-shadow-red { box-shadow: 6px 6px 0px #FF3B00; }
+
+    .text-sticker {
+      color: #FFFFFF;
+      -webkit-text-stroke: 2px #000000;
+      text-shadow: 4px 4px 0px #000000;
+      font-weight: 900;
+    }
+
+    .grid-bg-yellow {
+      background-color: #FFD700;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.08) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.08) 2px, transparent 2px);
+      background-size: 36px 36px;
+    }
+
+    .grid-bg-dark {
+      background-color: #000000;
+      background-image:
+        linear-gradient(rgba(255, 215, 0, 0.1) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 215, 0, 0.1) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+    }
+
+    .grid-bg-pastel {
+      background-color: #D0E5FF;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.1) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 2px, transparent 2px);
+      background-size: 40px 40px;
+    }
+
+    .burst-badge {
+      background-color: #FF3B00;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 900;
+      text-transform: uppercase;
+      clip-path: polygon(
+        50% 0%, 61% 14%, 79% 9%, 82% 27%, 100% 34%, 91% 50%,
+        100% 66%, 82% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%,
+        21% 91%, 18% 73%, 0% 66%, 9% 50%, 0% 34%, 18% 27%,
+        21% 9%, 39% 14%
+      );
+    }
+
+    /* Export canvases: 540x540 -> 2x = 1080x1080 | 540x960 -> 2x = 1080x1920 */
+    .ad-square {
+      width: 540px;
+      height: 540px;
+      flex-shrink: 0;
+    }
+
+    .ad-story {
+      width: 405px;
+      height: 720px;
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-fast {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 8s linear infinite;
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-8">
+
+  <!-- Studio Header -->
+  <header class="max-w-7xl mx-auto mb-10 text-center">
+    <div class="inline-flex items-center gap-2 px-5 py-2 bg-[#FF3B00] text-white font-black text-xs sm:text-sm uppercase tracking-widest border-4 border-black mb-4 brutal-shadow-yellow">
+      ⚡ M4Y CAMPAIGN STUDIO • NEO-BRUTALIST EDITION
+    </div>
+    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-3 leading-none">
+      FREE WEBSITE IN <span class="bg-[#FFD700] text-black px-3 border-4 border-black inline-block">24 HOURS</span> AD KIT
+    </h1>
+    <p class="text-zinc-300 font-bold max-w-2xl mx-auto text-sm sm:text-base">
+      Built directly in M4Y's Neo-Brutalist theme (<code class="text-[#FFD700]">#FFD700</code> / <code class="text-[#FF3B00]">#FF3B00</code> / <code class="text-white">#000000</code>). Export high-res PNGs or copy ready-to-run ad copy below.
+    </p>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-16">
+
+    <!-- ================= SECTION 1: 1:1 FEED ADS (A/B VARIANTS) ================= -->
+    <section class="bg-white text-black border-4 border-black p-6 sm:p-8 brutal-shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b-4 border-black">
+        <div>
+          <span class="px-3 py-1 bg-[#FF3B00] text-white font-black text-xs uppercase tracking-widest border-2 border-black mr-2">META / INSTAGRAM / LINKEDIN FEED</span>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight inline-block mt-2 sm:mt-0">
+            1:1 Square Ad Creatives (A/B Test Pack)
+          </h2>
+        </div>
+        <span class="font-mono-tech font-extrabold text-xs bg-[#FFD700] text-black border-2 border-black px-3 py-1.5">
+          1080×1080 PX EXPORT
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-10 items-start">
+
+        <!-- AD VARIANT A: VIBRANT YELLOW FLAGSHIP -->
+        <div class="flex flex-col items-center">
+          <div id="ad-feed-yellow" class="ad-square grid-bg-yellow text-black border-4 border-black p-7 flex flex-col justify-between brutal-shadow relative overflow-hidden select-none">
+
+            <!-- Top Bar -->
+            <div class="flex justify-between items-center relative z-10">
+              <div class="flex items-center gap-2">
+                <div class="bg-black text-white px-3.5 py-1.5 font-black text-xl border-2 border-black tracking-tighter">
+                  M<span class="text-[#FF3B00]">4</span>Y
+                </div>
+                <span class="font-mono-tech text-[11px] font-extrabold uppercase bg-white border-2 border-black px-2 py-1">
+                  M4Y.WORLD
+                </span>
+              </div>
+              <div class="bg-black text-[#FFD700] px-3 py-1.5 font-mono-tech text-xs font-extrabold uppercase border-2 border-black">
+                ⚡ 24-HOUR DELIVERY
+              </div>
+            </div>
+
+            <!-- Jagged Burst Badge -->
+            <div class="burst-badge w-28 h-28 flex flex-col items-center justify-center absolute top-16 right-5 rotate-6 z-20 p-2">
+              <span class="text-[10px] font-black tracking-wider leading-none">100%</span>
+              <span class="text-2xl font-black leading-none my-0.5">FREE</span>
+              <span class="text-[10px] font-black tracking-wider leading-none bg-black text-[#FFD700] px-1.5 py-0.5 mt-0.5">₹0 COST</span>
+            </div>
+
+            <!-- Hero Headline -->
+            <div class="relative z-10 my-1">
+              <div class="inline-block bg-[#0044FF] text-white px-3 py-1 text-[11px] font-black uppercase tracking-widest border-2 border-black mb-2.5">
+                LIMITED BUSINESS OFFER
+              </div>
+              <h3 class="text-[42px] font-black uppercase tracking-tighter leading-[0.94] text-black">
+                NEED A<br />
+                WEBSITE?<br />
+                <span class="inline-block bg-black text-[#FFD700] px-2.5 py-1 mt-1 border-2 border-black">
+                  GET IT FREE.
+                </span>
+              </h3>
+              <div class="mt-2.5 inline-block bg-white text-black px-3 py-1 border-2 border-black font-black text-sm uppercase tracking-tight brutal-shadow-sm">
+                🚀 AVAILABLE WITHIN <span class="text-[#FF3B00]">24 HOURS</span>
+              </div>
+            </div>
+
+            <!-- Offer Breakdown Card -->
+            <div class="bg-white border-4 border-black brutal-shadow-sm relative z-10">
+              <div class="bg-black text-white px-3.5 py-1.5 flex justify-between items-center font-mono-tech text-[11px] font-extrabold uppercase">
+                <span class="text-[#FFD700]">WHAT YOU GET IN 24H:</span>
+                <span class="text-[#FF3B00]">NO CATCH</span>
+              </div>
+              <div class="p-3.5 space-y-1.5 text-xs font-extrabold">
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#FFD700] border-2 border-black px-1.5 py-0.5 text-[10px] font-black">01</span>
+                  <span>Custom High-Converting Business Website</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#D0E5FF] border-2 border-black px-1.5 py-0.5 text-[10px] font-black">02</span>
+                  <span>Mobile-First + SEO + WhatsApp Lead Button</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#FF3B00] text-white border-2 border-black px-1.5 py-0.5 text-[10px] font-black">03</span>
+                  <span>Engineered By 2 CS Founders — ₹0 Build Fee</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom CTA Strip -->
+            <div class="pt-3 border-t-4 border-black flex justify-between items-center relative z-10">
+              <div class="bg-[#FF3B00] text-white px-4 py-2 border-2 border-black font-black text-xs uppercase tracking-wider brutal-shadow-sm">
+                DM "WEBSITE" OR TAP LINK →
+              </div>
+              <div class="text-right font-mono-tech text-[11px] font-extrabold leading-tight">
+                <div>WA: +91 92587 35381</div>
+                <div class="text-black/75">@M4Y.AGENCY</div>
+              </div>
+            </div>
+
+          </div>
+
+          <button onclick="downloadAd('ad-feed-yellow', 'M4Y_Free_Website_24H_Feed.png', 2)" class="mt-5 bg-[#FFD700] text-black px-6 py-3 font-black text-sm uppercase tracking-wider border-4 border-black brutal-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
+            ⬇️ Download Variant A (1080×1080 PNG)
+          </button>
+        </div>
+
+        <!-- AD VARIANT B: DARK HIGH-CONTRAST -->
+        <div class="flex flex-col items-center">
+          <div id="ad-feed-dark" class="ad-square grid-bg-dark text-white border-4 border-black p-7 flex flex-col justify-between brutal-shadow relative overflow-hidden select-none">
+
+            <!-- Top Accent Bar -->
+            <div class="absolute top-0 left-0 right-0 h-2.5 bg-[#FF3B00]"></div>
+
+            <!-- Header -->
+            <div class="flex justify-between items-center pt-1">
+              <div class="bg-white text-black px-3.5 py-1.5 font-black text-xl border-2 border-white tracking-tighter">
+                M<span class="text-[#FF3B00]">4</span>Y
+              </div>
+              <div class="bg-[#0044FF] text-white px-3 py-1 font-mono-tech text-xs font-extrabold uppercase border-2 border-white">
+                LIVE IN 24 HOURS ⏱️
+              </div>
+            </div>
+
+            <!-- Headline -->
+            <div>
+              <div class="inline-block bg-[#FF3B00] text-white px-3 py-1 text-[11px] font-black uppercase tracking-widest border-2 border-white mb-3">
+                STOP WAITING WEEKS FOR AGENCIES
+              </div>
+              <h3 class="text-[40px] font-black uppercase tracking-tighter leading-[0.95]">
+                YOUR NEW<br />
+                WEBSITE.<br />
+                <span class="bg-[#FFD700] text-black px-2.5 py-0.5 inline-block mt-1 border-2 border-white">
+                  100% FREE.
+                </span>
+              </h3>
+              <p class="mt-3 text-xs font-bold text-zinc-300 max-w-md leading-snug">
+                Don't pay ₹25,000+ upfront. We design, code &amp; launch your business website within <span class="text-[#FFD700] font-black">24 hours</span> for free.
+              </p>
+            </div>
+
+            <!-- 24-Hour Timeline Cards -->
+            <div class="grid grid-cols-3 gap-2.5 text-black">
+              <div class="bg-white border-2 border-white p-3">
+                <div class="font-mono-tech text-xs font-black text-[#FF3B00]">01 HOUR</div>
+                <div class="font-black text-xs uppercase mt-1 leading-tight">Send Your Details</div>
+              </div>
+              <div class="bg-[#FFD700] border-2 border-white p-3">
+                <div class="font-mono-tech text-xs font-black text-black">12 HOURS</div>
+                <div class="font-black text-xs uppercase mt-1 leading-tight">We Engineer It</div>
+              </div>
+              <div class="bg-[#FF3B00] text-white border-2 border-white p-3">
+                <div class="font-mono-tech text-xs font-black text-[#FFD700]">24 HOURS</div>
+                <div class="font-black text-xs uppercase mt-1 leading-tight">Site Goes Live</div>
+              </div>
+            </div>
+
+            <!-- Bottom CTA -->
+            <div class="bg-white text-black p-3.5 border-2 border-white flex justify-between items-center">
+              <div>
+                <div class="text-[10px] font-mono-tech font-black uppercase text-[#FF3B00]">FIRST 10 BRANDS THIS WEEK</div>
+                <div class="font-black text-base uppercase tracking-tight">CLAIM AT M4Y.WORLD</div>
+              </div>
+              <div class="bg-black text-[#FFD700] px-4 py-2 font-black text-xs uppercase tracking-wider">
+                FREE →
+              </div>
+            </div>
+
+          </div>
+
+          <button onclick="downloadAd('ad-feed-dark', 'M4Y_Free_Website_24H_Dark.png', 2)" class="mt-5 bg-black text-[#FFD700] px-6 py-3 font-black text-sm uppercase tracking-wider border-4 border-black brutal-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
+            ⬇️ Download Variant B (1080×1080 PNG)
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: 9:16 STORY / REELS + MOTION AD + COPY ================= -->
+    <section class="bg-white text-black border-4 border-black p-6 sm:p-8 brutal-shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b-4 border-black">
+        <div>
+          <span class="px-3 py-1 bg-[#0044FF] text-white font-black text-xs uppercase tracking-widest border-2 border-black mr-2">STORIES / REELS / WHATSAPP STATUS</span>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight inline-block mt-2 sm:mt-0">
+            9:16 Vertical Ad + Kinetic Motion Preview + Copy
+          </h2>
+        </div>
+        <span class="font-mono-tech font-extrabold text-xs bg-[#FFD700] text-black border-2 border-black px-3 py-1.5">
+          1080×1920 PX EXPORT
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- 9:16 VERTICAL STATIC STORY AD -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div id="ad-story-916" class="ad-story grid-bg-pastel text-black border-4 border-black flex flex-col justify-between brutal-shadow relative overflow-hidden select-none">
+
+            <!-- Top Ticker -->
+            <div class="bg-black text-[#FFD700] py-2 px-3 border-b-4 border-black font-mono-tech text-[10px] font-extrabold uppercase tracking-widest flex justify-between items-center">
+              <span>⚡ FREE WEBSITE</span>
+              <span class="text-[#FF3B00]">•</span>
+              <span>24H DELIVERY</span>
+              <span class="text-[#FF3B00]">•</span>
+              <span>M4Y.WORLD</span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <!-- Brand Row -->
+              <div class="flex justify-between items-center">
+                <div class="bg-black text-white px-3 py-1 font-black text-lg border-2 border-black tracking-tighter">
+                  M<span class="text-[#FFD700]">4</span>Y
+                </div>
+                <span class="bg-[#FF3B00] text-white px-2.5 py-1 text-[10px] font-black uppercase border-2 border-black">
+                  🔥 ₹0 BUILD FEE
+                </span>
+              </div>
+
+              <!-- Headline -->
+              <div>
+                <h3 class="text-[34px] font-black uppercase tracking-tighter leading-[0.95]">
+                  NEED A<br />
+                  WEBSITE?<br />
+                  <span class="bg-[#FFD700] px-2 py-0.5 border-2 border-black inline-block mt-1">
+                    IT'S FREE.
+                  </span>
+                </h3>
+                <div class="mt-2 inline-block bg-black text-white px-3 py-1 font-mono-tech text-xs font-extrabold uppercase">
+                  AVAILABLE WITHIN 24 HOURS ⚡
+                </div>
+              </div>
+
+              <!-- 3-Step Cards -->
+              <div class="space-y-2.5">
+                <div class="bg-white border-2 border-black p-3 brutal-shadow-sm">
+                  <div class="text-[10px] font-mono-tech font-black text-[#FF3B00] uppercase">01 / CUSTOM DESIGN</div>
+                  <div class="text-xs font-extrabold mt-0.5">Modern Neo-Brutalist or clean UI built specifically for your business.</div>
+                </div>
+                <div class="bg-[#FFD700] border-2 border-black p-3 brutal-shadow-sm">
+                  <div class="text-[10px] font-mono-tech font-black text-black uppercase">02 / LEAD-READY</div>
+                  <div class="text-xs font-extrabold mt-0.5">Mobile responsive, fast loading &amp; WhatsApp inquiry button included.</div>
+                </div>
+                <div class="bg-black text-white border-2 border-black p-3">
+                  <div class="text-[10px] font-mono-tech font-black text-[#FFD700] uppercase">03 / LIVE IN 24 HOURS</div>
+                  <div class="text-xs font-bold text-zinc-200 mt-0.5">Built by 2 CS Engineers. Zero junior managers. Zero hidden fees.</div>
+                </div>
+              </div>
+
+              <!-- CTA Safe Zone -->
+              <div class="pt-2">
+                <div class="bg-[#FF3B00] text-white text-center py-3 px-4 border-4 border-black font-black text-sm uppercase tracking-wider brutal-shadow-sm">
+                  DM "FREE" OR VISIT M4Y.WORLD ↗
+                </div>
+                <div class="mt-2.5 flex justify-between items-center font-mono-tech text-[10px] font-extrabold text-black">
+                  <span>WA: +91 92587 35381</span>
+                  <span>@M4Y.AGENCY</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button onclick="downloadAd('ad-story-916', 'M4Y_Free_Website_24H_Story.png', 2.6667)" class="mt-5 bg-[#FF3B00] text-white px-6 py-3 font-black text-sm uppercase tracking-wider border-4 border-black brutal-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
+            ⬇️ Download Story/Reels (1080×1920 PNG)
+          </button>
+        </div>
+
+        <!-- RIGHT COLUMN: ANIMATED MOTION AD + AD COPY -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Live Kinetic Motion Ad Preview -->
+          <div class="bg-[#F4F4F5] border-4 border-black p-5 brutal-shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <span class="bg-black text-[#FFD700] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold uppercase">MOTION AD PREVIEW (16:9 / WEB BANNER)</span>
+                <h3 class="font-black text-lg uppercase mt-1">Kinetic Neo-Brutalist Promo Loop</h3>
+              </div>
+              <button onclick="playMotionAd()" class="bg-[#FFD700] text-black px-4 py-2 font-black text-xs uppercase border-2 border-black brutal-shadow-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer">
+                ▶ Replay Animation
+              </button>
+            </div>
+
+            <div id="motion-stage" class="w-full aspect-video bg-[#FFD700] border-4 border-black relative overflow-hidden flex flex-col justify-between p-5 sm:p-7 select-none">
+              <div class="bg-black text-white py-1 overflow-hidden border-2 border-black">
+                <div class="animate-marquee-fast font-mono-tech text-[10px] font-extrabold uppercase tracking-widest text-[#FFD700]">
+                  <span class="mx-4">⚡ FREE WEBSITE IN 24 HOURS</span>
+                  <span class="mx-4 text-[#FF3B00]">●</span>
+                  <span class="mx-4">₹0 BUILD COST</span>
+                  <span class="mx-4 text-[#FF3B00]">●</span>
+                  <span class="mx-4">M4Y.WORLD</span>
+                  <span class="mx-4 text-[#FF3B00]">●</span>
+                  <span class="mx-4">⚡ FREE WEBSITE IN 24 HOURS</span>
+                  <span class="mx-4 text-[#FF3B00]">●</span>
+                  <span class="mx-4">₹0 BUILD COST</span>
+                  <span class="mx-4 text-[#FF3B00]">●</span>
+                  <span class="mx-4">M4Y.WORLD</span>
+                </div>
+              </div>
+
+              <div class="my-auto py-2">
+                <div class="motion-el inline-block bg-[#FF3B00] text-white px-3 py-1 text-xs font-black uppercase border-2 border-black mb-2">
+                  LIMITED OFFER • 24H LAUNCH
+                </div>
+                <div class="motion-el text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-[0.92] text-black">
+                  NEED A WEBSITE?<br />
+                  <span class="bg-black text-[#FFD700] px-2 inline-block mt-1">GET IT FOR FREE.</span>
+                </div>
+                <div class="motion-el mt-3 text-xs sm:text-sm font-black uppercase bg-white border-2 border-black inline-block px-3 py-1.5 brutal-shadow-sm">
+                  BUILT &amp; AVAILABLE WITHIN 24 HOURS ⚡
+                </div>
+              </div>
+
+              <div class="motion-el flex justify-between items-center border-t-4 border-black pt-3">
+                <span class="bg-black text-white px-3 py-1 font-black text-sm">M<span class="text-[#FF3B00]">4</span>Y</span>
+                <span class="bg-[#0044FF] text-white px-4 py-1.5 font-black text-xs uppercase border-2 border-black">
+                  CLAIM NOW → M4Y.WORLD
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ready-to-Use Ad Copy -->
+          <div class="bg-[#F4F4F5] border-4 border-black p-5 brutal-shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="bg-black text-white px-3 py-1 text-xs font-black uppercase tracking-widest">
+                BATTLE-TESTED AD COPY (COPY-PASTE)
+              </span>
+              <button onclick="copyAdText()" id="copy-btn" class="bg-white text-black px-3 py-1 text-xs font-black uppercase border-2 border-black hover:bg-[#FFD700] cursor-pointer">
+                📋 Copy Primary Text
+              </button>
+            </div>
+
+            <div id="ad-copy-text" class="bg-white p-4 border-2 border-black text-xs sm:text-sm font-bold space-y-2.5 leading-relaxed">
+              <p><strong>Need a website for your business? Get one built for FREE — live within 24 hours. ⚡</strong></p>
+              <p>Stop waiting 4 weeks or paying ₹25,000+ upfront just to get online. At <strong>M4Y (Marketing 4 You)</strong>, two software engineers will design, build, and launch your business website in <strong>under 24 hours — at ₹0 build cost.</strong></p>
+              <p>✅ Custom, high-converting design (no generic templates)<br />
+              ✅ Mobile-friendly + fast loading + SEO ready<br />
+              ✅ Direct WhatsApp &amp; lead capture integration<br />
+              ✅ Delivered and live within 24 hours</p>
+              <p class="text-[#FF3B00] font-black">👉 DM us "WEBSITE" or visit m4y.world (WhatsApp: +91 92587 35381) to claim your free 24-hour build slot!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-black">
+              <div class="bg-white p-3 border-2 border-black">
+                <div class="text-[#FF3B00] uppercase">Meta Headline</div>
+                <div class="mt-1 font-bold">Free Website — Live in 24 Hours ⚡</div>
+              </div>
+              <div class="bg-white p-3 border-2 border-black">
+                <div class="text-[#0044FF] uppercase">CTA Button</div>
+                <div class="mt-1 font-bold">Send Message / Learn More</div>
+              </div>
+              <div class="bg-white p-3 border-2 border-black">
+                <div class="text-black uppercase">Target Audience</div>
+                <div class="mt-1 font-bold">Local Businesses, Startups, Coaches, D2C Founders</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function downloadAd(elementId, fileName, scaleFactor) {
+      const element = document.getElementById(elementId);
+      html2canvas(element, {
+        scale: scaleFactor || 2,
+        useCORS: true,
+        backgroundColor: null
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+      });
+    }
+
+    function playMotionAd() {
+      if (typeof gsap === 'undefined') return;
+      gsap.fromTo('#motion-stage .motion-el',
+        { y: 28, opacity: 0, scale: 0.96 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.12, ease: 'back.out(1.6)' }
+      );
+    }
+
+    function copyAdText() {
+      const text = document.getElementById('ad-copy-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => { btn.innerText = '📋 Copy Primary Text'; }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', playMotionAd);
+  </script>
+
+</body>
+</html>

@@ -1,3 +1,5 @@
+import { guides } from "./guides";
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -10,9 +12,12 @@ export interface BlogPost {
   date: string;
   featured: boolean;
   gradient: string;
+  /** Optional long-form HTML. Falls back to excerpt + content when absent. */
+  body?: string;
+  faqs?: { q: string; a: string }[];
 }
 
-export const blogPosts: BlogPost[] = [
+const coreBlogPosts: BlogPost[] = [
   {
     id: "blog-1",
     title: "Can You Get a Website for Free? Free Builders vs. Free 48-Hour Custom Prototype",
@@ -133,4 +138,36 @@ export const blogPosts: BlogPost[] = [
     featured: false,
     gradient: "from-[#0044FF] to-[#000000]",
   },
+  {
+    id: "blog-9",
+    title: "Free Websites vs. Cheap Templates vs. Free 48H Custom Prototypes: Honest Breakdown",
+    slug: "free-websites-vs-cheap-templates-custom-prototype",
+    excerpt:
+      "Searching for free websites or cheap website development? Learn why cheap templates hurt rankings and how M4Y validates a custom Next.js website free in 48 hours.",
+    content:
+      "Many founders compare 'free websites' and 'cheap website design' before launching. Free template builders restrict custom domains and embed bloated scripts that hurt Core Web Vitals and Google rankings. M4Y bridges both worlds globally: we craft a FREE 48-hour interactive prototype first, then let you pick only the modules you need via our Custom Package Builder with full Git code ownership.",
+    category: "Web Engineering & SEO",
+    author: "Kishalay Sharma",
+    readTime: "5 min read",
+    date: "2026-12-10",
+    featured: true,
+    gradient: "from-[#FFD700] to-[#0044FF]",
+  },
+  {
+    id: "blog-10",
+    title: "Why Global Brands Pair AI Engineering With Focused Meta Ads Instead of Bloat Agencies",
+    slug: "global-ai-engineering-plus-meta-ads-agency-guide",
+    excerpt:
+      "How top global companies connect Next.js websites, AI WhatsApp agents, and Technical SEO/GEO directly with Click-to-WhatsApp Meta Ads and sharp post designs.",
+    content:
+      "Instead of hiring one agency for generic social posts and another contractor for your website, modern brands partner with an engineering-led studio. Marketing For You (M4Y) builds AI automations, RAG chatbots, websites, and mobile apps worldwide while pairing them strictly with Meta Ads (Conversions API) and crisp social post designs for measurable revenue.",
+    category: "Global Strategy",
+    author: "Bhairav K Sharma",
+    readTime: "6 min read",
+    date: "2026-12-11",
+    featured: true,
+    gradient: "from-[#000000] to-[#FF3B00]",
+  },
 ];
+
+export const blogPosts: BlogPost[] = [...guides, ...coreBlogPosts];

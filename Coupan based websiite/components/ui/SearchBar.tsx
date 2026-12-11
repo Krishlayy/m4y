@@ -80,12 +80,12 @@ export function SearchBar({
     (normalized.length > 0 || matchedShops.length > 0) &&
     (matchedShops.length > 0 || matchedOffers.length > 0);
 
-  const heightClass = size === 'lg' ? 'h-12 text-base' : 'h-11 text-sm';
+  const heightClass = size === 'lg' ? 'h-12 text-sm sm:text-base' : 'h-11 text-sm';
 
   return (
     <div ref={containerRef} className="relative w-full">
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-brand)]"
+        className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-brand)]"
         aria-hidden="true"
       />
       <input
@@ -98,7 +98,7 @@ export function SearchBar({
         }}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={`block w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white pl-10 pr-11 font-medium text-[var(--color-text)] shadow-[var(--shadow-sm)] transition duration-150 placeholder:text-[var(--color-text-muted)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-brand)] focus:outline-none ${heightClass}`}
+        className={`block w-full rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] pl-11 pr-11 font-medium text-[var(--color-text)] shadow-[var(--shadow-sm)] transition duration-150 placeholder:text-[var(--color-text-muted)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-brand)] focus:outline-none ${heightClass}`}
       />
       {value.length > 0 && (
         <button
@@ -108,7 +108,7 @@ export function SearchBar({
             setFocused(false);
           }}
           aria-label="Clear search"
-          className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text)]"
+          className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text)]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -118,12 +118,12 @@ export function SearchBar({
         <div
           role="region"
           aria-label="Search suggestions"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-md)]"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-md)]"
         >
           {matchedShops.length > 0 && (
             <div className="p-2">
-              <p className="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {normalized ? 'Matching Stores' : 'Popular Stores'}
+              <p className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                {normalized ? 'Matching Restaurants & Shops' : 'Popular Spots'}
               </p>
               <div className="space-y-0.5">
                 {matchedShops.map((shop) =>
@@ -146,10 +146,10 @@ export function SearchBar({
                             width={28}
                             height={28}
                             loading="lazy"
-                            className="h-7 w-7 shrink-0 rounded-[var(--radius-sm)] border border-[var(--color-border)] object-cover"
+                            className="h-7 w-7 shrink-0 rounded-lg border border-[var(--color-border)] object-cover"
                           />
                         ) : (
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
                             <Store className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                         )}
@@ -178,10 +178,10 @@ export function SearchBar({
                             width={28}
                             height={28}
                             loading="lazy"
-                            className="h-7 w-7 shrink-0 rounded-[var(--radius-sm)] border border-[var(--color-border)] object-cover"
+                            className="h-7 w-7 shrink-0 rounded-lg border border-[var(--color-border)] object-cover"
                           />
                         ) : (
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
                             <Store className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                         )}
@@ -202,7 +202,7 @@ export function SearchBar({
 
           {matchedOffers.length > 0 && (
             <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-muted)]/60 p-2">
-              <p className="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <p className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
                 Matching Coupons
               </p>
               <div className="space-y-0.5">
@@ -211,7 +211,7 @@ export function SearchBar({
                     key={offer.id}
                     href={`/offers/${offer.shopSlug}`}
                     onClick={() => setFocused(false)}
-                    className="flex min-h-[44px] items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2 transition hover:bg-white"
+                    className="flex min-h-[44px] items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2 transition hover:bg-[var(--color-surface)]"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <Tag
@@ -222,10 +222,10 @@ export function SearchBar({
                         {offer.title}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-[var(--color-brand-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--color-brand-hover)]">
+                    <span className="shrink-0 rounded-full bg-[var(--color-brand-subtle)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-brand)]">
                       {offer.discountType === 'PERCENT'
-                        ? `${offer.discountValue}% OFF`
-                        : `₹${offer.discountValue} OFF`}
+                        ? `${offer.discountValue}% off`
+                        : `₹${offer.discountValue} off`}
                     </span>
                   </Link>
                 ))}

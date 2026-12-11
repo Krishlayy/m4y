@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import {
   getDb,
   queryOne,
@@ -204,10 +204,19 @@ export async function setPortalSessionCookie(
     shopId: overrideShopId !== undefined ? overrideShopId : user.shop_id,
   });
 
+  const reqHeaders = await headers();
+  const forwardedProto = reqHeaders.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const originHeader = reqHeaders.get('origin') ?? '';
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? '').trim();
+  const isHttps =
+    forwardedProto === 'https' ||
+    originHeader.startsWith('https://') ||
+    appUrl.startsWith('https://');
+
   cookieStore.set(SESSION_COOKIE_NAMES[portal], token, {
     httpOnly: true,
     sameSite: portal === 'OWNER' ? 'strict' : 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' && isHttps,
     path: '/',
     maxAge: portal === 'OWNER' ? OWNER_SESSION_TTL_SECONDS : SESSION_TTL_SECONDS,
   });

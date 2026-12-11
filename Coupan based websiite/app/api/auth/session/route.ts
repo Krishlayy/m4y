@@ -3,6 +3,11 @@ import { NextResponse } from 'next/server';
 import { getPortalSession } from '@/lib/auth';
 import { handleApiError, parsePortalType } from '@/lib/api-response';
 
+import {
+  hasCustomerCompletedProfile,
+  isPlanCurrentlyActive,
+} from '@/lib/coupon-service';
+
 export async function GET(request: NextRequest) {
   try {
     const portalParam = request.nextUrl.searchParams.get('portal') ?? 'CUSTOMER';
@@ -22,6 +27,11 @@ export async function GET(request: NextRequest) {
         name: session.user.name,
         role: session.user.role,
         shopId: session.user.shop_id,
+        referralCode: session.user.referral_code,
+        profileCompleted: hasCustomerCompletedProfile(session.user),
+        activePlan: session.user.active_plan,
+        planExpiresAt: session.user.plan_expires_at,
+        isPlanActive: isPlanCurrentlyActive(session.user),
       },
       shop: session.shop
         ? {

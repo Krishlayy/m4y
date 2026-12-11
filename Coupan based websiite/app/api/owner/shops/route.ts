@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       description?: unknown;
       imageUrl?: unknown;
       address?: unknown;
+      mapsUrl?: unknown;
       shopCode?: unknown;
     };
 
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
         typeof body.description === 'string' ? body.description : '',
       imageUrl: typeof body.imageUrl === 'string' ? body.imageUrl : null,
       address: typeof body.address === 'string' ? body.address : '',
+      mapsUrl: typeof body.mapsUrl === 'string' ? body.mapsUrl : null,
       shopCode: typeof body.shopCode === 'string' ? body.shopCode : undefined,
     });
 
@@ -84,6 +86,7 @@ export async function PATCH(request: Request) {
       description?: unknown;
       imageUrl?: unknown;
       address?: unknown;
+      mapsUrl?: unknown;
     };
 
     const shopId = Number(body.shopId);
@@ -109,6 +112,12 @@ export async function PATCH(request: Request) {
             ? body.imageUrl
             : undefined,
       address: typeof body.address === 'string' ? body.address : '',
+      mapsUrl:
+        body.mapsUrl === null
+          ? null
+          : typeof body.mapsUrl === 'string'
+            ? body.mapsUrl
+            : undefined,
     });
 
     return NextResponse.json({ ok: true, shop });

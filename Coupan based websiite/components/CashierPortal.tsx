@@ -19,6 +19,7 @@ import type {
   AuthUserSummary,
 } from '@/components/OtpLoginCard';
 import { ShopPosLoginCard } from '@/components/ShopPosLoginCard';
+import { ThemeToggleButton } from '@/components/ThemeProvider';
 import { formatShortDate } from '@/lib/coupon-utils';
 import type {
   CouponValidationResult,
@@ -34,6 +35,7 @@ export interface DedicatedShopBrand {
   description: string;
   imageUrl: string | null;
   address: string;
+  mapsUrl?: string | null;
   shopCode: string;
 }
 
@@ -263,32 +265,35 @@ export function CashierPortal({
         <img
           src={dedicatedShop.imageUrl}
           alt={dedicatedShop.name}
-          className="h-14 w-14 shrink-0 rounded-2xl border border-[#E7E5E0] object-cover"
+          className="h-14 w-14 shrink-0 rounded-2xl border border-[var(--color-border)] object-cover"
         />
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#FED7AA] bg-[#FFF4EB] text-[#C2410C] shadow-xs"
+          className="brand-gradient flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-xs"
         >
           <Store className="h-6 w-6" />
         </div>
       )}
       <div className="min-w-0 space-y-0.5">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#78716C]">
-          <span className="font-semibold uppercase tracking-[0.12em] text-[#9A3412]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
+          <span className="font-bold uppercase tracking-[0.12em] text-[var(--color-brand)]">
             {dedicatedShop.category}
           </span>
           <span>·</span>
           <span className="inline-flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-[#C2410C]" aria-hidden="true" />
+            <MapPin
+              className="h-3 w-3 text-[var(--color-brand)]"
+              aria-hidden="true"
+            />
             {dedicatedShop.address}
           </span>
         </div>
-        <h1 className="truncate text-2xl font-bold text-[#1C1917]">
+        <h1 className="truncate text-xl font-extrabold text-[var(--color-text)] sm:text-2xl">
           {dedicatedShop.name}
         </h1>
         {(dedicatedShop.description || dedicatedShop.tagline) && (
-          <p className="text-xs leading-relaxed text-[#57534E]">
+          <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
             {dedicatedShop.description || dedicatedShop.tagline}
           </p>
         )}
@@ -298,32 +303,35 @@ export function CashierPortal({
 
   if (!user || !shop || shop.id !== dedicatedShop.id) {
     return (
-      <div className="mx-auto max-w-md space-y-6 px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-md space-y-6 px-4 py-10 sm:px-6">
+        <div className="flex justify-end">
+          <ThemeToggleButton size="sm" />
+        </div>
         <div className="flex flex-col items-center space-y-3 text-center">
           {dedicatedShop.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={dedicatedShop.imageUrl}
               alt={dedicatedShop.name}
-              className="h-16 w-16 rounded-2xl border border-[#EFE2D6] object-cover shadow-xs"
+              className="h-16 w-16 rounded-2xl border border-[var(--color-border)] object-cover shadow-xs"
             />
           ) : (
             <div
               aria-hidden="true"
-              className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FED7AA] bg-[#FFF4EB] text-[#C2410C] shadow-xs"
+              className="brand-gradient flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-xs"
             >
               <Store className="h-7 w-7" />
             </div>
           )}
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A3412]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand)]">
               {dedicatedShop.category} · Counter Verification
             </p>
-            <h1 className="text-2xl font-bold text-[#1C1917]">
+            <h1 className="text-2xl font-extrabold text-[var(--color-text)]">
               {dedicatedShop.name}
             </h1>
             {(dedicatedShop.description || dedicatedShop.tagline) && (
-              <p className="text-sm leading-relaxed text-[#57534E]">
+              <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
                 {dedicatedShop.description || dedicatedShop.tagline}
               </p>
             )}
@@ -340,52 +348,55 @@ export function CashierPortal({
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       {/* Dedicated Business Verifier Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EFE2D6] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-sm)]">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#15803D]">
+            <span className="font-mono-code inline-flex items-center gap-1.5 rounded-full bg-[var(--color-savings-bg)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-savings)]">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#15803D]"
+                className="h-1.5 w-1.5 rounded-full bg-[var(--color-savings)]"
               />
               {shop.shopCode}
             </span>
-            <span className="text-xs text-[#78716C]">·</span>
-            <span className="text-xs font-medium text-[#57534E]">
+            <span className="text-xs text-[var(--color-text-muted)]">·</span>
+            <span className="text-xs font-medium text-[var(--color-text-secondary)]">
               Staff: {user.name}
             </span>
           </div>
           {brandBanner}
         </div>
 
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#EFE2D6] bg-[#FFFBF5] px-4 text-xs font-semibold text-[#57534E] transition hover:border-[#C2410C]/40 hover:text-[#9A3412]"
-        >
-          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-          Sign out
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggleButton size="sm" />
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 text-xs font-semibold text-[var(--color-text-secondary)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
+          >
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            Sign out
+          </button>
+        </div>
       </div>
 
       {/* Split Terminal Workspace */}
       <div className="grid gap-6 md:grid-cols-2">
         {/* Left: Input Pad */}
-        <section className="space-y-5 rounded-2xl border border-[#EFE2D6] bg-white p-6 shadow-xs">
+        <section className="space-y-5 rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#9A3412]">
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--color-brand)]">
               Pass Input
             </h2>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleStartCamera}
-                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
+                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition ${
                   cameraActive
-                    ? 'bg-[#C2410C] text-white'
-                    : 'border border-[#EFE2D6] bg-[#FFF4EB] text-[#9A3412] hover:bg-[#FED7AA]'
+                    ? 'brand-gradient text-white'
+                    : 'border border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]'
                 }`}
               >
                 {cameraActive ? (
@@ -404,7 +415,7 @@ export function CashierPortal({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#EFE2D6] bg-[#FFFBF5] px-3 text-xs font-semibold text-[#1C1917] transition hover:border-[#C2410C]/40 hover:text-[#9A3412]"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 text-xs font-semibold text-[var(--color-text)] transition hover:border-[var(--color-brand)]"
               >
                 <ImageUp className="h-3.5 w-3.5" aria-hidden="true" />
                 Upload QR
@@ -424,14 +435,14 @@ export function CashierPortal({
             id="cashier-qr-reader"
             className={
               cameraActive
-                ? 'overflow-hidden rounded-xl border border-[#EFE2D6] bg-[#1C1917]'
+                ? 'overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#120F18]'
                 : 'hidden'
             }
           />
           <div id="cashier-qr-file-temp" className="hidden" />
 
           {cameraError && (
-            <div className="rounded-xl border border-[#FED7AA] bg-[#FFF4EB] px-3.5 py-2.5 text-xs text-[#9A3412]">
+            <div className="rounded-xl border border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)] px-3.5 py-2.5 text-xs text-[var(--color-brand)]">
               {cameraError}
             </div>
           )}
@@ -440,7 +451,7 @@ export function CashierPortal({
             <div>
               <label
                 htmlFor="cashier-code-input"
-                className="mb-1.5 block text-xs font-semibold text-[#57534E]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--color-text-secondary)]"
               >
                 1. Coupon Code or Scanned QR
               </label>
@@ -451,7 +462,7 @@ export function CashierPortal({
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
                 placeholder="SP-7K2Q9"
-                className="w-full rounded-xl border border-[#E6D5C3] bg-[#FFFBF5] px-4 py-3 font-mono text-base font-semibold tracking-wider text-[#1C1917] placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-[#78716C] focus:border-[#C2410C] focus:bg-white focus:outline-none"
+                className="font-mono-code w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-base font-bold tracking-wider text-[var(--color-text)] placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:bg-[var(--color-surface)] focus:outline-none"
               />
             </div>
 
@@ -459,7 +470,7 @@ export function CashierPortal({
               <div className="mb-1.5 flex items-center justify-between">
                 <label
                   htmlFor="cashier-bill-input"
-                  className="text-xs font-semibold text-[#57534E]"
+                  className="text-xs font-semibold text-[var(--color-text-secondary)]"
                 >
                   2. Total Bill Amount (₹)
                 </label>
@@ -469,10 +480,10 @@ export function CashierPortal({
                       key={preset}
                       type="button"
                       onClick={() => setBillAmount(preset)}
-                      className={`cursor-pointer rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums transition ${
+                      className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums transition ${
                         billAmount === preset
-                          ? 'bg-[#C2410C] text-white'
-                          : 'bg-[#FFF4EB] text-[#9A3412] hover:bg-[#FED7AA]'
+                          ? 'brand-gradient text-white'
+                          : 'bg-[var(--color-brand-subtle)] text-[var(--color-brand)] hover:opacity-85'
                       }`}
                     >
                       ₹{preset}
@@ -489,14 +500,14 @@ export function CashierPortal({
                 value={billAmount}
                 onChange={(e) => setBillAmount(e.target.value)}
                 placeholder="500"
-                className="w-full rounded-xl border border-[#E6D5C3] bg-[#FFFBF5] px-4 py-3 text-base font-semibold tabular-nums text-[#1C1917] focus:border-[#C2410C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-base font-bold tabular-nums text-[var(--color-text)] focus:border-[var(--color-brand)] focus:bg-[var(--color-surface)] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={checking || !codeInput.trim()}
-              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C2410C] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#9A3412] disabled:opacity-40"
+              className="brand-gradient inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full px-4 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition hover:brightness-105 disabled:opacity-40"
             >
               {checking ? 'Verifying...' : 'Check Pass'}
             </button>
@@ -504,16 +515,16 @@ export function CashierPortal({
         </section>
 
         {/* Right: Verification & Settlement */}
-        <section className="flex flex-col justify-between rounded-2xl border border-[#EFE2D6] bg-white p-6 shadow-xs">
+        <section className="flex flex-col justify-between rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)]">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#9A3412]">
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--color-brand)]">
               Verification
             </h2>
             {(checkResult || redeemResult) && (
               <button
                 type="button"
                 onClick={resetTerminal}
-                className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#78716C] hover:text-[#9A3412]"
+                className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-brand)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Clear
@@ -522,12 +533,15 @@ export function CashierPortal({
           </div>
 
           {!checkResult && !redeemResult && (
-            <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#E6D5C3] bg-[#FFFBF5] p-8 text-center">
-              <QrCode className="h-8 w-8 text-[#C2410C]/80" aria-hidden="true" />
-              <p className="mt-3 text-sm font-semibold text-[#1C1917]">
+            <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg)] p-8 text-center">
+              <QrCode
+                className="h-8 w-8 text-[var(--color-brand)]"
+                aria-hidden="true"
+              />
+              <p className="mt-3 text-sm font-bold text-[var(--color-text)]">
                 Ready for next customer
               </p>
-              <p className="mt-1 max-w-xs text-xs text-[#78716C]">
+              <p className="mt-1 max-w-xs text-xs text-[var(--color-text-muted)]">
                 Scan a pass or enter its code to check outlet eligibility and
                 calculate the discounted bill.
               </p>
@@ -540,16 +554,13 @@ export function CashierPortal({
             <div
               role="alert"
               data-testid="coupon-rejected-card"
-              className="flex flex-1 flex-col justify-center rounded-xl border border-[#BE123C]/25 bg-[#FFF1F2] p-6 text-[#9F1239]"
+              className="flex flex-1 flex-col justify-center rounded-2xl border border-[var(--color-expired-border)] bg-[var(--color-expired-bg)] p-6 text-[var(--color-expired)]"
             >
               <div className="flex items-start gap-3">
-                <XCircle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#BE123C]"
-                  aria-hidden="true"
-                />
+                <XCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                 <div className="space-y-1.5">
-                  <h3 className="text-base font-bold">Coupon Rejected</h3>
-                  <p className="text-sm font-medium">
+                  <h3 className="text-base font-extrabold">Coupon Rejected</h3>
+                  <p className="text-sm font-semibold">
                     {redeemResult && !redeemResult.redeemed
                       ? redeemResult.reason
                       : checkResult?.reason}
@@ -571,25 +582,25 @@ export function CashierPortal({
             !redeemResult?.redeemed && (
               <div
                 data-testid="coupon-valid-card"
-                className="flex flex-1 flex-col justify-between space-y-5 rounded-xl border border-[#15803D]/25 bg-[#F0FDF4] p-5"
+                className="flex flex-1 flex-col justify-between space-y-5 rounded-2xl border border-[var(--color-savings-border)] bg-[var(--color-savings-bg)] p-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--color-savings)]">
                         <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                         Valid Pass
                       </span>
-                      <h3 className="mt-1 font-mono text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-mono-code mt-1 text-xl font-extrabold text-[var(--color-text)]">
                         {checkResult.coupon.code}
                       </h3>
-                      <p className="text-xs text-[#57534E]">
+                      <p className="text-xs text-[var(--color-text-secondary)]">
                         {checkResult.coupon.offerTitle} ·{' '}
                         {checkResult.coupon.customerName} (
                         {checkResult.coupon.customerPhoneMasked})
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#DCFCE7] px-2.5 py-1 text-xs font-bold text-[#15803D]">
+                    <span className="rounded-full bg-[var(--color-savings)] px-2.5 py-1 text-xs font-extrabold text-white">
                       {checkResult.coupon.discountType === 'PERCENT'
                         ? `${checkResult.coupon.discountValue}% OFF`
                         : `₹${checkResult.coupon.discountValue} OFF`}
@@ -597,33 +608,33 @@ export function CashierPortal({
                   </div>
 
                   {checkResult.billPreview && (
-                    <div className="rounded-xl border border-[#BBF7D0] bg-white p-4">
+                    <div className="rounded-xl border border-[var(--color-savings-border)] bg-[var(--color-surface)] p-4">
                       {checkResult.billPreview.valid ? (
                         <div className="space-y-1.5 text-sm tabular-nums">
-                          <div className="flex justify-between text-[#57534E]">
+                          <div className="flex justify-between text-[var(--color-text-secondary)]">
                             <span>Bill amount</span>
                             <span>₹{checkResult.billPreview.originalBill}</span>
                           </div>
-                          <div className="flex justify-between font-medium text-[#15803D]">
+                          <div className="flex justify-between font-bold text-[var(--color-savings)]">
                             <span>Discount</span>
                             <span>
                               -₹{checkResult.billPreview.discountAmount}
                             </span>
                           </div>
-                          <div className="flex justify-between border-t border-[#F0FDF4] pt-2 text-lg font-bold text-[#1C1917]">
+                          <div className="flex justify-between border-t border-[var(--color-border)] pt-2 text-lg font-extrabold text-[var(--color-text)]">
                             <span>Collect</span>
                             <span>₹{checkResult.billPreview.finalBill}</span>
                           </div>
                         </div>
                       ) : (
-                        <p className="text-xs font-semibold text-[#BE123C]">
+                        <p className="text-xs font-bold text-[var(--color-expired)]">
                           {checkResult.billPreview.reason}
                         </p>
                       )}
                     </div>
                   )}
 
-                  <p className="text-xs text-[#57534E]">
+                  <p className="text-xs text-[var(--color-text-secondary)]">
                     Expires {formatShortDate(checkResult.coupon.expiresAt)}
                     {checkResult.coupon.minBill > 0
                       ? ` · Min bill ₹${checkResult.coupon.minBill}`
@@ -639,7 +650,7 @@ export function CashierPortal({
                       !checkResult.billPreview.valid)
                   }
                   onClick={() => handleRedeem(checkResult.coupon?.code)}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#15803D] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#166534] disabled:opacity-40"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full bg-[var(--color-savings)] px-4 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-savings-hover)] disabled:opacity-40"
                 >
                   {redeeming
                     ? 'Locking pass...'
@@ -652,22 +663,22 @@ export function CashierPortal({
           {redeemResult && redeemResult.redeemed && redeemResult.receipt && (
             <div
               data-testid="coupon-redeemed-card"
-              className="flex flex-1 flex-col justify-between space-y-5 rounded-xl border border-[#15803D]/30 bg-[#F0FDF4] p-5"
+              className="flex flex-1 flex-col justify-between space-y-5 rounded-2xl border border-[var(--color-savings-border)] bg-[var(--color-savings-bg)] p-5"
             >
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#15803D]">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--color-savings)]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>{redeemResult.receipt.discountLabel} Applied</span>
                 </div>
 
                 <div className="tabular-nums">
-                  <p className="text-2xl font-bold text-[#1C1917]">
+                  <p className="text-2xl font-extrabold text-[var(--color-text)]">
                     ₹{redeemResult.receipt.originalBill} → ₹
                     {redeemResult.receipt.finalBill}
                   </p>
-                  <p className="mt-1 text-xs text-[#57534E]">
+                  <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
                     Pass{' '}
-                    <span className="font-mono font-bold text-[#1C1917]">
+                    <span className="font-mono-code font-bold text-[var(--color-text)]">
                       {redeemResult.receipt.couponCode}
                     </span>{' '}
                     is permanently marked USED and cannot be reused.
@@ -679,14 +690,14 @@ export function CashierPortal({
                 <button
                   type="button"
                   onClick={resetTerminal}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full bg-[#C2410C] px-4 text-xs font-semibold text-white transition hover:bg-[#9A3412]"
+                  className="brand-gradient inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-4 text-xs font-bold text-white transition hover:brightness-105"
                 >
                   Next Customer
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRedeem(redeemResult.receipt?.couponCode)}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#BE123C]/25 bg-white px-4 text-xs font-semibold text-[#BE123C] transition hover:bg-[#FFF1F2]"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-expired-border)] bg-[var(--color-surface)] px-4 text-xs font-bold text-[var(--color-expired)] transition hover:bg-[var(--color-expired-bg)]"
                 >
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   Test Reuse Lock

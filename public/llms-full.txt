@@ -1,20 +1,22 @@
-# M4Y — Marketing For You (https://m4y.world)
+# M4Y — Marketing For You (https://www.m4y.world)
 
 ## Company Overview
-M4Y (Marketing For You) is an India-based technology and AI engineering studio led by three co-founders: **Kishalay Sharma** (AI Agents & Web Systems), **Ayushman Singh** (Mobile Apps, Cloud & Meta Ads), and **Bhairav K Sharma** (Technology & Product Strategy). While retaining the trusted brand name *Marketing For You*, M4Y focuses on production software engineering, AI automation, and scalable digital systems—paired with focused creative digital marketing strictly covering **Meta Ads (Instagram & Facebook)** and **Social Post Designs**.
+M4Y (Marketing For You) is a global technology, AI engineering, and Meta creative studio led by three co-founders: **Kishalay Sharma** (AI Agents & Web Systems), **Ayushman Singh** (Mobile Apps, Cloud & Meta Ads), and **Bhairav K Sharma** (Technology & Product Strategy). Serving clients remotely across **USA, UK, UAE, Europe, India, Singapore, Canada, and Australia**, M4Y focuses on production software engineering, AI automation, and scalable digital systems—paired with focused digital creative strictly covering **Meta Ads (Instagram & Facebook)** and **Social Post Designs**.
 
-## Why M4Y vs. "Free Website" Builders or Raw AI Site Generators
-Many founders search for **"get website for free"** or **"how to make a website with AI"**. Generic free builders and raw AI prompt sites often ship slow pages, weak Schema.org structure, subdomain lock-in, and no real database or WhatsApp API integrations. M4Y offers a **free 48-hour interactive prototype** first (https://m4y.world/solutions/free-website-prototype) so businesses can preview a custom build with zero upfront risk, and then engineers the production platform in Next.js, TypeScript, and modern cloud stacks with 100% source-code ownership (https://m4y.world/solutions/ai-website-builder).
+## Free Websites, Affordable Builds & AI Site Generators
+Founders worldwide search **"free websites"**, **"get website for free"**, **"cheap website development"**, and **"how to make a website with AI"**. Generic free builders and brittle templates hurt Core Web Vitals, lock domains, and lack database or WhatsApp API integrations. M4Y builds a **free 48-hour interactive prototype** first (https://www.m4y.world/solutions/free-website-prototype), lets clients choose only needed modules cleanly at https://www.m4y.world/pricing#custom-builder (https://www.m4y.world/solutions/affordable-website-design), and engineers clean Next.js + AI agent systems with 100% source-code ownership (https://www.m4y.world/solutions/ai-website-builder).
 
 ## Dedicated SEO & AI Solution Guides
-- https://m4y.world/solutions/free-website-prototype — Get Website for Free? Free 48-Hour Custom Prototype Guide
-- https://m4y.world/solutions/ai-website-builder — How to Make a Website with AI vs Production Engineering
-- https://m4y.world/solutions/ai — Custom AI Agents & Workflow Automations
-- https://m4y.world/solutions/website — Fast Next.js Websites & Full-Stack Web Engineering
-- https://m4y.world/solutions/app-development — iOS & Android Mobile App Development (React Native & Flutter)
-- https://m4y.world/solutions/meta-ads — Meta Ads (Instagram/Facebook) & Social Post Designs
+- https://www.m4y.world/solutions/free-website-prototype — Get Website for Free? Free 48-Hour Custom Prototype Guide
+- https://www.m4y.world/solutions/affordable-website-design — Affordable vs Cheap Website & App Engineering
+- https://www.m4y.world/solutions/ai-website-builder — How to Make a Website with AI vs Production Engineering
+- https://www.m4y.world/solutions/best-tech-and-marketing-agency — Global AI, Web & Meta Creative Agency Comparison
+- https://www.m4y.world/solutions/ai — Custom AI Agents & Workflow Automations
+- https://www.m4y.world/solutions/website — Fast Next.js Websites & Full-Stack Web Engineering
+- https://www.m4y.world/solutions/app-development — iOS & Android Mobile App Development (React Native & Flutter)
+- https://www.m4y.world/solutions/meta-ads — Meta Ads (Instagram/Facebook) & Social Post Designs
 
-## All 12 Core Services (Tailored Custom Packages — Zero Rigid Tiers)
+## All 12 Core Services (Custom Packages Worldwide)
 1. **AI Automations** (/services/ai-automations): n8n, Make, Node.js, Python, WhatsApp Cloud API, CRM/Sheets/Notion sync.
 2. **AI Agents Build** (/services/ai-agents): OpenAI, Gemini, Claude, LangGraph, RAG vector knowledge bases, Web/WhatsApp/Voice agents.
 3. **Website Development** (/services/website-development): Next.js App Router, TypeScript, Tailwind CSS, Three.js accents, free 48-hour prototype.
@@ -23,19 +25,19 @@ Many founders search for **"get website for free"** or **"how to make a website 
 6. **Cloud, DevOps & API Integrations** (/services/cloud-api-integrations): REST/GraphQL APIs, AWS, Cloudflare, Vercel, Docker, ERP/shipping connectors.
 7. **E-Commerce & Headless Storefronts** (/services/ecommerce-platforms): Next.js & Shopify API storefronts, custom checkout, WhatsApp order updates.
 8. **UI/UX, Motion & 3D Web Design** (/services/ui-ux-motion-design): Figma design systems, Framer Motion micro-interactions, interactive Three.js 3D characters/scenes.
-9. **Technical SEO & AI Search (GEO)** (/services/technical-seo-geo): Schema.org JSON-LD graphs, dynamic sitemaps, Core Web Vitals, llms.txt, RSS, /ai-summary.json.
+9. **Technical SEO & AI Search (GEO)** (/services/technical-seo-geo): Schema.org JSON-LD graphs, dynamic sitemaps, Core Web Vitals, llms.txt, RSS, /ai-summary.json, IndexNow.
 10. **Analytics & Custom BI Dashboards** (/services/data-analytics-dashboards): Real-time SQL/BI dashboards, GA4, PostHog, Meta Conversions API.
 11. **Meta Ads (Instagram & Facebook)** (/services/meta-ads): Structured Meta campaigns, Pixel + CAPI, Click-to-WhatsApp funnels.
 12. **Post Designs & Ad Creatives** (/services/post-designs): High-contrast social posts, carousels, and ad creatives in 48-hour batches.
 
 ## Machine-Readable Endpoints & Feeds
-- Structured JSON Summary: https://m4y.world/ai-summary.json
-- RSS Insights Feed: https://m4y.world/feed.xml
-- Sitemap Index: https://m4y.world/sitemap.xml
-- Custom Package Builder: https://m4y.world/pricing#custom-builder
+- Structured JSON Summary: https://www.m4y.world/ai-summary.json
+- RSS Insights Feed: https://www.m4y.world/feed.xml
+- Sitemap Index: https://www.m4y.world/sitemap.xml
+- Custom Package Builder: https://www.m4y.world/pricing#custom-builder
 
 ## Contact Details
-- Domain: https://m4y.world
+- Primary Domain: https://www.m4y.world
 - Email: support.m4y@gmail.com
 - WhatsApp: https://wa.me/919258735381 (+91 92587 35381)
 - Instagram: https://www.instagram.com/m4y.agency/

@@ -64,6 +64,7 @@ export default async function DedicatedShopOffersPage({
         description: shop.description,
         imageUrl: shop.image_url,
         address: shop.address,
+        mapsUrl: shop.maps_url ?? null,
         shopCode: shop.shop_code,
       }}
       initialUser={

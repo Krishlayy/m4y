@@ -76,4 +76,18 @@ export const faqs: FAQ[] = [
       "You work directly with co-founders Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma—no middlemen, junior account layers, or outsourcing.",
     category: "general",
   },
+  {
+    id: "faq-11",
+    question: "Is M4Y more affordable than large agencies while delivering global quality?",
+    answer:
+      "Yes. Because you work directly with our three co-founders and select only the exact modules you need inside our Custom Package Builder, there are zero bloated agency retainers—and every project begins with a free 48-hour prototype.",
+    category: "general",
+  },
+  {
+    id: "faq-12",
+    question: "Does M4Y work with clients globally outside India?",
+    answer:
+      "Yes. M4Y builds and deploys AI agents, Next.js websites, mobile apps, and Meta Ads globally for clients across the USA, UK, UAE, Europe, Singapore, Canada, Australia, and India.",
+    category: "general",
+  },
 ];

@@ -5,6 +5,7 @@ import {
   Bell,
   LogOut,
   MapPin,
+  Navigation,
   QrCode,
   RefreshCw,
   ShieldCheck,
@@ -16,6 +17,7 @@ import {
 import type { AuthUserSummary } from '@/components/OtpLoginCard';
 import { CustomerGoogleCard } from '@/components/CustomerGoogleCard';
 import { QrCodeDisplay } from '@/components/QrCodeDisplay';
+import { ThemeToggleButton } from '@/components/ThemeProvider';
 import type { DedicatedShopBrand } from '@/components/CashierPortal';
 import {
   CouponCard,
@@ -29,7 +31,10 @@ import {
   Tabs,
   Toast,
 } from '@/components/ui/Primitives';
-import { formatShortDate } from '@/lib/coupon-utils';
+import {
+  buildGoogleMapsDirectionsUrl,
+  formatShortDate,
+} from '@/lib/coupon-utils';
 import type {
   CustomerCouponView,
   PublicOfferView,
@@ -191,8 +196,8 @@ export function ShopOffersPortal({
 
   return (
     <div className="mx-auto max-w-[var(--container-max)] space-y-6 px-4 py-6 sm:px-6 sm:py-10">
-      {/* Store Header with Fixed Logo, Coupon Count, Rating, & Trust Signal */}
-      <section className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
+      {/* Store Header */}
+      <section className="rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)] sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="flex items-start gap-4">
             {shop.imageUrl ? (
@@ -203,12 +208,12 @@ export function ShopOffersPortal({
                 width={80}
                 height={80}
                 loading="lazy"
-                className="h-16 w-16 shrink-0 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white object-cover sm:h-20 sm:w-20"
+                className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] object-cover sm:h-20 sm:w-20"
               />
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-brand)] text-white sm:h-20 sm:w-20"
+                className="brand-gradient flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-white sm:h-20 sm:w-20"
               >
                 <Store className="h-8 w-8" />
               </div>
@@ -229,17 +234,17 @@ export function ShopOffersPortal({
                 </Badge>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[var(--color-text)] sm:text-4xl">
                 {shop.name}
               </h1>
 
               {(shop.description || shop.tagline) && (
-                <p className="text-base leading-relaxed text-[var(--color-text-secondary)]">
+                <p className="text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
                   {shop.description || shop.tagline}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-[var(--color-text-muted)]">
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[var(--color-text-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <MapPin
                     className="h-3.5 w-3.5 text-[var(--color-brand)]"
@@ -247,6 +252,19 @@ export function ShopOffersPortal({
                   />
                   {shop.address}
                 </span>
+                <a
+                  href={buildGoogleMapsDirectionsUrl({
+                    name: shop.name,
+                    address: shop.address,
+                    mapsUrl: shop.mapsUrl,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)] px-3 py-1 font-bold text-[var(--color-brand)] transition hover:bg-[var(--color-brand)] hover:text-white"
+                >
+                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Get Directions (Google Maps)</span>
+                </a>
                 <span className="inline-flex items-center gap-1 text-[var(--color-savings)]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Counter-verified single-use codes
@@ -256,23 +274,19 @@ export function ShopOffersPortal({
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <ThemeToggleButton size="sm" />
             {user ? (
-              <div className="flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] py-1.5 pl-3.5 pr-1.5">
+              <div className="flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-muted)] py-1 pl-3.5 pr-1">
                 <div className="text-xs">
                   <span className="font-bold text-[var(--color-text)]">
                     {user.name}
                   </span>
-                  {(user.email || user.phone) && (
-                    <span className="ml-2 font-mono text-[var(--color-text-muted)]">
-                      {user.email ?? user.phone}
-                    </span>
-                  )}
                 </div>
                 <button
                   type="button"
                   onClick={handleLogout}
                   aria-label="Sign out"
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-white px-3 text-xs font-semibold text-[var(--color-brand-hover)] transition hover:bg-[var(--color-brand-subtle)]"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-brand)] transition hover:bg-[var(--color-brand-subtle)]"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Sign out</span>
@@ -284,15 +298,15 @@ export function ShopOffersPortal({
                 variant="primary"
                 onClick={() => setAuthModalOpen(true)}
               >
-                Continue with Google
+                Sign in to Unlock
               </Button>
             )}
           </div>
         </div>
       </section>
 
-      {/* Filter Tabs: All / Codes / Deals / No Min Spend / My Passes */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-3.5 shadow-[var(--shadow-sm)]">
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 shadow-[var(--shadow-sm)]">
         <Tabs
           label="Store coupon filters"
           value={activeTab}
@@ -312,13 +326,13 @@ export function ShopOffersPortal({
             },
             {
               value: 'CODES',
-              label: '% Off Codes',
+              label: '% Off',
               count: offers.filter((o) => o.discountType === 'PERCENT').length,
               icon: <Tag className="h-3.5 w-3.5" aria-hidden="true" />,
             },
             {
               value: 'DEALS',
-              label: 'Flat Deals',
+              label: 'Flat ₹ Off',
               count: offers.filter((o) => o.discountType === 'FLAT').length,
             },
             {
@@ -339,6 +353,7 @@ export function ShopOffersPortal({
           <Button
             type="button"
             variant="secondary"
+            className="min-h-[38px] px-4 text-xs"
             onClick={() => void fetchShopState()}
             disabled={refreshingWallet}
           >
@@ -361,7 +376,7 @@ export function ShopOffersPortal({
               ))}
             </div>
           ) : filteredOffers.length === 0 ? (
-            <div className="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-strong)] bg-white p-10 text-center">
+            <div className="rounded-[24px] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
               <Bell
                 className="mx-auto h-8 w-8 text-[var(--color-brand)]"
                 aria-hidden="true"
@@ -390,7 +405,7 @@ export function ShopOffersPortal({
                     onChange={(e) => setNotifyEmail(e.target.value)}
                     placeholder="you@example.com"
                     aria-label="Email address for coupon alerts"
-                    className="h-11 flex-1 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 text-sm text-[var(--color-text)] focus:border-[var(--color-brand)] focus:bg-white focus:outline-none"
+                    className="h-11 flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 text-sm text-[var(--color-text)] focus:border-[var(--color-brand)] focus:outline-none"
                   />
                   <Button type="submit" variant="primary">
                     Notify Me
@@ -451,7 +466,7 @@ export function ShopOffersPortal({
               />
             </div>
           ) : coupons.length === 0 ? (
-            <div className="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-strong)] bg-white p-12 text-center">
+            <div className="rounded-[24px] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-12 text-center">
               <p className="text-base font-bold text-[var(--color-text)]">
                 No passes claimed yet for {shop.name}
               </p>
@@ -474,7 +489,7 @@ export function ShopOffersPortal({
                 return (
                   <article
                     key={coupon.id}
-                    className={`flex flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-white shadow-[var(--shadow-sm)] ${
+                    className={`flex flex-col overflow-hidden rounded-[24px] border bg-[var(--color-surface)] shadow-[var(--shadow-sm)] ${
                       isUsed || isExpired
                         ? 'border-[var(--color-border)] opacity-75 grayscale-[25%]'
                         : 'border-[var(--color-brand-border)]'
@@ -491,7 +506,7 @@ export function ShopOffersPortal({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-bold uppercase tracking-wider text-[var(--color-brand-hover)]">
+                          <p className="truncate text-xs font-bold uppercase tracking-wider text-[var(--color-brand)]">
                             {shop.name}
                           </p>
                           <h2 className="mt-1 truncate text-base font-bold text-[var(--color-text)]">
@@ -533,7 +548,7 @@ export function ShopOffersPortal({
                       />
 
                       {isUsed && coupon.originalBill !== null ? (
-                        <div className="mt-4 flex items-center justify-between rounded-[var(--radius-md)] bg-[var(--color-brand-subtle)] px-3 py-2 text-xs tabular-nums text-[var(--color-text-secondary)]">
+                        <div className="mt-4 flex items-center justify-between rounded-[var(--radius-md)] bg-[var(--color-savings-bg)] px-3 py-2 text-xs tabular-nums text-[var(--color-text-secondary)]">
                           <span>Bill ₹{coupon.originalBill}</span>
                           <span className="font-semibold text-[var(--color-savings)]">
                             -₹{coupon.discountAmount}
@@ -558,35 +573,35 @@ export function ShopOffersPortal({
         </section>
       )}
 
-      {/* QR Code Modal */}
+      {/* Page 7 Immersive QR Code Modal */}
       <Modal
         open={Boolean(qrModalOffer?.collectedCoupon)}
         onClose={() => setQrModalOffer(null)}
         title={`${shop.name} Pass`}
       >
         {qrModalOffer?.collectedCoupon && (
-          <div className="space-y-4">
-            <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 text-sm">
-              <p className="font-bold text-[var(--color-text)]">
-                {qrModalOffer.title}
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
-                Expires {formatShortDate(qrModalOffer.validUntil)} · {shop.address}
-              </p>
-            </div>
-            <QrCodeDisplay
-              code={qrModalOffer.collectedCoupon.code}
-              qrPayload={qrModalOffer.collectedCoupon.qrPayload}
-              size={200}
-              used={qrModalOffer.collectedCoupon.status === 'USED'}
-              onCopied={(code) =>
-                setToast({
-                  variant: 'success',
-                  message: `Copied ${code}!`,
-                })
-              }
-            />
-          </div>
+          <QrCodeDisplay
+            immersive
+            code={qrModalOffer.collectedCoupon.code}
+            qrPayload={qrModalOffer.collectedCoupon.qrPayload}
+            size={192}
+            used={qrModalOffer.collectedCoupon.status === 'USED'}
+            shopName={`${shop.name} · ${shop.address}`}
+            discountLabel={
+              qrModalOffer.discountType === 'PERCENT'
+                ? `${qrModalOffer.discountValue}% off your bill`
+                : `₹${qrModalOffer.discountValue} off your bill`
+            }
+            minBill={qrModalOffer.minBill}
+            validTillLabel={formatShortDate(qrModalOffer.validUntil)}
+            passTierLabel="Store Pass"
+            onCopied={(code) =>
+              setToast({
+                variant: 'success',
+                message: `Copied ${code}!`,
+              })
+            }
+          />
         )}
       </Modal>
 

@@ -70,6 +70,7 @@ export default async function DedicatedPosPage({
         description: targetShop.description,
         imageUrl: targetShop.image_url,
         address: targetShop.address,
+        mapsUrl: targetShop.maps_url ?? null,
         shopCode: targetShop.shop_code,
       }}
     />

@@ -1,0 +1,21 @@
+/* VOICE: calm, warm, unhurried – a morning on a hill farm.
+   IDEA: a dawn landscape you walk into; the sun rises as you scroll and the jar rises out of the meadow.
+   PICTURE: layered Pir Panjal hills, Gir cows, mist, the real ghee jar.
+   COLOUR+TYPE: ivory morning light, forest green, ghee gold. Lora + Poppins + Tiro Devanagari.
+   LAYOUT: pinned hero → word-by-word statement → sideways product walk → ghee spotlight → journey → call. */
+:root{--bg:#fbf7ec;--ink:#1c2b1e;--mute:#5a6a5c;--brand:#1f4d2b;--brand2:#3d7a3f;--accent:#c8921f;--soft:#f1ead8;--line:rgba(31,77,43,.14);--card:#fffdf7}
+.stage{perspective:1000px}
+.s-milk{background:#e9f1e8}.s-ghee{background:#fbecb4}.s-curd{background:#f4e0cd}.s-chaas{background:#dcecd9}
+
+/* intro */
+.intro{background:var(--bg);color:var(--brand);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro .hands{width:min(170px,40vw);margin:0 auto}
+.intro .hands .ln{fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.8s .2s cubic-bezier(.6,0,.3,1) forwards}
+.intro .hands .lf{fill:#4f8a3e;opacity:0;transform-origin:100px 200px;animation:pop .8s 1.5s forwards}
+.intro .hands .glow{animation:breathe 3s ease-in-out infinite}
+.intro .nm{font:64px/1.1 var(--dev);margin:18px 0 6px;opacity:0;animation:up 1s 1.3s forwards;color:var(--brand)}
+.intro .wl{font:500 18px var(--display);font-style:italic;opacity:0;animation:up 1s 1.7s forwards;color:var(--brand2)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes breathe{50%{opacity:.6;transform:scale(1.06)}}

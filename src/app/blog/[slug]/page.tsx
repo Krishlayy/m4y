@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getBlogBySlug } from "@/lib/public-data";
 import { blogPosts } from "@/data/blog";
 import { getSiteUrl } from "@/lib/site-url";
-import { buildBreadcrumbJsonLd } from "@/lib/seo-schema";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
@@ -76,6 +76,9 @@ export default async function BlogArticlePage({
     { name: blog.title, path: `/blog/${slug}` },
   ]);
 
+  const faqs = blogPosts.find((b) => b.slug === slug)?.faqs;
+  const faqJsonLd = faqs?.length ? buildFaqJsonLd(faqs) : null;
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -110,6 +113,14 @@ export default async function BlogArticlePage({
           __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <div className="min-h-screen bg-white text-black font-sans flex flex-col overflow-x-hidden">
         <Navbar />
 
@@ -160,7 +171,7 @@ export default async function BlogArticlePage({
             <div className="max-w-4xl mx-auto space-y-10">
               <article className="bg-white border-4 border-black p-8 sm:p-12 shadow-[8px_8px_0_#000] text-base sm:text-lg font-bold text-black/85 leading-relaxed">
                 <div
-                  className="space-y-5 [&>p]:leading-relaxed"
+                  className="space-y-5 [&>p]:leading-relaxed [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-black [&_h2]:uppercase [&_h2]:tracking-tight [&_a]:text-[#0044FF] [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:mb-2 [&_table]:w-full [&_table]:border-2 [&_table]:border-black [&_th]:border [&_th]:border-black [&_th]:p-2 [&_th]:text-left [&_td]:border [&_td]:border-black [&_td]:p-2 [&_code]:bg-[#F4F4F5] [&_code]:px-1"
                   dangerouslySetInnerHTML={{ __html: blog.content }}
                 />
               </article>

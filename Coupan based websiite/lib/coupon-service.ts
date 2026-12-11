@@ -17,23 +17,57 @@ import {
   generateQrToken,
   isIsoExpired,
   maskPhone,
+  normalizeSafeMapsUrl,
   parseScannedPayload,
 } from './coupon-utils.ts';
-import {
-  getDb,
-  queryAll,
-  queryOne,
-  runSql,
-  type CouponRow,
-  type DiscountType,
-  type InValue,
-  type OfferRow,
-  type OfferStatus,
-  type RedemptionOutcome,
-  type ShopRow,
-  type UserRow,
+import type {
+  ContactMessageRow,
+  CouponRow,
+  DiscountType,
+  InValue,
+  OfferRow,
+  OfferStatus,
+  OrderType,
+  PaymentOrderRow,
+  PlanType,
+  RedemptionOutcome,
+  ShopRow,
+  UserRow,
 } from './db.ts';
+import { getDb, queryAll, queryOne, runSql } from './db.ts';
+import {
+  createCashfreeOrder,
+  fetchCashfreeOrderStatus,
+  getCashfreeConfig,
+} from './cashfree.ts';
 import { dispatchOtpSms } from './sms.ts';
+
+function buildReferralCode(name: string): string {
+  const prefix =
+    name
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 3) || 'USR';
+  const suffix = crypto.randomBytes(3).toString('hex').toUpperCase().slice(0, 5);
+  return `SP${prefix}${suffix}`;
+}
+
+export function hasCustomerCompletedProfile(user: Pick<UserRow, 'name' | 'phone' | 'profile_completed'>): boolean {
+  const cleanName = (user.name ?? '').trim();
+  const hasName = cleanName.length >= 2 && cleanName !== 'Guest Customer';
+  const hasPhone = Boolean(user.phone && user.phone.trim().length >= 10);
+  return hasName && hasPhone && user.profile_completed !== 0;
+}
+
+export function isPlanCurrentlyActive(user: Pick<UserRow, 'active_plan' | 'plan_expires_at'>): boolean {
+  if (user.active_plan !== 'MONTHLY' && user.active_plan !== 'YEARLY') {
+    return false;
+  }
+  if (!user.plan_expires_at) {
+    return false;
+  }
+  return !isIsoExpired(user.plan_expires_at);
+}
 
 export class ServiceError extends Error {
   status: number;
@@ -246,20 +280,29 @@ export async function verifyOtpChallenge(params: {
     if (params.portal === 'CUSTOMER') {
       const cleanName = params.name?.trim();
       if (!user) {
+        const refCode = buildReferralCode(cleanName || 'Customer');
+        const hasRealName = Boolean(cleanName && cleanName !== 'Guest Customer');
         const insertRes = await runSql(
           tx,
-          `INSERT INTO users (phone, name, role, shop_id, created_at)
-           VALUES (?, ?, 'CUSTOMER', NULL, ?)`,
-          [normalizedPhone, cleanName || 'Guest Customer', now.toISOString()]
+          `INSERT INTO users (phone, name, role, shop_id, referral_code, profile_completed, created_at)
+           VALUES (?, ?, 'CUSTOMER', NULL, ?, ?, ?)`,
+          [
+            normalizedPhone,
+            cleanName || 'Guest Customer',
+            refCode,
+            hasRealName ? 1 : 0,
+            now.toISOString(),
+          ]
         );
         user = await queryOne<UserRow>(tx, 'SELECT * FROM users WHERE id = ?', [
           insertRes.lastInsertRowid,
         ]);
       } else if (cleanName && user.name === 'Guest Customer') {
-        await runSql(tx, 'UPDATE users SET name = ? WHERE id = ?', [
-          cleanName,
-          user.id,
-        ]);
+        await runSql(
+          tx,
+          'UPDATE users SET name = ?, profile_completed = 1 WHERE id = ?',
+          [cleanName, user.id]
+        );
         user = await queryOne<UserRow>(tx, 'SELECT * FROM users WHERE id = ?', [
           user.id,
         ]);
@@ -399,15 +442,20 @@ export async function registerCustomerWithPassword(params: {
 
   const pwdHash = hashPassword(params.password);
   const now = new Date().toISOString();
+  const refCode = buildReferralCode(cleanName);
+  const profileCompleted =
+    idInfo.kind === 'phone' && cleanName !== 'Guest Customer' ? 1 : 0;
   const res = await runSql(
     db,
-    `INSERT INTO users (phone, email, password_hash, name, role, shop_id, created_at)
-     VALUES (?, ?, ?, ?, 'CUSTOMER', NULL, ?)`,
+    `INSERT INTO users (phone, email, password_hash, name, role, shop_id, referral_code, profile_completed, created_at)
+     VALUES (?, ?, ?, ?, 'CUSTOMER', NULL, ?, ?, ?)`,
     [
       idInfo.kind === 'phone' ? idInfo.value : null,
       idInfo.kind === 'email' ? idInfo.value : null,
       pwdHash,
       cleanName,
+      refCode,
+      profileCompleted,
       now,
     ]
   );
@@ -699,15 +747,18 @@ export async function authenticateGoogleCustomer(params: {
     return updated;
   }
 
+  const displayName = params.name.trim() || 'Customer';
+  const refCode = buildReferralCode(displayName);
   const res = await runSql(
     db,
-    `INSERT INTO users (phone, email, google_sub, avatar_url, name, role, shop_id, created_at)
-     VALUES (NULL, ?, ?, ?, ?, 'CUSTOMER', NULL, ?)`,
+    `INSERT INTO users (phone, email, google_sub, avatar_url, name, role, shop_id, referral_code, profile_completed, created_at)
+     VALUES (NULL, ?, ?, ?, ?, 'CUSTOMER', NULL, ?, 0, ?)`,
     [
       email,
       params.googleSub,
       params.avatarUrl ?? null,
-      params.name.trim() || 'Customer',
+      displayName,
+      refCode,
       now,
     ]
   );
@@ -914,8 +965,12 @@ export interface ShopDirectoryItem {
   description: string;
   imageUrl: string | null;
   address: string;
+  mapsUrl: string | null;
   shopCode: string;
   totalOffers: number;
+  isTopRated: boolean;
+  topRatedRank: number | null;
+  rating: number;
 }
 
 export async function listShopsDirectory(params?: {
@@ -969,14 +1024,19 @@ export async function listShopsDirectory(params?: {
     description: string;
     image_url: string | null;
     address: string;
+    maps_url: string | null;
     shop_code: string;
     total_offers: number;
+    is_top_rated: number;
+    top_rated_rank: number | null;
+    rating: number;
   }>(
     db,
-    `SELECT id, slug, name, category, tagline, description, image_url, address, shop_code, total_offers
+    `SELECT id, slug, name, category, tagline, description, image_url, address, maps_url, shop_code, total_offers,
+            is_top_rated, top_rated_rank, rating
      FROM shops
      ${whereSql}
-     ORDER BY id ASC
+     ORDER BY is_top_rated DESC, COALESCE(top_rated_rank, 9999) ASC, id ASC
      LIMIT ? OFFSET ?`,
     [...args, pageSize, offset]
   );
@@ -997,8 +1057,12 @@ export async function listShopsDirectory(params?: {
       description: s.description ?? '',
       imageUrl: s.image_url ?? null,
       address: s.address,
+      mapsUrl: s.maps_url ?? null,
       shopCode: s.shop_code,
       totalOffers: s.total_offers,
+      isTopRated: s.is_top_rated === 1,
+      topRatedRank: s.top_rated_rank ?? null,
+      rating: typeof s.rating === 'number' ? s.rating : 4.8,
     })),
     categories: catRows.map((c) => c.category),
     total,
@@ -1265,11 +1329,13 @@ export interface PublicOfferView {
   shopDescription: string;
   shopImageUrl: string | null;
   shopAddress: string;
+  shopMapsUrl: string | null;
   title: string;
   description: string;
   discountType: DiscountType;
   discountValue: number;
   minBill: number;
+  price: number;
   codePrefix: string;
   validUntil: string;
   maxCoupons: number;
@@ -1354,12 +1420,14 @@ export async function listPublicOffersPaginated(params?: {
       shop_description: string;
       shop_image_url: string | null;
       shop_address: string;
+      shop_maps_url: string | null;
     }
   >(
     db,
     `SELECT o.*, s.name AS shop_name, s.slug AS shop_slug, s.category AS shop_category,
             s.tagline AS shop_tagline, s.description AS shop_description,
-            s.image_url AS shop_image_url, s.address AS shop_address
+            s.image_url AS shop_image_url, s.address AS shop_address,
+            s.maps_url AS shop_maps_url
      FROM offers o
      JOIN shops s ON s.id = o.shop_id
      ${whereSql}
@@ -1409,11 +1477,13 @@ export async function listPublicOffersPaginated(params?: {
         shopDescription: row.shop_description ?? '',
         shopImageUrl: row.shop_image_url ?? null,
         shopAddress: row.shop_address,
+        shopMapsUrl: row.shop_maps_url ?? null,
         title: row.title,
         description: row.description,
         discountType: row.discount_type,
         discountValue: row.discount_value,
         minBill: row.min_bill,
+        price: typeof row.price === 'number' ? row.price : 29,
         codePrefix: row.code_prefix,
         validUntil: row.valid_until,
         maxCoupons: row.max_coupons,
@@ -1534,175 +1604,65 @@ export async function listCustomerCoupons(
   });
 }
 
-export async function collectCouponForCustomer(params: {
-  customerUserId: number;
-  offerId: number;
-}): Promise<{ coupon: CustomerCouponView; alreadyCollected: boolean }> {
-  const db = await getDb();
-  const now = new Date();
-  const tx = await db.transaction('write');
-
-  try {
-    const offer = await queryOne<
-      OfferRow & {
-        shop_name: string;
-        shop_slug: string;
-        shop_address: string;
-      }
-    >(
-      tx,
-      `SELECT o.*, s.name AS shop_name, s.slug AS shop_slug, s.address AS shop_address
-       FROM offers o
-       JOIN shops s ON s.id = o.shop_id
-       WHERE o.id = ?`,
-      [params.offerId]
-    );
-
-    if (!offer) {
-      await tx.rollback();
-      throw new ServiceError('Offer not found.', 404, 'OFFER_NOT_FOUND');
+async function issueCouponOnExecutor(
+  tx: Parameters<Parameters<typeof import('./db.ts').withTransaction>[0]>[0],
+  params: {
+    customerUserId: number;
+    offerId: number;
+    now: Date;
+  }
+): Promise<{ coupon: CustomerCouponView; alreadyCollected: boolean }> {
+  const { now } = params;
+  const offer = await queryOne<
+    OfferRow & {
+      shop_name: string;
+      shop_slug: string;
+      shop_address: string;
     }
+  >(
+    tx,
+    `SELECT o.*, s.name AS shop_name, s.slug AS shop_slug, s.address AS shop_address
+     FROM offers o
+     JOIN shops s ON s.id = o.shop_id
+     WHERE o.id = ?`,
+    [params.offerId]
+  );
 
-    if (offer.status !== 'ACTIVE') {
-      await tx.rollback();
-      throw new ServiceError('This offer is currently paused.', 400, 'OFFER_PAUSED');
-    }
+  if (!offer) {
+    throw new ServiceError('Offer not found.', 404, 'OFFER_NOT_FOUND');
+  }
 
-    if (isIsoExpired(offer.valid_until, now)) {
-      await tx.rollback();
-      throw new ServiceError('This offer has expired.', 400, 'OFFER_EXPIRED');
-    }
+  if (offer.status !== 'ACTIVE') {
+    throw new ServiceError('This offer is currently paused.', 400, 'OFFER_PAUSED');
+  }
 
-    const existing = await queryOne<CouponRow>(
-      tx,
-      `SELECT * FROM coupons WHERE offer_id = ? AND customer_user_id = ?`,
-      [offer.id, params.customerUserId]
-    );
+  if (isIsoExpired(offer.valid_until, now)) {
+    throw new ServiceError('This offer has expired.', 400, 'OFFER_EXPIRED');
+  }
 
-    if (existing) {
-      await tx.commit();
-      return {
-        alreadyCollected: true,
-        coupon: {
-          id: existing.id,
-          code: existing.code,
-          qrPayload: buildQrPayload(existing.code, offer.shop_slug, existing.qr_token),
-          status:
-            existing.status === 'ACTIVE' && isIsoExpired(existing.expires_at, now)
-              ? 'EXPIRED'
-              : existing.status,
-          issuedAt: existing.issued_at,
-          expiresAt: existing.expires_at,
-          redeemedAt: existing.redeemed_at,
-          originalBill: existing.original_bill,
-          discountAmount: existing.discount_amount,
-          finalBill: existing.final_bill,
-          offerId: offer.id,
-          offerTitle: offer.title,
-          offerDescription: offer.description,
-          discountType: offer.discount_type,
-          discountValue: offer.discount_value,
-          minBill: offer.min_bill,
-          shopId: offer.shop_id,
-          shopName: offer.shop_name,
-          shopSlug: offer.shop_slug,
-          shopAddress: offer.shop_address,
-        },
-      };
-    }
+  const existing = await queryOne<CouponRow>(
+    tx,
+    `SELECT * FROM coupons WHERE offer_id = ? AND customer_user_id = ?`,
+    [offer.id, params.customerUserId]
+  );
 
-    if (offer.issued_count >= offer.max_coupons) {
-      await tx.rollback();
-      throw new ServiceError(
-        `All ${offer.max_coupons} coupons for this offer have been collected.`,
-        409,
-        'OFFER_EXHAUSTED'
-      );
-    }
-
-    let code = '';
-    let qrToken = '';
-
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      const candidateCode = generateCouponCode(offer.code_prefix);
-      const existsCode = await queryOne<{ id: number }>(
-        tx,
-        'SELECT id FROM coupons WHERE code = ?',
-        [candidateCode]
-      );
-      if (!existsCode) {
-        code = candidateCode;
-        qrToken = generateQrToken(candidateCode);
-        break;
-      }
-    }
-
-    if (!code) {
-      await tx.rollback();
-      throw new ServiceError(
-        'Could not allocate a unique coupon code. Please retry.',
-        500,
-        'CODE_GEN_FAILED'
-      );
-    }
-
-    const issuedAt = now.toISOString();
-    const insertRes = await runSql(
-      tx,
-      `INSERT INTO coupons (
-        code, qr_token, offer_id, shop_id, customer_user_id,
-        status, issued_at, expires_at
-      ) VALUES (?, ?, ?, ?, ?, 'ACTIVE', ?, ?)`,
-      [
-        code,
-        qrToken,
-        offer.id,
-        offer.shop_id,
-        params.customerUserId,
-        issuedAt,
-        offer.valid_until,
-      ]
-    );
-    const insertedId = insertRes.lastInsertRowid;
-
-    const updatedOffer = await runSql(
-      tx,
-      `UPDATE offers
-       SET issued_count = issued_count + 1
-       WHERE id = ? AND issued_count < max_coupons`,
-      [offer.id]
-    );
-
-    if (updatedOffer.rowsAffected !== 1) {
-      await tx.rollback();
-      throw new ServiceError(
-        'Offer coupon limit reached.',
-        409,
-        'OFFER_EXHAUSTED'
-      );
-    }
-
-    await runSql(
-      tx,
-      `UPDATE shops SET total_issued = total_issued + 1 WHERE id = ?`,
-      [offer.shop_id]
-    );
-
-    await tx.commit();
-
+  if (existing) {
     return {
-      alreadyCollected: false,
+      alreadyCollected: true,
       coupon: {
-        id: insertedId,
-        code,
-        qrPayload: buildQrPayload(code, offer.shop_slug, qrToken),
-        status: 'ACTIVE',
-        issuedAt,
-        expiresAt: offer.valid_until,
-        redeemedAt: null,
-        originalBill: null,
-        discountAmount: null,
-        finalBill: null,
+        id: existing.id,
+        code: existing.code,
+        qrPayload: buildQrPayload(existing.code, offer.shop_slug, existing.qr_token),
+        status:
+          existing.status === 'ACTIVE' && isIsoExpired(existing.expires_at, now)
+            ? 'EXPIRED'
+            : existing.status,
+        issuedAt: existing.issued_at,
+        expiresAt: existing.expires_at,
+        redeemedAt: existing.redeemed_at,
+        originalBill: existing.original_bill,
+        discountAmount: existing.discount_amount,
+        finalBill: existing.final_bill,
         offerId: offer.id,
         offerTitle: offer.title,
         offerDescription: offer.description,
@@ -1715,6 +1675,125 @@ export async function collectCouponForCustomer(params: {
         shopAddress: offer.shop_address,
       },
     };
+  }
+
+  if (offer.issued_count >= offer.max_coupons) {
+    throw new ServiceError(
+      `All ${offer.max_coupons} coupons for this offer have been collected.`,
+      409,
+      'OFFER_EXHAUSTED'
+    );
+  }
+
+  let code = '';
+  let qrToken = '';
+
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const candidateCode = generateCouponCode(offer.code_prefix);
+    const existsCode = await queryOne<{ id: number }>(
+      tx,
+      'SELECT id FROM coupons WHERE code = ?',
+      [candidateCode]
+    );
+    if (!existsCode) {
+      code = candidateCode;
+      qrToken = generateQrToken(candidateCode);
+      break;
+    }
+  }
+
+  if (!code) {
+    throw new ServiceError(
+      'Could not allocate a unique coupon code. Please retry.',
+      500,
+      'CODE_GEN_FAILED'
+    );
+  }
+
+  const issuedAt = now.toISOString();
+  const insertRes = await runSql(
+    tx,
+    `INSERT INTO coupons (
+      code, qr_token, offer_id, shop_id, customer_user_id,
+      status, issued_at, expires_at
+    ) VALUES (?, ?, ?, ?, ?, 'ACTIVE', ?, ?)`,
+    [
+      code,
+      qrToken,
+      offer.id,
+      offer.shop_id,
+      params.customerUserId,
+      issuedAt,
+      offer.valid_until,
+    ]
+  );
+  const insertedId = insertRes.lastInsertRowid;
+
+  const updatedOffer = await runSql(
+    tx,
+    `UPDATE offers
+     SET issued_count = issued_count + 1
+     WHERE id = ? AND issued_count < max_coupons`,
+    [offer.id]
+  );
+
+  if (updatedOffer.rowsAffected !== 1) {
+    throw new ServiceError(
+      'Offer coupon limit reached.',
+      409,
+      'OFFER_EXHAUSTED'
+    );
+  }
+
+  await runSql(
+    tx,
+    `UPDATE shops SET total_issued = total_issued + 1 WHERE id = ?`,
+    [offer.shop_id]
+  );
+
+  return {
+    alreadyCollected: false,
+    coupon: {
+      id: insertedId,
+      code,
+      qrPayload: buildQrPayload(code, offer.shop_slug, qrToken),
+      status: 'ACTIVE',
+      issuedAt,
+      expiresAt: offer.valid_until,
+      redeemedAt: null,
+      originalBill: null,
+      discountAmount: null,
+      finalBill: null,
+      offerId: offer.id,
+      offerTitle: offer.title,
+      offerDescription: offer.description,
+      discountType: offer.discount_type,
+      discountValue: offer.discount_value,
+      minBill: offer.min_bill,
+      shopId: offer.shop_id,
+      shopName: offer.shop_name,
+      shopSlug: offer.shop_slug,
+      shopAddress: offer.shop_address,
+    },
+  };
+}
+
+export async function collectCouponForCustomer(params: {
+  customerUserId: number;
+  offerId: number;
+}): Promise<{ coupon: CustomerCouponView; alreadyCollected: boolean }> {
+  const db = await getDb();
+  const now = new Date();
+  const tx = await db.transaction('write');
+
+  try {
+    const result = await issueCouponOnExecutor(tx, {
+      customerUserId: params.customerUserId,
+      offerId: params.offerId,
+      now,
+    });
+    await tx.commit();
+    return result;
   } catch (err) {
     try {
       await tx.rollback();
@@ -2160,6 +2239,7 @@ export async function createOfferForShop(params: {
   discountType: DiscountType;
   discountValue: number;
   minBill: number;
+  price?: number;
   codePrefix: string;
   validUntil: string;
   maxCoupons: number;
@@ -2205,6 +2285,10 @@ export async function createOfferForShop(params: {
       .slice(0, 4) || 'PZ';
 
   const db = await getDb();
+  const offerPrice =
+    params.price !== undefined && Number.isFinite(params.price)
+      ? Math.max(0, Math.min(10000, Math.round(params.price * 100) / 100))
+      : 29;
   const now = new Date().toISOString();
   const tx = await db.transaction('write');
 
@@ -2212,10 +2296,10 @@ export async function createOfferForShop(params: {
     const res = await runSql(
       tx,
       `INSERT INTO offers (
-        shop_id, title, description, discount_type, discount_value, min_bill,
+        shop_id, title, description, discount_type, discount_value, min_bill, price,
         code_prefix, valid_until, max_coupons, issued_count, redeemed_count,
         status, created_by_user_id, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'ACTIVE', ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'ACTIVE', ?, ?)`,
       [
         params.shopId,
         title,
@@ -2223,6 +2307,7 @@ export async function createOfferForShop(params: {
         params.discountType,
         params.discountValue,
         params.minBill,
+        offerPrice,
         cleanPrefix,
         parsedDate.toISOString(),
         params.maxCoupons,
@@ -2443,6 +2528,7 @@ export async function createShopForOwner(params: {
   description?: string;
   imageUrl?: string | null;
   address: string;
+  mapsUrl?: string | null;
   shopCode?: string;
 }): Promise<ShopRow> {
   const name = params.name.trim();
@@ -2451,6 +2537,7 @@ export async function createShopForOwner(params: {
   const description = (params.description ?? '').trim();
   const imageUrl = normalizeSafeImageUrl(params.imageUrl);
   const address = params.address.trim();
+  const mapsUrl = normalizeSafeMapsUrl(params.mapsUrl);
 
   if (name.length < 3 || name.length > 80) {
     throw new ServiceError('Restaurant name must be 3–80 characters.', 400);
@@ -2545,8 +2632,8 @@ export async function createShopForOwner(params: {
   const res = await runSql(
     db,
     `INSERT INTO shops (
-      slug, name, category, tagline, description, image_url, address, shop_code, owner_user_id, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      slug, name, category, tagline, description, image_url, address, maps_url, shop_code, owner_user_id, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       slug,
       name,
@@ -2555,6 +2642,7 @@ export async function createShopForOwner(params: {
       description,
       imageUrl,
       address,
+      mapsUrl,
       shopCode,
       params.ownerUserId,
       now,
@@ -2581,6 +2669,7 @@ export async function updateShopForOwner(params: {
   description?: string;
   imageUrl?: string | null;
   address: string;
+  mapsUrl?: string | null;
 }): Promise<ShopRow> {
   await assertOwnerOwnsShop(params.ownerUserId, params.shopId);
 
@@ -2594,6 +2683,10 @@ export async function updateShopForOwner(params: {
       ? normalizeSafeImageUrl(params.imageUrl)
       : undefined;
   const address = params.address.trim();
+  const mapsUrl =
+    params.mapsUrl !== undefined
+      ? normalizeSafeMapsUrl(params.mapsUrl)
+      : undefined;
 
   if (name.length < 3 || name.length > 80) {
     throw new ServiceError('Restaurant name must be 3–80 characters.', 400);
@@ -2609,14 +2702,15 @@ export async function updateShopForOwner(params: {
   const current = await queryOne<{
     description: string;
     image_url: string | null;
-  }>(db, 'SELECT description, image_url FROM shops WHERE id = ?', [
+    maps_url: string | null;
+  }>(db, 'SELECT description, image_url, maps_url FROM shops WHERE id = ?', [
     params.shopId,
   ]);
 
   await runSql(
     db,
     `UPDATE shops
-     SET name = ?, category = ?, tagline = ?, description = ?, image_url = ?, address = ?
+     SET name = ?, category = ?, tagline = ?, description = ?, image_url = ?, address = ?, maps_url = ?
      WHERE id = ?`,
     [
       name,
@@ -2625,6 +2719,7 @@ export async function updateShopForOwner(params: {
       description !== undefined ? description : current?.description ?? '',
       imageUrl !== undefined ? imageUrl : current?.image_url ?? null,
       address,
+      mapsUrl !== undefined ? mapsUrl : current?.maps_url ?? null,
       params.shopId,
     ]
   );
@@ -2646,6 +2741,7 @@ export async function updateOfferForShop(params: {
   title: string;
   description: string;
   minBill: number;
+  price?: number;
   validUntil: string;
   maxCoupons: number;
 }): Promise<OfferRow> {
@@ -2691,15 +2787,21 @@ export async function updateOfferForShop(params: {
     throw new ServiceError('Valid until date must be in the future.', 400);
   }
 
+  const nextPrice =
+    params.price !== undefined && Number.isFinite(params.price)
+      ? Math.max(0, Math.min(10000, Math.round(params.price * 100) / 100))
+      : existing.price;
+
   await runSql(
     db,
     `UPDATE offers
-     SET title = ?, description = ?, min_bill = ?, valid_until = ?, max_coupons = ?
+     SET title = ?, description = ?, min_bill = ?, price = ?, valid_until = ?, max_coupons = ?
      WHERE id = ? AND shop_id = ?`,
     [
       title,
       description,
       params.minBill,
+      nextPrice,
       parsedDate.toISOString(),
       params.maxCoupons,
       params.offerId,
@@ -3538,4 +3640,1434 @@ export async function updateCashierPasswordForShop(params: {
     throw new ServiceError('Staff lookup failed.', 500);
   }
   return updated;
+}
+
+export interface PlatformPricing {
+  monthlyPlanPrice: number;
+  yearlyPlanPrice: number;
+  defaultCouponPrice: number;
+  referralCommissionPercent: number;
+}
+
+export async function getPlatformPricing(): Promise<PlatformPricing> {
+  const db = await getDb();
+  const rows = await queryAll<{ key: string; value: string }>(
+    db,
+    `SELECT key, value FROM app_settings WHERE key IN (
+      'monthly_plan_price', 'yearly_plan_price', 'default_coupon_price', 'referral_commission_percent'
+    )`
+  );
+  const map = new Map(rows.map((r) => [r.key, Number(r.value)]));
+  return {
+    monthlyPlanPrice:
+      Number.isFinite(map.get('monthly_plan_price')) && (map.get('monthly_plan_price') ?? 0) > 0
+        ? (map.get('monthly_plan_price') as number)
+        : 199,
+    yearlyPlanPrice:
+      Number.isFinite(map.get('yearly_plan_price')) && (map.get('yearly_plan_price') ?? 0) > 0
+        ? (map.get('yearly_plan_price') as number)
+        : 999,
+    defaultCouponPrice:
+      Number.isFinite(map.get('default_coupon_price')) && (map.get('default_coupon_price') ?? 0) >= 0
+        ? (map.get('default_coupon_price') as number)
+        : 29,
+    referralCommissionPercent:
+      Number.isFinite(map.get('referral_commission_percent')) &&
+      (map.get('referral_commission_percent') ?? 0) >= 0
+        ? (map.get('referral_commission_percent') as number)
+        : 20,
+  };
+}
+
+export async function updatePlatformPricing(params: {
+  monthlyPlanPrice: number;
+  yearlyPlanPrice: number;
+  defaultCouponPrice: number;
+  referralCommissionPercent: number;
+}): Promise<PlatformPricing> {
+  if (!Number.isFinite(params.monthlyPlanPrice) || params.monthlyPlanPrice < 1) {
+    throw new ServiceError('Monthly plan price must be at least ₹1.', 400);
+  }
+  if (!Number.isFinite(params.yearlyPlanPrice) || params.yearlyPlanPrice < 1) {
+    throw new ServiceError('Yearly plan price must be at least ₹1.', 400);
+  }
+  if (!Number.isFinite(params.defaultCouponPrice) || params.defaultCouponPrice < 0) {
+    throw new ServiceError('Default coupon price cannot be negative.', 400);
+  }
+  if (
+    !Number.isFinite(params.referralCommissionPercent) ||
+    params.referralCommissionPercent < 0 ||
+    params.referralCommissionPercent > 80
+  ) {
+    throw new ServiceError('Referral commission must be between 0% and 80%.', 400);
+  }
+
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const entries: Array<[string, string]> = [
+    ['monthly_plan_price', String(Math.round(params.monthlyPlanPrice * 100) / 100)],
+    ['yearly_plan_price', String(Math.round(params.yearlyPlanPrice * 100) / 100)],
+    ['default_coupon_price', String(Math.round(params.defaultCouponPrice * 100) / 100)],
+    [
+      'referral_commission_percent',
+      String(Math.round(params.referralCommissionPercent * 100) / 100),
+    ],
+  ];
+
+  for (const [k, v] of entries) {
+    await runSql(
+      db,
+      `INSERT INTO app_settings (key, value, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+      [k, v, now]
+    );
+  }
+
+  return getPlatformPricing();
+}
+
+export async function completeCustomerProfile(params: {
+  userId: number;
+  name: string;
+  phone: string;
+  referralCode?: string;
+}): Promise<UserRow> {
+  const cleanName = params.name.trim();
+  if (cleanName.length < 2 || cleanName.length > 60 || cleanName === 'Guest Customer') {
+    throw new ServiceError('Please enter your full name (2–60 characters).', 400, 'INVALID_NAME');
+  }
+
+  const normalizedPhone = normalizePhone(params.phone);
+  if (!normalizedPhone) {
+    throw new ServiceError('Enter a valid 10 to 15 digit mobile number.', 400, 'INVALID_PHONE');
+  }
+
+  const db = await getDb();
+  const current = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+    params.userId,
+  ]);
+  if (!current) {
+    throw new ServiceError('Account not found.', 404, 'USER_NOT_FOUND');
+  }
+
+  const phoneOwner = await queryOne<UserRow>(
+    db,
+    'SELECT * FROM users WHERE phone = ? AND id != ?',
+    [normalizedPhone, params.userId]
+  );
+  if (phoneOwner) {
+    throw new ServiceError(
+      'This mobile number is already registered with another account.',
+      409,
+      'PHONE_IN_USE'
+    );
+  }
+
+  let referrerId = current.referred_by_user_id;
+  const rawRef = params.referralCode?.trim().toUpperCase();
+  if (rawRef && !referrerId) {
+    const referrer = await queryOne<UserRow>(
+      db,
+      'SELECT * FROM users WHERE UPPER(referral_code) = ?',
+      [rawRef]
+    );
+    if (!referrer) {
+      throw new ServiceError('Referral code not found.', 404, 'INVALID_REFERRAL_CODE');
+    }
+    if (referrer.id === params.userId) {
+      throw new ServiceError('You cannot use your own referral code.', 400, 'SELF_REFERRAL');
+    }
+    referrerId = referrer.id;
+  }
+
+  const myRefCode = current.referral_code?.trim() || buildReferralCode(cleanName);
+
+  await runSql(
+    db,
+    `UPDATE users
+     SET name = ?, phone = ?, referral_code = ?, referred_by_user_id = ?, profile_completed = 1
+     WHERE id = ?`,
+    [cleanName, normalizedPhone, myRefCode, referrerId, params.userId]
+  );
+
+  const updated = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+    params.userId,
+  ]);
+  if (!updated) {
+    throw new ServiceError('Profile update failed.', 500);
+  }
+  return updated;
+}
+
+export async function canCustomerCollectOffer(params: {
+  customerUserId: number;
+  offerId: number;
+}): Promise<{
+  allowed: boolean;
+  reason?: 'PAYMENT_REQUIRED' | 'PROFILE_INCOMPLETE';
+  offerPrice: number;
+}> {
+  const db = await getDb();
+  const user = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+    params.customerUserId,
+  ]);
+  if (!user) {
+    throw new ServiceError('Customer account not found.', 404, 'USER_NOT_FOUND');
+  }
+
+  const offer = await queryOne<OfferRow>(db, 'SELECT * FROM offers WHERE id = ?', [
+    params.offerId,
+  ]);
+  if (!offer) {
+    throw new ServiceError('Offer not found.', 404, 'OFFER_NOT_FOUND');
+  }
+
+  if (!hasCustomerCompletedProfile(user)) {
+    return {
+      allowed: false,
+      reason: 'PROFILE_INCOMPLETE',
+      offerPrice: typeof offer.price === 'number' ? offer.price : 29,
+    };
+  }
+
+  const existingCoupon = await queryOne<{ id: number }>(
+    db,
+    'SELECT id FROM coupons WHERE offer_id = ? AND customer_user_id = ?',
+    [params.offerId, params.customerUserId]
+  );
+  if (existingCoupon) {
+    return { allowed: true, offerPrice: offer.price };
+  }
+
+  const offerPrice = typeof offer.price === 'number' ? offer.price : 29;
+  if (offerPrice <= 0 || isPlanCurrentlyActive(user)) {
+    return { allowed: true, offerPrice };
+  }
+
+  const paidOrder = await queryOne<{ id: number }>(
+    db,
+    `SELECT id FROM payment_orders
+     WHERE user_id = ? AND order_type = 'SINGLE_COUPON' AND offer_id = ? AND status = 'PAID'
+     LIMIT 1`,
+    [params.customerUserId, params.offerId]
+  );
+  if (paidOrder) {
+    return { allowed: true, offerPrice };
+  }
+
+  return { allowed: false, reason: 'PAYMENT_REQUIRED', offerPrice };
+}
+
+export async function createPaymentCheckoutOrder(params: {
+  userId: number;
+  orderType: OrderType;
+  offerId?: number;
+  referralCode?: string;
+  origin: string;
+}): Promise<{
+  order: PaymentOrderRow;
+  paymentSessionId: string;
+  sdkMode: 'sandbox' | 'production';
+  gatewayMode: 'CASHFREE_LIVE' | 'CASHFREE_SANDBOX' | 'TEST_MODE';
+  cashfreeConfigured: boolean;
+}> {
+  const db = await getDb();
+  const user = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+    params.userId,
+  ]);
+  if (!user) {
+    throw new ServiceError('Please sign in first.', 401, 'UNAUTHORIZED');
+  }
+  if (!hasCustomerCompletedProfile(user)) {
+    throw new ServiceError(
+      'Please enter your name and mobile number before purchasing.',
+      400,
+      'PROFILE_INCOMPLETE'
+    );
+  }
+
+  const pricing = await getPlatformPricing();
+  let amount = 0;
+  let resolvedOfferId: number | null = null;
+  let orderNote = '';
+
+  if (params.orderType === 'SINGLE_COUPON') {
+    if (!params.offerId || !Number.isInteger(params.offerId)) {
+      throw new ServiceError('Offer ID is required for single coupon purchase.', 400);
+    }
+    const offer = await queryOne<OfferRow>(db, 'SELECT * FROM offers WHERE id = ?', [
+      params.offerId,
+    ]);
+    if (!offer) {
+      throw new ServiceError('Offer not found.', 404, 'OFFER_NOT_FOUND');
+    }
+    if (offer.status !== 'ACTIVE' || isIsoExpired(offer.valid_until)) {
+      throw new ServiceError('This offer is no longer available.', 400, 'OFFER_UNAVAILABLE');
+    }
+    if (offer.issued_count >= offer.max_coupons) {
+      throw new ServiceError('All coupons for this offer are sold out.', 409, 'OFFER_EXHAUSTED');
+    }
+    const existing = await queryOne<{ id: number }>(
+      db,
+      'SELECT id FROM coupons WHERE offer_id = ? AND customer_user_id = ?',
+      [offer.id, user.id]
+    );
+    if (existing) {
+      throw new ServiceError('You already own this coupon pass.', 409, 'ALREADY_COLLECTED');
+    }
+    amount = typeof offer.price === 'number' && offer.price > 0 ? offer.price : pricing.defaultCouponPrice;
+    resolvedOfferId = offer.id;
+    orderNote = `Single Coupon: ${offer.title}`;
+  } else if (params.orderType === 'MONTHLY_PLAN') {
+    amount = pricing.monthlyPlanPrice;
+    orderNote = 'SlicePerk Monthly Membership (30 Days)';
+  } else if (params.orderType === 'YEARLY_PLAN') {
+    amount = pricing.yearlyPlanPrice;
+    orderNote = 'SlicePerk 1-Year Membership (365 Days)';
+  } else {
+    throw new ServiceError('Invalid purchase type.', 400);
+  }
+
+  if (amount <= 0) {
+    amount = 1;
+  }
+
+  let referrerId: number | null = user.referred_by_user_id;
+  let referralCodeUsed: string | null = null;
+
+  const cleanRef = params.referralCode?.trim().toUpperCase();
+  if (cleanRef) {
+    const referrer = await queryOne<UserRow>(
+      db,
+      'SELECT * FROM users WHERE UPPER(referral_code) = ?',
+      [cleanRef]
+    );
+    if (!referrer) {
+      throw new ServiceError('Invalid referral code.', 400, 'INVALID_REFERRAL_CODE');
+    }
+    if (referrer.id === user.id) {
+      throw new ServiceError('You cannot apply your own referral code.', 400, 'SELF_REFERRAL');
+    }
+    referrerId = referrer.id;
+    referralCodeUsed = referrer.referral_code;
+    if (!user.referred_by_user_id) {
+      await runSql(db, 'UPDATE users SET referred_by_user_id = ? WHERE id = ?', [
+        referrer.id,
+        user.id,
+      ]);
+    }
+  } else if (referrerId) {
+    const existingRef = await queryOne<{ referral_code: string | null }>(
+      db,
+      'SELECT referral_code FROM users WHERE id = ?',
+      [referrerId]
+    );
+    referralCodeUsed = existingRef?.referral_code ?? null;
+  }
+
+  const orderId = `SP_${Date.now()}_${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+  const now = new Date().toISOString();
+
+  const cf = await createCashfreeOrder({
+    orderId,
+    amount,
+    customerId: `cust_${user.id}`,
+    customerName: user.name,
+    customerPhone: user.phone ?? '9999999999',
+    customerEmail: user.email,
+    returnUrl: `${params.origin}/checkout/return?order_id={order_id}`,
+    notifyUrl: `${params.origin}/api/payments/cashfree/webhook`,
+    orderNote,
+  });
+
+  const insertRes = await runSql(
+    db,
+    `INSERT INTO payment_orders (
+      order_id, cf_order_id, payment_session_id, user_id, order_type, offer_id,
+      amount, currency, referral_code_used, referrer_user_id, status, gateway_mode,
+      created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'INR', ?, ?, 'PENDING', ?, ?, ?)`,
+    [
+      orderId,
+      cf.cfOrderId,
+      cf.paymentSessionId,
+      user.id,
+      params.orderType,
+      resolvedOfferId,
+      amount,
+      referralCodeUsed,
+      referrerId,
+      cf.gatewayMode,
+      now,
+      now,
+    ]
+  );
+
+  const created = await queryOne<PaymentOrderRow>(
+    db,
+    'SELECT * FROM payment_orders WHERE id = ?',
+    [insertRes.lastInsertRowid]
+  );
+  if (!created) {
+    throw new ServiceError('Could not save payment order.', 500);
+  }
+
+  return {
+    order: created,
+    paymentSessionId: cf.paymentSessionId,
+    sdkMode: cf.sdkMode,
+    gatewayMode: cf.gatewayMode,
+    cashfreeConfigured: getCashfreeConfig().configured,
+  };
+}
+
+export async function verifyAndFulfillPaymentOrder(params: {
+  orderId: string;
+  userId?: number;
+  simulateSuccess?: boolean;
+  cfPaymentId?: string;
+  skipRemoteLookup?: boolean;
+}): Promise<{
+  order: PaymentOrderRow;
+  paid: boolean;
+  coupon?: CustomerCouponView;
+  planActivated?: PlanType;
+  planExpiresAt?: string;
+  commissionCredited?: number;
+}> {
+  const db = await getDb();
+  const initialOrder = await queryOne<PaymentOrderRow>(
+    db,
+    'SELECT * FROM payment_orders WHERE order_id = ?',
+    [params.orderId.trim()]
+  );
+
+  if (!initialOrder) {
+    throw new ServiceError('Payment order not found.', 404, 'ORDER_NOT_FOUND');
+  }
+  if (params.userId !== undefined && initialOrder.user_id !== params.userId) {
+    throw new ServiceError('You do not own this payment order.', 403, 'FORBIDDEN');
+  }
+
+  if (initialOrder.status === 'PAID' && initialOrder.fulfilled_at) {
+    let existingCoupon: CustomerCouponView | undefined;
+    if (initialOrder.order_type === 'SINGLE_COUPON' && initialOrder.offer_id) {
+      const coupons = await listCustomerCoupons(initialOrder.user_id);
+      existingCoupon = coupons.find((c) => c.offerId === initialOrder.offer_id);
+    }
+    const buyer = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+      initialOrder.user_id,
+    ]);
+    return {
+      order: initialOrder,
+      paid: true,
+      coupon: existingCoupon,
+      planActivated: buyer?.active_plan,
+      planExpiresAt: buyer?.plan_expires_at ?? undefined,
+    };
+  }
+
+  let verifiedPaid = false;
+  let resolvedCfPaymentId = params.cfPaymentId ?? initialOrder.cf_payment_id ?? null;
+
+  if (params.skipRemoteLookup) {
+    verifiedPaid = true;
+  } else if (initialOrder.gateway_mode === 'TEST_MODE') {
+    verifiedPaid = params.simulateSuccess === true;
+    if (verifiedPaid && !resolvedCfPaymentId) {
+      resolvedCfPaymentId = `TEST_PAY_${Date.now()}`;
+    }
+  } else {
+    const cfStatus = await fetchCashfreeOrderStatus(initialOrder.order_id);
+    verifiedPaid = cfStatus.orderStatus === 'PAID';
+    if (cfStatus.cfPaymentId) {
+      resolvedCfPaymentId = cfStatus.cfPaymentId;
+    }
+  }
+
+  if (!verifiedPaid) {
+    const nowFail = new Date().toISOString();
+    if (params.simulateSuccess === false) {
+      await runSql(
+        db,
+        `UPDATE payment_orders SET status = 'FAILED', updated_at = ? WHERE id = ? AND status = 'PENDING'`,
+        [nowFail, initialOrder.id]
+      );
+    }
+    const refreshed =
+      (await queryOne<PaymentOrderRow>(
+        db,
+        'SELECT * FROM payment_orders WHERE id = ?',
+        [initialOrder.id]
+      )) ?? initialOrder;
+    return { order: refreshed, paid: false };
+  }
+
+  const pricing = await getPlatformPricing();
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const tx = await db.transaction('write');
+
+  try {
+    const order = await queryOne<PaymentOrderRow>(
+      tx,
+      'SELECT * FROM payment_orders WHERE id = ?',
+      [initialOrder.id]
+    );
+    if (!order) {
+      throw new ServiceError('Order disappeared.', 404);
+    }
+
+    if (order.status === 'PAID' && order.fulfilled_at) {
+      await tx.commit();
+      return { order, paid: true };
+    }
+
+    const buyer = await queryOne<UserRow>(tx, 'SELECT * FROM users WHERE id = ?', [
+      order.user_id,
+    ]);
+    if (!buyer) {
+      throw new ServiceError('Customer not found.', 404);
+    }
+
+    let issuedCoupon: CustomerCouponView | undefined;
+    let planActivated: PlanType | undefined;
+    let planExpiresAt: string | undefined;
+    let commissionCredited: number | undefined;
+
+    if (order.order_type === 'SINGLE_COUPON' && order.offer_id) {
+      const issued = await issueCouponOnExecutor(tx, {
+        customerUserId: order.user_id,
+        offerId: order.offer_id,
+        now,
+      });
+      issuedCoupon = issued.coupon;
+    } else if (
+      order.order_type === 'MONTHLY_PLAN' ||
+      order.order_type === 'YEARLY_PLAN'
+    ) {
+      const days = order.order_type === 'YEARLY_PLAN' ? 365 : 30;
+      const baseTime =
+        buyer.plan_expires_at && !isIsoExpired(buyer.plan_expires_at, now)
+          ? new Date(buyer.plan_expires_at).getTime()
+          : now.getTime();
+      const nextExpiry = new Date(
+        baseTime + days * 24 * 60 * 60 * 1000
+      ).toISOString();
+
+      const nextPlan: PlanType =
+        order.order_type === 'YEARLY_PLAN'
+          ? 'YEARLY'
+          : buyer.active_plan === 'YEARLY' &&
+              buyer.plan_expires_at &&
+              !isIsoExpired(buyer.plan_expires_at, now)
+            ? 'YEARLY'
+            : 'MONTHLY';
+
+      await runSql(
+        tx,
+        `UPDATE users SET active_plan = ?, plan_expires_at = ? WHERE id = ?`,
+        [nextPlan, nextExpiry, buyer.id]
+      );
+      planActivated = nextPlan;
+      planExpiresAt = nextExpiry;
+
+      // 20% referral commission when a referred user buys the 1-year plan
+      const effectiveReferrerId =
+        order.referrer_user_id ?? buyer.referred_by_user_id;
+      if (
+        order.order_type === 'YEARLY_PLAN' &&
+        effectiveReferrerId &&
+        effectiveReferrerId !== buyer.id
+      ) {
+        const commPercent = pricing.referralCommissionPercent;
+        const commAmount =
+          Math.round(order.amount * (commPercent / 100) * 100) / 100;
+        if (commAmount > 0) {
+          const existingComm = await queryOne<{ id: number }>(
+            tx,
+            'SELECT id FROM referral_commissions WHERE payment_order_id = ?',
+            [order.id]
+          );
+          if (!existingComm) {
+            await runSql(
+              tx,
+              `INSERT INTO referral_commissions (
+                referrer_user_id, referred_user_id, payment_order_id,
+                plan_amount, commission_percent, commission_amount, status, created_at
+              ) VALUES (?, ?, ?, ?, ?, ?, 'CREDITED', ?)`,
+              [
+                effectiveReferrerId,
+                buyer.id,
+                order.id,
+                order.amount,
+                commPercent,
+                commAmount,
+                nowIso,
+              ]
+            );
+            await runSql(
+              tx,
+              `UPDATE users SET commission_balance = commission_balance + ? WHERE id = ?`,
+              [commAmount, effectiveReferrerId]
+            );
+            commissionCredited = commAmount;
+          }
+        }
+      }
+    }
+
+    await runSql(
+      tx,
+      `UPDATE payment_orders
+       SET status = 'PAID', cf_payment_id = COALESCE(?, cf_payment_id), fulfilled_at = ?, updated_at = ?
+       WHERE id = ?`,
+      [resolvedCfPaymentId, nowIso, nowIso, order.id]
+    );
+
+    const updatedOrder = await queryOne<PaymentOrderRow>(
+      tx,
+      'SELECT * FROM payment_orders WHERE id = ?',
+      [order.id]
+    );
+
+    await tx.commit();
+
+    return {
+      order: updatedOrder ?? order,
+      paid: true,
+      coupon: issuedCoupon,
+      planActivated,
+      planExpiresAt,
+      commissionCredited,
+    };
+  } catch (err) {
+    try {
+      await tx.rollback();
+    } catch {
+      // Ignore rollback error
+    }
+    throw err;
+  }
+}
+
+export interface CustomerAccountPanelData {
+  user: {
+    id: number;
+    name: string;
+    phone: string | null;
+    email: string | null;
+    referralCode: string;
+    profileCompleted: boolean;
+    activePlan: PlanType;
+    planExpiresAt: string | null;
+    isPlanActive: boolean;
+    commissionBalance: number;
+  };
+  stats: {
+    totalCouponsOwned: number;
+    activeCouponsCount: number;
+    redeemedCouponsCount: number;
+    expiredCouponsCount: number;
+    totalMoneySaved: number;
+  };
+  referral: {
+    referralCode: string;
+    commissionPercent: number;
+    referredUsersCount: number;
+    yearlyConversionsCount: number;
+    totalCommissionEarned: number;
+    commissions: Array<{
+      id: number;
+      referredUserName: string;
+      planAmount: number;
+      commissionPercent: number;
+      commissionAmount: number;
+      status: string;
+      createdAt: string;
+    }>;
+  };
+  coupons: CustomerCouponView[];
+  orders: PaymentOrderRow[];
+  pricing: PlatformPricing;
+}
+
+export async function getCustomerAccountPanel(
+  userId: number
+): Promise<CustomerAccountPanelData> {
+  const db = await getDb();
+  let user = await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [
+    userId,
+  ]);
+  if (!user) {
+    throw new ServiceError('Customer account not found.', 404, 'USER_NOT_FOUND');
+  }
+
+  if (!user.referral_code) {
+    const code = buildReferralCode(user.name);
+    await runSql(db, 'UPDATE users SET referral_code = ? WHERE id = ?', [
+      code,
+      user.id,
+    ]);
+    user = (await queryOne<UserRow>(db, 'SELECT * FROM users WHERE id = ?', [user.id])) ?? user;
+  }
+
+  const [coupons, orders, pricing, refCountRow, commRows] = await Promise.all([
+    listCustomerCoupons(userId),
+    queryAll<PaymentOrderRow>(
+      db,
+      'SELECT * FROM payment_orders WHERE user_id = ? ORDER BY id DESC LIMIT 30',
+      [userId]
+    ),
+    getPlatformPricing(),
+    queryOne<{ count: number }>(
+      db,
+      'SELECT COUNT(*) AS count FROM users WHERE referred_by_user_id = ?',
+      [userId]
+    ),
+    queryAll<{
+      id: number;
+      referred_name: string;
+      plan_amount: number;
+      commission_percent: number;
+      commission_amount: number;
+      status: string;
+      created_at: string;
+    }>(
+      db,
+      `SELECT rc.id, u.name AS referred_name, rc.plan_amount, rc.commission_percent,
+              rc.commission_amount, rc.status, rc.created_at
+       FROM referral_commissions rc
+       JOIN users u ON u.id = rc.referred_user_id
+       WHERE rc.referrer_user_id = ?
+       ORDER BY rc.id DESC
+       LIMIT 30`,
+      [userId]
+    ),
+  ]);
+
+  const activeCouponsCount = coupons.filter((c) => c.status === 'ACTIVE').length;
+  const redeemedCoupons = coupons.filter((c) => c.status === 'USED');
+  const expiredCouponsCount = coupons.filter((c) => c.status === 'EXPIRED').length;
+  const totalMoneySaved =
+    Math.round(
+      redeemedCoupons.reduce((sum, c) => sum + (c.discountAmount ?? 0), 0) * 100
+    ) / 100;
+  const totalCommissionEarned =
+    Math.round(
+      commRows.reduce((sum, r) => sum + r.commission_amount, 0) * 100
+    ) / 100;
+
+  return {
+    user: {
+      id: user.id,
+      name: user.name,
+      phone: user.phone,
+      email: user.email,
+      referralCode: user.referral_code ?? '',
+      profileCompleted: hasCustomerCompletedProfile(user),
+      activePlan: user.active_plan,
+      planExpiresAt: user.plan_expires_at,
+      isPlanActive: isPlanCurrentlyActive(user),
+      commissionBalance: user.commission_balance ?? 0,
+    },
+    stats: {
+      totalCouponsOwned: coupons.length,
+      activeCouponsCount,
+      redeemedCouponsCount: redeemedCoupons.length,
+      expiredCouponsCount,
+      totalMoneySaved,
+    },
+    referral: {
+      referralCode: user.referral_code ?? '',
+      commissionPercent: pricing.referralCommissionPercent,
+      referredUsersCount: refCountRow?.count ?? 0,
+      yearlyConversionsCount: commRows.length,
+      totalCommissionEarned,
+      commissions: commRows.map((r) => ({
+        id: r.id,
+        referredUserName: r.referred_name,
+        planAmount: r.plan_amount,
+        commissionPercent: r.commission_percent,
+        commissionAmount: r.commission_amount,
+        status: r.status,
+        createdAt: r.created_at,
+      })),
+    },
+    coupons,
+    orders,
+    pricing,
+  };
+}
+
+export async function listTopRatedShops(limit = 12): Promise<ShopDirectoryItem[]> {
+  const db = await getDb();
+  const rows = await queryAll<{
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    tagline: string;
+    description: string;
+    image_url: string | null;
+    address: string;
+    maps_url: string | null;
+    shop_code: string;
+    total_offers: number;
+    is_top_rated: number;
+    top_rated_rank: number | null;
+    rating: number;
+  }>(
+    db,
+    `SELECT id, slug, name, category, tagline, description, image_url, address, maps_url, shop_code, total_offers,
+            is_top_rated, top_rated_rank, rating
+     FROM shops
+     WHERE is_top_rated = 1
+     ORDER BY COALESCE(top_rated_rank, 9999) ASC, id ASC
+     LIMIT ?`,
+    [limit]
+  );
+
+  return rows.map((s) => ({
+    id: s.id,
+    slug: s.slug,
+    name: s.name,
+    category: s.category,
+    tagline: s.tagline,
+    description: s.description ?? '',
+    imageUrl: s.image_url ?? null,
+    address: s.address,
+    mapsUrl: s.maps_url ?? null,
+    shopCode: s.shop_code,
+    totalOffers: s.total_offers,
+    isTopRated: true,
+    topRatedRank: s.top_rated_rank ?? null,
+    rating: typeof s.rating === 'number' ? s.rating : 4.8,
+  }));
+}
+
+export async function updateTopRatedShops(params: {
+  orderedShopIds: number[];
+}): Promise<ShopDirectoryItem[]> {
+  const uniqueIds: number[] = [];
+  const seen = new Set<number>();
+  for (const id of params.orderedShopIds) {
+    if (Number.isInteger(id) && id > 0 && !seen.has(id)) {
+      seen.add(id);
+      uniqueIds.push(id);
+    }
+  }
+
+  const db = await getDb();
+  const tx = await db.transaction('write');
+  try {
+    await runSql(
+      tx,
+      'UPDATE shops SET is_top_rated = 0, top_rated_rank = NULL'
+    );
+    for (let i = 0; i < uniqueIds.length; i += 1) {
+      await runSql(
+        tx,
+        'UPDATE shops SET is_top_rated = 1, top_rated_rank = ? WHERE id = ?',
+        [i + 1, uniqueIds[i]]
+      );
+    }
+    await tx.commit();
+  } catch (err) {
+    try {
+      await tx.rollback();
+    } catch {
+      // Ignore rollback error
+    }
+    throw err;
+  }
+
+  return listTopRatedShops(24);
+}
+
+export async function loginUnifiedAccount(params: {
+  identifier: string;
+  password: string;
+  ipKey?: string;
+}): Promise<{
+  user: UserRow;
+  shop: ShopRow | null;
+  portal: PortalType;
+  redirectTo: string;
+}> {
+  const trimmedId = params.identifier.trim();
+  const configuredOwnerEmail = normalizeEmail(process.env.OWNER_EMAIL ?? '');
+  if (
+    configuredOwnerEmail &&
+    trimmedId.includes('@') &&
+    normalizeEmail(trimmedId) === configuredOwnerEmail
+  ) {
+    const { user, shop } = await loginMasterOwner({
+      email: trimmedId,
+      password: params.password,
+      ipKey: params.ipKey,
+    });
+    return {
+      user,
+      shop,
+      portal: 'OWNER',
+      redirectTo: '/owner',
+    };
+  }
+
+  const idInfo = parseAuthIdentifier(trimmedId);
+  if (!params.password) {
+    throw new ServiceError('Password is required.', 400, 'PASSWORD_REQUIRED');
+  }
+
+  const db = await getDb();
+  const user = await queryOne<UserRow>(
+    db,
+    idInfo.kind === 'email'
+      ? 'SELECT * FROM users WHERE email = ?'
+      : 'SELECT * FROM users WHERE phone = ?',
+    [idInfo.value]
+  );
+
+  const valid =
+    user?.password_hash
+      ? verifyPassword(params.password, user.password_hash)
+      : (() => {
+          verifyPassword(params.password, DUMMY_PASSWORD_HASH);
+          return false;
+        })();
+
+  if (!user || !valid) {
+    throw new ServiceError(
+      'Invalid email/mobile or password.',
+      401,
+      'INVALID_CREDENTIALS'
+    );
+  }
+
+  if (user.role === 'CASHIER' || (user.role === 'OWNER' && user.shop_id !== null)) {
+    let shop: ShopRow | null = null;
+    if (user.shop_id !== null) {
+      shop =
+        (await queryOne<ShopRow>(db, 'SELECT * FROM shops WHERE id = ?', [
+          user.shop_id,
+        ])) ?? null;
+    }
+    if (!shop && user.role === 'OWNER') {
+      shop =
+        (await queryOne<ShopRow>(
+          db,
+          'SELECT * FROM shops WHERE owner_user_id = ? ORDER BY id ASC LIMIT 1',
+          [user.id]
+        )) ?? null;
+    }
+    if (!shop) {
+      throw new ServiceError(
+        'No restaurant is assigned to this account yet.',
+        403,
+        'SHOP_NOT_FOUND'
+      );
+    }
+    return {
+      user,
+      shop,
+      portal: user.role === 'OWNER' ? 'OWNER' : 'CASHIER',
+      redirectTo: '/restaurant',
+    };
+  }
+
+  return {
+    user,
+    shop: null,
+    portal: 'CUSTOMER',
+    redirectTo: '/account',
+  };
+}
+
+export interface RestaurantDashboardData {
+  shop: {
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    tagline: string;
+    description: string;
+    imageUrl: string | null;
+    address: string;
+    shopCode: string;
+    rating: number;
+    isTopRated: boolean;
+  };
+  metrics: {
+    totalOffers: number;
+    activeOffers: number;
+    totalMaxCoupons: number;
+    totalIssued: number;
+    totalRedeemed: number;
+    couponsLeft: number;
+    pendingRedemption: number;
+    totalOriginalBill: number;
+    totalDiscountGiven: number;
+    totalFinalRevenue: number;
+  };
+  offers: Array<{
+    id: number;
+    title: string;
+    discountType: DiscountType;
+    discountValue: number;
+    minBill: number;
+    price: number;
+    maxCoupons: number;
+    issuedCount: number;
+    redeemedCount: number;
+    leftToClaim: number;
+    status: OfferStatus;
+    validUntil: string;
+    salesVolume: number;
+  }>;
+  dailySales: Array<{
+    date: string;
+    redemptions: number;
+    originalBill: number;
+    discountGiven: number;
+    finalSales: number;
+  }>;
+  recentRedemptions: Array<{
+    id: number;
+    code: string;
+    offerTitle: string;
+    customerName: string;
+    originalBill: number;
+    discountAmount: number;
+    finalBill: number;
+    redeemedAt: string;
+  }>;
+}
+
+export async function getRestaurantDashboard(
+  shopId: number
+): Promise<RestaurantDashboardData> {
+  const db = await getDb();
+  const shop = await queryOne<ShopRow>(db, 'SELECT * FROM shops WHERE id = ?', [
+    shopId,
+  ]);
+  if (!shop) {
+    throw new ServiceError('Restaurant not found.', 404, 'SHOP_NOT_FOUND');
+  }
+
+  const [offersRows, offerSalesRows, dailyRows, recentRedRows] = await Promise.all([
+    queryAll<OfferRow>(
+      db,
+      'SELECT * FROM offers WHERE shop_id = ? ORDER BY id DESC',
+      [shopId]
+    ),
+    queryAll<{ offer_id: number; sales_total: number }>(
+      db,
+      `SELECT offer_id, COALESCE(SUM(final_bill), 0) AS sales_total
+       FROM coupons
+       WHERE shop_id = ? AND status = 'USED'
+       GROUP BY offer_id`,
+      [shopId]
+    ),
+    queryAll<{
+      day: string;
+      redemptions: number;
+      original_bill: number;
+      discount_given: number;
+      final_sales: number;
+    }>(
+      db,
+      `SELECT SUBSTR(redeemed_at, 1, 10) AS day,
+              COUNT(*) AS redemptions,
+              COALESCE(SUM(original_bill), 0) AS original_bill,
+              COALESCE(SUM(discount_amount), 0) AS discount_given,
+              COALESCE(SUM(final_bill), 0) AS final_sales
+       FROM coupons
+       WHERE shop_id = ? AND status = 'USED' AND redeemed_at IS NOT NULL
+       GROUP BY SUBSTR(redeemed_at, 1, 10)
+       ORDER BY day DESC
+       LIMIT 14`,
+      [shopId]
+    ),
+    queryAll<{
+      id: number;
+      code: string;
+      offer_title: string;
+      customer_name: string;
+      original_bill: number;
+      discount_amount: number;
+      final_bill: number;
+      redeemed_at: string;
+    }>(
+      db,
+      `SELECT c.id, c.code, o.title AS offer_title, u.name AS customer_name,
+              c.original_bill, c.discount_amount, c.final_bill, c.redeemed_at
+       FROM coupons c
+       JOIN offers o ON o.id = c.offer_id
+       JOIN users u ON u.id = c.customer_user_id
+       WHERE c.shop_id = ? AND c.status = 'USED'
+       ORDER BY c.redeemed_at DESC, c.id DESC
+       LIMIT 25`,
+      [shopId]
+    ),
+  ]);
+
+  const salesByOffer = new Map(offerSalesRows.map((r) => [r.offer_id, r.sales_total]));
+  const totalMaxCoupons = offersRows.reduce((s, o) => s + o.max_coupons, 0);
+  const totalIssued = offersRows.reduce((s, o) => s + o.issued_count, 0);
+  const totalRedeemed = offersRows.reduce((s, o) => s + o.redeemed_count, 0);
+
+  return {
+    shop: {
+      id: shop.id,
+      slug: shop.slug,
+      name: shop.name,
+      category: shop.category,
+      tagline: shop.tagline,
+      description: shop.description ?? '',
+      imageUrl: shop.image_url ?? null,
+      address: shop.address,
+      shopCode: shop.shop_code,
+      rating: typeof shop.rating === 'number' ? shop.rating : 4.8,
+      isTopRated: shop.is_top_rated === 1,
+    },
+    metrics: {
+      totalOffers: offersRows.length,
+      activeOffers: offersRows.filter((o) => o.status === 'ACTIVE').length,
+      totalMaxCoupons,
+      totalIssued,
+      totalRedeemed,
+      couponsLeft: Math.max(0, totalMaxCoupons - totalIssued),
+      pendingRedemption: Math.max(0, totalIssued - totalRedeemed),
+      totalOriginalBill: Math.round((shop.total_original_bill ?? 0) * 100) / 100,
+      totalDiscountGiven: Math.round((shop.total_discount_given ?? 0) * 100) / 100,
+      totalFinalRevenue: Math.round((shop.total_final_revenue ?? 0) * 100) / 100,
+    },
+    offers: offersRows.map((o) => ({
+      id: o.id,
+      title: o.title,
+      discountType: o.discount_type,
+      discountValue: o.discount_value,
+      minBill: o.min_bill,
+      price: typeof o.price === 'number' ? o.price : 29,
+      maxCoupons: o.max_coupons,
+      issuedCount: o.issued_count,
+      redeemedCount: o.redeemed_count,
+      leftToClaim: Math.max(0, o.max_coupons - o.issued_count),
+      status: o.status,
+      validUntil: o.valid_until,
+      salesVolume: Math.round((salesByOffer.get(o.id) ?? 0) * 100) / 100,
+    })),
+    dailySales: dailyRows.map((d) => ({
+      date: d.day,
+      redemptions: d.redemptions,
+      originalBill: Math.round(d.original_bill * 100) / 100,
+      discountGiven: Math.round(d.discount_given * 100) / 100,
+      finalSales: Math.round(d.final_sales * 100) / 100,
+    })),
+    recentRedemptions: recentRedRows.map((r) => ({
+      id: r.id,
+      code: r.code,
+      offerTitle: r.offer_title,
+      customerName: r.customer_name,
+      originalBill: r.original_bill,
+      discountAmount: r.discount_amount,
+      finalBill: r.final_bill,
+      redeemedAt: r.redeemed_at,
+    })),
+  };
+}
+
+export interface OwnerAdminExtrasData {
+  pricing: PlatformPricing;
+  topRatedShops: ShopDirectoryItem[];
+  allShopsList: ShopDirectoryItem[];
+  users: Array<{
+    id: number;
+    name: string;
+    phone: string | null;
+    email: string | null;
+    role: string;
+    referralCode: string | null;
+    referredByName: string | null;
+    activePlan: PlanType;
+    planExpiresAt: string | null;
+    commissionBalance: number;
+    couponsOwned: number;
+    couponsRedeemed: number;
+    totalSaved: number;
+    createdAt: string;
+  }>;
+  orders: Array<{
+    id: number;
+    orderId: string;
+    userName: string;
+    userPhone: string | null;
+    orderType: OrderType;
+    amount: number;
+    status: string;
+    gatewayMode: string;
+    referralCodeUsed: string | null;
+    createdAt: string;
+  }>;
+  commissions: Array<{
+    id: number;
+    referrerName: string;
+    referredName: string;
+    planAmount: number;
+    commissionPercent: number;
+    commissionAmount: number;
+    status: string;
+    createdAt: string;
+  }>;
+  dailySubscribers: Array<{
+    id: number;
+    phone: string;
+    name: string | null;
+    createdAt: string;
+  }>;
+  contactMessages: ContactMessageRow[];
+  cashfreeStatus: {
+    configured: boolean;
+    env: 'sandbox' | 'production';
+    webhookConfigured: boolean;
+    modeLabel: string;
+  };
+}
+
+export async function getOwnerAdminExtras(): Promise<OwnerAdminExtrasData> {
+  const db = await getDb();
+  const [
+    pricing,
+    topRatedShops,
+    directory,
+    usersRows,
+    ordersRows,
+    commRows,
+    subRows,
+    msgRows,
+  ] = await Promise.all([
+    getPlatformPricing(),
+    listTopRatedShops(24),
+    listShopsDirectory({ page: 1, pageSize: 50 }),
+    queryAll<{
+      id: number;
+      name: string;
+      phone: string | null;
+      email: string | null;
+      role: string;
+      referral_code: string | null;
+      referred_by_name: string | null;
+      active_plan: PlanType;
+      plan_expires_at: string | null;
+      commission_balance: number;
+      coupons_owned: number;
+      coupons_redeemed: number;
+      total_saved: number;
+      created_at: string;
+    }>(
+      db,
+      `SELECT u.id, u.name, u.phone, u.email, u.role, u.referral_code,
+              ref.name AS referred_by_name, u.active_plan, u.plan_expires_at,
+              u.commission_balance, u.created_at,
+              COUNT(c.id) AS coupons_owned,
+              COALESCE(SUM(CASE WHEN c.status = 'USED' THEN 1 ELSE 0 END), 0) AS coupons_redeemed,
+              COALESCE(SUM(CASE WHEN c.status = 'USED' THEN COALESCE(c.discount_amount, 0) ELSE 0 END), 0) AS total_saved
+       FROM users u
+       LEFT JOIN users ref ON ref.id = u.referred_by_user_id
+       LEFT JOIN coupons c ON c.customer_user_id = u.id
+       GROUP BY u.id
+       ORDER BY u.id DESC
+       LIMIT 200`
+    ),
+    queryAll<{
+      id: number;
+      order_id: string;
+      user_name: string;
+      user_phone: string | null;
+      order_type: OrderType;
+      amount: number;
+      status: string;
+      gateway_mode: string;
+      referral_code_used: string | null;
+      created_at: string;
+    }>(
+      db,
+      `SELECT po.id, po.order_id, u.name AS user_name, u.phone AS user_phone,
+              po.order_type, po.amount, po.status, po.gateway_mode, po.referral_code_used, po.created_at
+       FROM payment_orders po
+       JOIN users u ON u.id = po.user_id
+       ORDER BY po.id DESC
+       LIMIT 100`
+    ),
+    queryAll<{
+      id: number;
+      referrer_name: string;
+      referred_name: string;
+      plan_amount: number;
+      commission_percent: number;
+      commission_amount: number;
+      status: string;
+      created_at: string;
+    }>(
+      db,
+      `SELECT rc.id, r1.name AS referrer_name, r2.name AS referred_name,
+              rc.plan_amount, rc.commission_percent, rc.commission_amount, rc.status, rc.created_at
+       FROM referral_commissions rc
+       JOIN users r1 ON r1.id = rc.referrer_user_id
+       JOIN users r2 ON r2.id = rc.referred_user_id
+       ORDER BY rc.id DESC
+       LIMIT 100`
+    ),
+    queryAll<{ id: number; phone: string; name: string | null; created_at: string }>(
+      db,
+      'SELECT id, phone, name, created_at FROM daily_deal_subscribers ORDER BY id DESC LIMIT 100'
+    ),
+    queryAll<ContactMessageRow>(
+      db,
+      'SELECT * FROM contact_messages ORDER BY id DESC LIMIT 100'
+    ),
+  ]);
+
+  return {
+    pricing,
+    topRatedShops,
+    allShopsList: directory.shops,
+    users: usersRows.map((u) => ({
+      id: u.id,
+      name: u.name,
+      phone: u.phone,
+      email: u.email,
+      role: u.role,
+      referralCode: u.referral_code,
+      referredByName: u.referred_by_name,
+      activePlan: u.active_plan,
+      planExpiresAt: u.plan_expires_at,
+      commissionBalance: u.commission_balance ?? 0,
+      couponsOwned: u.coupons_owned,
+      couponsRedeemed: u.coupons_redeemed,
+      totalSaved: Math.round((u.total_saved ?? 0) * 100) / 100,
+      createdAt: u.created_at,
+    })),
+    orders: ordersRows.map((o) => ({
+      id: o.id,
+      orderId: o.order_id,
+      userName: o.user_name,
+      userPhone: o.user_phone,
+      orderType: o.order_type,
+      amount: o.amount,
+      status: o.status,
+      gatewayMode: o.gateway_mode,
+      referralCodeUsed: o.referral_code_used,
+      createdAt: o.created_at,
+    })),
+    commissions: commRows.map((c) => ({
+      id: c.id,
+      referrerName: c.referrer_name,
+      referredName: c.referred_name,
+      planAmount: c.plan_amount,
+      commissionPercent: c.commission_percent,
+      commissionAmount: c.commission_amount,
+      status: c.status,
+      createdAt: c.created_at,
+    })),
+    dailySubscribers: subRows.map((s) => ({
+      id: s.id,
+      phone: s.phone,
+      name: s.name,
+      createdAt: s.created_at,
+    })),
+    contactMessages: msgRows,
+    cashfreeStatus: (() => {
+      const cfg = getCashfreeConfig();
+      const modeLabel = !cfg.configured
+        ? 'Built-in Sandbox Simulator (TEST_MODE)'
+        : cfg.env === 'production'
+          ? 'Cashfree Live PG (Production)'
+          : 'Cashfree Sandbox PG';
+      return {
+        configured: cfg.configured,
+        env: cfg.env,
+        webhookConfigured: Boolean(cfg.webhookSecret),
+        modeLabel,
+      };
+    })(),
+  };
+}
+
+export async function subscribeDailyDealPhone(params: {
+  phone: string;
+  name?: string;
+}): Promise<{ phone: string; alreadySubscribed: boolean }> {
+  const normalizedPhone = normalizePhone(params.phone);
+  if (!normalizedPhone) {
+    throw new ServiceError(
+      'Enter a valid 10 to 15 digit mobile number.',
+      400,
+      'INVALID_PHONE'
+    );
+  }
+  const db = await getDb();
+  const existing = await queryOne<{ id: number }>(
+    db,
+    'SELECT id FROM daily_deal_subscribers WHERE phone = ?',
+    [normalizedPhone]
+  );
+  if (existing) {
+    return { phone: normalizedPhone, alreadySubscribed: true };
+  }
+  await runSql(
+    db,
+    'INSERT INTO daily_deal_subscribers (phone, name, created_at) VALUES (?, ?, ?)',
+    [normalizedPhone, params.name?.trim() || null, new Date().toISOString()]
+  );
+  return { phone: normalizedPhone, alreadySubscribed: false };
+}
+
+export async function submitContactMessage(params: {
+  name: string;
+  phone?: string;
+  email?: string;
+  topic?: string;
+  message: string;
+}): Promise<ContactMessageRow> {
+  const name = params.name.trim();
+  const message = params.message.trim();
+  const topic = params.topic?.trim() || 'General Inquiry';
+  if (name.length < 2 || name.length > 80) {
+    throw new ServiceError('Please enter your name (2–80 characters).', 400);
+  }
+  if (message.length < 5 || message.length > 1500) {
+    throw new ServiceError('Please enter a message (5–1500 characters).', 400);
+  }
+
+  const phone = params.phone?.trim()
+    ? normalizePhone(params.phone) ?? params.phone.trim().slice(0, 20)
+    : null;
+  const email = params.email?.trim()
+    ? normalizeEmail(params.email) ?? params.email.trim().slice(0, 120)
+    : null;
+  if (!phone && !email) {
+    throw new ServiceError('Please provide a phone number or email address.', 400);
+  }
+
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const res = await runSql(
+    db,
+    `INSERT INTO contact_messages (name, phone, email, topic, message, status, created_at)
+     VALUES (?, ?, ?, ?, ?, 'NEW', ?)`,
+    [name, phone, email, topic, message, now]
+  );
+
+  const created = await queryOne<ContactMessageRow>(
+    db,
+    'SELECT * FROM contact_messages WHERE id = ?',
+    [res.lastInsertRowid]
+  );
+  if (!created) {
+    throw new ServiceError('Failed to save contact message.', 500);
+  }
+  return created;
 }

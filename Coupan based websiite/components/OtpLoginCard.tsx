@@ -19,6 +19,11 @@ export interface AuthUserSummary {
   name: string;
   role: string;
   shopId: number | null;
+  referralCode?: string | null;
+  profileCompleted?: boolean;
+  activePlan?: 'NONE' | 'MONTHLY' | 'YEARLY';
+  planExpiresAt?: string | null;
+  isPlanActive?: boolean;
 }
 
 export interface AuthShopSummary {

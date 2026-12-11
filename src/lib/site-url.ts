@@ -1,6 +1,6 @@
 /**
  * Returns the canonical base URL for the site.
- * Uses NEXT_PUBLIC_SITE_URL env var if set, otherwise Vercel URL, then https://m4y.world.
+ * Matches the live Vercel 200 OK canonical host (https://www.m4y.world) unless overridden.
  */
 export function getSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
@@ -12,5 +12,5 @@ export function getSiteUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
-  return "https://m4y.world";
+  return "https://www.m4y.world";
 }

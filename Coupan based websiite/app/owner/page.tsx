@@ -1,14 +1,20 @@
 import { getPortalSession } from '@/lib/auth';
-import { getOwnerPortfolioDashboard } from '@/lib/coupon-service';
+import {
+  getOwnerAdminExtras,
+  getOwnerPortfolioDashboard,
+} from '@/lib/coupon-service';
 import { OwnerPortal } from '@/components/OwnerPortal';
 
 export const dynamic = 'force-dynamic';
 
 export default async function OwnerPage() {
   const session = await getPortalSession('OWNER');
-  const dashboard = session
-    ? await getOwnerPortfolioDashboard(session.user.id)
-    : null;
+  const [dashboard, adminExtras] = session
+    ? await Promise.all([
+        getOwnerPortfolioDashboard(session.user.id),
+        getOwnerAdminExtras(),
+      ])
+    : [null, null];
 
   return (
     <OwnerPortal
@@ -35,6 +41,7 @@ export default async function OwnerPage() {
           : null
       }
       initialDashboard={dashboard}
+      initialAdminExtras={adminExtras}
     />
   );
 }

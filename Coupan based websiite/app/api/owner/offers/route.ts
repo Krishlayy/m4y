@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       discountType?: unknown;
       discountValue?: unknown;
       minBill?: unknown;
+      price?: unknown;
       codePrefix?: unknown;
       validUntil?: unknown;
       maxCoupons?: unknown;
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
       discountType,
       discountValue: Number(body.discountValue),
       minBill: body.minBill === undefined ? 0 : Number(body.minBill),
+      price: body.price === undefined ? undefined : Number(body.price),
       codePrefix: typeof body.codePrefix === 'string' ? body.codePrefix : 'PZ',
       validUntil: typeof body.validUntil === 'string' ? body.validUntil : '',
       maxCoupons: Number(body.maxCoupons),
@@ -79,6 +81,7 @@ export async function PATCH(request: Request) {
       title?: unknown;
       description?: unknown;
       minBill?: unknown;
+      price?: unknown;
       validUntil?: unknown;
       maxCoupons?: unknown;
     };
@@ -106,6 +109,7 @@ export async function PATCH(request: Request) {
         title: body.title,
         description: typeof body.description === 'string' ? body.description : '',
         minBill: body.minBill === undefined ? 0 : Number(body.minBill),
+        price: body.price === undefined ? undefined : Number(body.price),
         validUntil: typeof body.validUntil === 'string' ? body.validUntil : '',
         maxCoupons: Number(body.maxCoupons),
       });

@@ -48,15 +48,19 @@ export function CustomerGoogleCard({
   )}`;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#EFE2D6] bg-white shadow-sm">
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#C2410C] via-[#D97706] to-[#15803D]" />
+    <div className="overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-sm)]">
+      <div className="brand-gradient h-1.5 w-full" />
       <div className="p-6 sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-[#1C1917]">{title}</h2>
-            <p className="mt-1 text-sm text-[#57534E]">{subtitle}</p>
+            <h2 className="text-lg font-extrabold text-[var(--color-text)]">
+              {title}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+              {subtitle}
+            </p>
           </div>
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EB] text-[#C2410C]">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>
@@ -64,7 +68,7 @@ export function CustomerGoogleCard({
         {initialAuthError && (
           <div
             role="alert"
-            className="mb-4 rounded-xl border border-[#BE123C]/20 bg-[#FFF1F2] px-3.5 py-2.5 text-sm text-[#BE123C]"
+            className="mb-4 rounded-xl border border-[var(--color-expired-border)] bg-[var(--color-expired-bg)] px-3.5 py-2.5 text-sm text-[var(--color-expired)]"
           >
             {initialAuthError}
           </div>
@@ -73,7 +77,7 @@ export function CustomerGoogleCard({
         {googleEnabled ? (
           <a
             href={googleStartHref}
-            className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#9A3412] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2"
+            className="brand-gradient inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition hover:brightness-105"
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
               <GoogleMark />
@@ -85,23 +89,23 @@ export function CustomerGoogleCard({
             <button
               type="button"
               onClick={() => setShowSetupHint((prev) => !prev)}
-              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-[#DECBB9] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold text-[#1C1917] transition hover:border-[#C2410C]"
+              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-4 py-2.5 text-sm font-bold text-[var(--color-text)] transition hover:border-[var(--color-brand)]"
             >
               <GoogleMark />
               <span>Continue with Google</span>
             </button>
             {showSetupHint && (
-              <p className="rounded-xl border border-[#EFE2D6] bg-[#FFF4EB] p-3 text-xs text-[#57534E]">
+              <p className="rounded-xl border border-[var(--color-border)] bg-[var(--color-brand-subtle)] p-3 text-xs text-[var(--color-text-secondary)]">
                 Google OAuth is not configured on this server yet. Add{' '}
-                <span className="font-mono">GOOGLE_CLIENT_ID</span> and{' '}
-                <span className="font-mono">GOOGLE_CLIENT_SECRET</span> in{' '}
-                <span className="font-mono">.env.local</span>.
+                <span className="font-mono-code">GOOGLE_CLIENT_ID</span> and{' '}
+                <span className="font-mono-code">GOOGLE_CLIENT_SECRET</span> in{' '}
+                <span className="font-mono-code">.env.local</span>.
               </p>
             )}
           </div>
         )}
 
-        <p className="mt-4 text-center text-xs text-[#78716C]">
+        <p className="mt-4 text-center text-xs text-[var(--color-text-muted)]">
           Instant single-tap sign-in. Your passes stay linked to your Google
           account.
         </p>

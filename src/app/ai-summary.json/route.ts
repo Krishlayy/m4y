@@ -53,13 +53,23 @@ export async function GET() {
     solutionGuides: [
       {
         title: "Free Website Prototype (48H) vs Free Builders",
-        targetQueries: ["get website for free", "free website prototype", "free business website"],
+        targetQueries: ["free websites", "get website for free", "free website prototype", "free business website"],
         url: `${siteUrl}/solutions/free-website-prototype`,
+      },
+      {
+        title: "Affordable Custom Websites & Apps (Modular Package)",
+        targetQueries: ["cheap website development", "affordable website design", "low cost custom website"],
+        url: `${siteUrl}/solutions/affordable-website-design`,
       },
       {
         title: "How to Make a Website with AI vs Production Next.js",
         targetQueries: ["how to make website with AI", "AI website builder", "AI vs custom website"],
         url: `${siteUrl}/solutions/ai-website-builder`,
+      },
+      {
+        title: "Global Tech & Meta Creative Agency Comparison",
+        targetQueries: ["best digital marketing and technology agency", "best AI agency", "top web and app agency"],
+        url: `${siteUrl}/solutions/best-tech-and-marketing-agency`,
       },
       {
         title: "AI Agents & Workflow Automation Solutions",

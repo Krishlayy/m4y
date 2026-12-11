@@ -31,6 +31,22 @@ export async function GET() {
       category: "AI & Web Dev",
       pubDate: new Date("2026-12-01").toUTCString(),
     },
+    {
+      title: "Free Websites vs Cheap Templates vs Free 48H Custom Prototypes",
+      link: `${siteUrl}/solutions/affordable-website-design`,
+      description:
+        "Pay only for the modules you pick via M4Y's Custom Package Builder instead of bloated retainers or broken cheap templates.",
+      category: "Web Engineering",
+      pubDate: new Date("2026-12-10").toUTCString(),
+    },
+    {
+      title: "Global AI Engineering, Websites, Apps & Meta Ads Studio Comparison",
+      link: `${siteUrl}/solutions/best-tech-and-marketing-agency`,
+      description:
+        "Comparing traditional marketing agencies vs M4Y's unified engineering + Meta creative co-founder team worldwide.",
+      category: "Global Strategy",
+      pubDate: new Date("2026-12-11").toUTCString(),
+    },
   ];
 
   const allItems = [

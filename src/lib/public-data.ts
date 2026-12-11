@@ -63,7 +63,7 @@ export async function getBlogBySlug(slug: string) {
     id: staticPost.id,
     title: staticPost.title,
     slug: staticPost.slug,
-    content: `<p>${staticPost.excerpt}</p><p>${staticPost.content}</p><p>At M4Y (Marketing For You), Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma build production AI automations, custom AI agents, websites, and mobile apps—paired with clean Meta Ads and post designs when you want immediate reach.</p>`,
+    content: staticPost.body ?? `<p>${staticPost.excerpt}</p><p>${staticPost.content}</p><p>At M4Y (Marketing For You), Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma build production AI automations, custom AI agents, websites, and mobile apps—paired with clean Meta Ads and post designs when you want immediate reach.</p>`,
     excerpt: staticPost.excerpt,
     featuredImage: null,
     categories: [staticPost.category],

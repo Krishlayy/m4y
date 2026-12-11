@@ -210,3 +210,32 @@ export function formatGoogleAuthError(
     'Sign-in could not be completed. Please try another method.'
   );
 }
+
+export function normalizeSafeMapsUrl(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > 500) return null;
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  return null;
+}
+
+export function buildGoogleMapsDirectionsUrl(params: {
+  name?: string | null;
+  address?: string | null;
+  mapsUrl?: string | null;
+}): string {
+  const safe = normalizeSafeMapsUrl(params.mapsUrl);
+  if (safe) {
+    return safe;
+  }
+  const cleanName = params.name?.trim() ?? '';
+  const cleanAddress = params.address?.trim() ?? '';
+  const parts = [cleanName, cleanAddress].filter(Boolean);
+  if (cleanAddress && !cleanAddress.toLowerCase().includes('bahadurgarh')) {
+    parts.push('Bahadurgarh, Haryana');
+  }
+  const query = parts.join(', ') || 'Bahadurgarh, Haryana';
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}

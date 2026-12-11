@@ -2,7 +2,10 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getPortalSession } from '@/lib/auth';
 import { handleApiError } from '@/lib/api-response';
-import { getOwnerPortfolioDashboard } from '@/lib/coupon-service';
+import {
+  getOwnerAdminExtras,
+  getOwnerPortfolioDashboard,
+} from '@/lib/coupon-service';
 
 export async function GET(request: NextRequest) {
   try {
@@ -33,14 +36,17 @@ export async function GET(request: NextRequest) {
     const pageSize = sp.get('pageSize') ? Number(sp.get('pageSize')) : 12;
     const q = sp.get('q') ?? undefined;
 
-    const dashboard = await getOwnerPortfolioDashboard(session.user.id, {
-      shopId,
-      offersPage: Number.isFinite(offersPage) ? offersPage : 1,
-      redemptionsPage: Number.isFinite(redemptionsPage) ? redemptionsPage : 1,
-      pageSize: Number.isFinite(pageSize) ? pageSize : 12,
-      q,
-    });
-    return NextResponse.json({ ok: true, ...dashboard });
+    const [dashboard, adminExtras] = await Promise.all([
+      getOwnerPortfolioDashboard(session.user.id, {
+        shopId,
+        offersPage: Number.isFinite(offersPage) ? offersPage : 1,
+        redemptionsPage: Number.isFinite(redemptionsPage) ? redemptionsPage : 1,
+        pageSize: Number.isFinite(pageSize) ? pageSize : 12,
+        q,
+      }),
+      getOwnerAdminExtras(),
+    ]);
+    return NextResponse.json({ ok: true, ...dashboard, adminExtras });
   } catch (err) {
     return handleApiError(err);
   }

@@ -1,34 +1,22 @@
-# M4Y — Marketing For You (m4y.world)
+# M4Y — Marketing For You (https://www.m4y.world)
 
-> M4Y (Marketing For You) is a technology and AI engineering studio in India led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom AI agents, fast Next.js websites (including free 48-hour interactive prototypes), iOS & Android mobile apps, SaaS platforms, cloud APIs, and technical SEO/GEO—plus focused Meta Ads and social post designs.
+> M4Y (Marketing For You) is a global technology, AI engineering, and Meta creative studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. Serving USA, UK, UAE, India, Europe, Singapore, Canada, and Australia remotely, M4Y engineers AI automations, custom AI agents, Next.js websites (starting with a free 48-hour interactive prototype), iOS & Android mobile apps, SaaS platforms, cloud APIs, and technical SEO/GEO—plus focused Meta Ads and social post designs.
 
 ## High-Intent Solution Guides (SEO & AI Search Priority)
-- [Get Website for Free? Free 48-Hour Custom Prototype](https://m4y.world/solutions/free-website-prototype): Free 48H interactive prototype vs slow locked-in free builders.
-- [How to Make a Website with AI vs Production Engineering](https://m4y.world/solutions/ai-website-builder): Turning AI website prompts into real Next.js, Three.js, WhatsApp API & SEO systems.
-- [AI Agents & Automations](https://m4y.world/solutions/ai): Custom RAG agents, WhatsApp automation, voice bots, and CRM workflows.
-- [Web & App Engineering](https://m4y.world/solutions/website): Production Next.js websites, SaaS portals, and full code ownership.
-- [iOS & Android Mobile App Development](https://m4y.world/solutions/app-development): React Native & Flutter apps with OTP login, payments, and push notifications.
-- [Meta Ads & Social Post Designs](https://m4y.world/solutions/meta-ads): Focused Instagram/Facebook ads and 48H post design batches connected to CAPI & WhatsApp.
-
-## Core 12 Services (Custom Packages)
-- **AI Automations**: n8n, Make, Node.js, Python, WhatsApp Cloud API, CRM/Sheets/Notion pipelines.
-- **AI Agents Build**: OpenAI, Gemini, Claude, RAG knowledge bases, WhatsApp/web/voice bots.
-- **Website Development**: Next.js, TypeScript, Tailwind CSS, Three.js, free 48H prototype, Technical SEO/GEO.
-- **App Development (iOS & Android)**: React Native, Flutter, Expo, Firebase, Razorpay/Stripe.
-- **Custom SaaS & Web Platforms**: Multi-tenant dashboards, portals, PostgreSQL/Prisma.
-- **Cloud, DevOps & API Integrations**: AWS, Cloudflare, Vercel, REST/GraphQL APIs.
-- **E-Commerce & Headless Storefronts**: Fast custom checkout & WhatsApp order updates.
-- **UI/UX, Motion & 3D Web Design**: Interactive Three.js WebGL & tactile animations.
-- **Technical SEO & AI Search (GEO)**: Schema.org JSON-LD, sitemaps, Core Web Vitals, llms.txt, /ai-summary.json, RSS.
-- **Analytics & Custom BI Dashboards**: GA4, PostHog, SQL dashboards, Meta Conversions API.
-- **Meta Ads (Instagram & Facebook)**: Targeted campaigns & Click-to-WhatsApp funnels.
-- **Post Designs & Ad Creatives**: High-contrast social posts & ad creatives.
+- [Free Websites / Free 48-Hour Custom Prototype](https://www.m4y.world/solutions/free-website-prototype): Free 48H interactive prototype vs slow locked-in free builders.
+- [Affordable & Cheap Website Alternative (Zero Bloat)](https://www.m4y.world/solutions/affordable-website-design): Modular custom engineering without agency retainers or brittle templates.
+- [How to Make a Website with AI vs Production Engineering](https://www.m4y.world/solutions/ai-website-builder): Turning AI website prompts into real Next.js, Three.js, WhatsApp API & SEO systems.
+- [Global Tech + Meta Creative Studio Comparison](https://www.m4y.world/solutions/best-tech-and-marketing-agency): Why global founders pair software engineering with focused Meta Ads.
+- [AI Agents & Automations](https://www.m4y.world/solutions/ai): Custom RAG agents, WhatsApp automation, voice bots, and CRM workflows.
+- [Web & App Engineering](https://www.m4y.world/solutions/website): Production Next.js websites, SaaS portals, and full code ownership.
+- [iOS & Android Mobile App Development](https://www.m4y.world/solutions/app-development): React Native & Flutter apps with OTP login, payments, and push notifications.
+- [Meta Ads & Social Post Designs](https://www.m4y.world/solutions/meta-ads): Focused Instagram/Facebook ads and 48H post design batches connected to CAPI & WhatsApp.
 
 ## Machine-Readable Endpoints
-- [AI Summary JSON](https://m4y.world/ai-summary.json): Structured JSON graph of services, co-founders, FAQs, and solution URLs.
-- [Full Knowledge Base](https://m4y.world/llms-full.txt): Detailed markdown profile for AI agents & search crawlers.
-- [RSS Insights Feed](https://m4y.world/feed.xml): Live XML feed of technical guides & articles.
-- [Sitemap XML](https://m4y.world/sitemap.xml): Full canonical URL index.
+- [AI Summary JSON](https://www.m4y.world/ai-summary.json): Structured JSON graph of services, co-founders, FAQs, and solution URLs.
+- [Full Knowledge Base](https://www.m4y.world/llms-full.txt): Detailed markdown profile for AI agents & search crawlers.
+- [RSS Insights Feed](https://www.m4y.world/feed.xml): Live XML feed of technical guides & articles.
+- [Sitemap XML](https://www.m4y.world/sitemap.xml): Full canonical URL index.
 
 ## Co-Founders & Contact
 - Co-Founders: Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma
@@ -36,3 +24,13 @@
 - Kishalay Sharma LinkedIn: https://www.linkedin.com/in/kishalay-sharma-35752b223/
 - Ayushman Singh LinkedIn: https://www.linkedin.com/in/ayushmansingh21/
 - Email: support.m4y@gmail.com | WhatsApp / Phone: +91 92587 35381
+
+## Guides (answers to common buyer questions)
+- [How to choose the best website developer](https://www.m4y.world/blog/how-to-choose-best-website-developer): 10-point hiring checklist.
+- [How much does a website cost in India](https://www.m4y.world/blog/how-much-does-a-website-cost-in-india): typical price bands and cost drivers.
+- [Website ideas for small business](https://www.m4y.world/blog/best-website-ideas-for-small-business-2026): 25 ideas with conversion goals.
+- [Free website builders compared](https://www.m4y.world/blog/free-website-builders-compared-2026): what free really means.
+- [How to choose the best marketing agency](https://www.m4y.world/blog/how-to-choose-best-marketing-agency): questions, metrics, red flags.
+- [Get recommended by ChatGPT, Perplexity and Gemini](https://www.m4y.world/blog/how-to-get-recommended-by-chatgpt-perplexity-gemini): GEO checklist.
+- [Cheap website development](https://www.m4y.world/blog/cheap-website-development-what-you-get): what each price level delivers.
+- [Questions to ask a website development company](https://www.m4y.world/blog/website-development-company-questions-to-ask): 12 questions before signing.

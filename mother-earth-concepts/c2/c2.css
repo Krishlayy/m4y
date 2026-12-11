@@ -1,0 +1,42 @@
+/* VOICE: premium, hushed, glowing – godhuli, the golden hour when cows walk home.
+   IDEA: a lamp-lit stage where the products turn on a 3D ring like jewels in a vitrine.
+   PICTURE: the ghee jar floating in its own glow; a scroll-driven ghee pour into a kansa bowl.
+   COLOUR+TYPE: deep forest night, ghee gold, ivory text. Cormorant Garamond + Poppins + Tiro Devanagari.
+   LAYOUT: pinned jar hero → 3D product ring → promises → the pour → story arch → dusk call. */
+:root{--bg:#0c1f15;--ink:#f1ead6;--mute:#b4b199;--brand:#e5bf5f;--brand2:#e5bf5f;--accent:#e5bf5f;--soft:#132c1e;--line:rgba(229,191,95,.18);--card:#10271a;
+ --display:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+body{font-weight:300}
+h1,h2,h3{font-weight:500}
+h2{font-size:clamp(38px,5vw,66px)}
+.btn{color:#10261a;background:linear-gradient(100deg,#b8892a,#f3d27a 50%,#b8892a);background-size:200% 100%;transition:background-position .6s,transform .3s}
+.btn:hover{background-position:100% 0}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(229,191,95,.6)}
+.links a.on,.links a:hover{background:rgba(229,191,95,.14)}
+.brand b{color:#f3d27a}.brand small{color:#d8cfae}
+.brand img{background:#fbf6e9;border-radius:50%;padding:4px}
+.burger{background:#e5bf5f;color:#10261a}
+.foot{background:#07150d}
+.stage{perspective:1000px;background:radial-gradient(circle at 50% 45%,rgba(229,191,95,.25),transparent 60%),#10271a}
+.stage .big{color:#e5bf5f;opacity:.09}
+.step{background:#10271a;border:1px solid var(--line)}
+.icard{background:#10271a;border:1px solid var(--line)}
+.ferr{color:#ff8a80}
+:is(input,select,textarea)[aria-invalid="true"]{border-color:#ff8a80}
+.chips input:checked+span{color:#10261a}
+input,select,textarea{background:#0c1f15}
+.phead::before{content:"";position:absolute;inset:-30% 20% auto auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(229,191,95,.16),transparent 60%);pointer-events:none}
+.pic{border-radius:200px 200px 18px 18px}
+
+/* intro */
+.intro{background:#07150d;color:#f3d27a;transition:opacity 1.2s,transform 1.4s,filter 1.2s}
+.intro.out{opacity:0;transform:scale(1.12);filter:blur(10px)}
+.intro .diya{width:min(150px,36vw);margin:0 auto;overflow:visible}
+.intro .flame{transform-origin:100px 70px;transform:scale(0);animation:lite .9s .3s cubic-bezier(.2,1.6,.4,1) forwards,flick 1.4s 1.2s ease-in-out infinite}
+.intro .halo{opacity:0;animation:halo 2s .5s forwards}
+.intro .nm{font:68px/1.1 var(--dev);margin:20px 0 6px;opacity:0;animation:rise 1.2s 1.1s forwards;background:linear-gradient(90deg,#b8892a,#fff1c1,#b8892a);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%}
+.intro .wl{font:italic 500 22px var(--display);opacity:0;animation:rise 1.2s 1.6s forwards;color:#e9dfc0}
+.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:50%;background:#f39a1e;opacity:.85;animation:fall linear infinite}
+.petal:nth-child(3n){background:#f7c21b}.petal:nth-child(4n){background:#e2531a}
+@keyframes lite{to{transform:scale(1)}}@keyframes flick{50%{transform:scale(.92,1.06) skewX(2deg)}}
+@keyframes halo{to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(540deg)}}

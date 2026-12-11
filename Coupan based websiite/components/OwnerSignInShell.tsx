@@ -2,7 +2,9 @@
 
 import { useCallback, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
-import { Building2, Download, QrCode, Ticket } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, Building2, Download, QrCode, Ticket } from 'lucide-react';
+import { ThemeToggleButton } from '@/components/ThemeProvider';
 import { AnimatedHeadline } from '@/components/ui/motion';
 
 const Hero3D = dynamic(
@@ -33,24 +35,36 @@ const FEATURES = [
   },
 ];
 
-/** Branded two-column frame around the owner sign-in card. */
 export function OwnerSignInShell({ children }: { children: ReactNode }) {
   const [no3d, setNo3d] = useState(false);
   const handleUnsupported = useCallback(() => setNo3d(true), []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[var(--color-brand-subtle)]/50 to-[var(--color-bg)]">
+    <section className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-[var(--color-bg)]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="animate-blob absolute -left-24 top-0 h-72 w-72 rounded-full bg-orange-300/30 blur-3xl" />
+        <div className="animate-blob absolute -left-24 top-0 h-72 w-72 rounded-full bg-orange-400/20 blur-3xl" />
         <div
-          className="animate-blob absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl"
+          className="animate-blob absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl"
           style={{ animationDelay: '-6s' }}
         />
       </div>
 
-      <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-2">
+      <div className="mx-auto max-w-[var(--container-max)] px-4 pt-6 sm:px-6">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 text-xs font-bold text-[var(--color-text-secondary)] hover:border-[var(--color-brand)] hover:text-[var(--color-text)]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to SlicePerk</span>
+          </Link>
+          <ThemeToggleButton size="sm" />
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2">
         <div className="space-y-6">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-hover)]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--color-brand)]">
             Owner Console
           </p>
           <AnimatedHeadline
@@ -63,24 +77,26 @@ export function OwnerSignInShell({ children }: { children: ReactNode }) {
             {FEATURES.map((f) => (
               <li
                 key={f.title}
-                className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/80 p-3.5 backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
+                className="flex items-start gap-3 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-sm)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
                   <f.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
                   <p className="text-sm font-bold text-[var(--color-text)]">{f.title}</p>
-                  <p className="text-sm text-[var(--color-text-secondary)]">{f.text}</p>
+                  <p className="text-xs leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
+                    {f.text}
+                  </p>
                 </div>
               </li>
             ))}
           </ul>
 
-          <div className="hidden h-[260px] lg:block">
+          <div className="hidden h-[250px] lg:block">
             {no3d ? (
               <div
                 aria-hidden="true"
-                className="flex h-full items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]"
+                className="flex h-full items-center justify-center rounded-[24px] bg-[var(--color-brand-subtle)] text-[var(--color-brand)]"
               >
                 <Ticket className="h-16 w-16" />
               </div>
@@ -92,7 +108,7 @@ export function OwnerSignInShell({ children }: { children: ReactNode }) {
 
         <div className="mx-auto w-full max-w-md space-y-3 lg:mx-0 lg:ml-auto">
           <div className="text-center lg:text-left">
-            <h2 className="text-xl font-bold text-[var(--color-text)]">
+            <h2 className="text-xl font-extrabold text-[var(--color-text)]">
               Owner Console Sign In
             </h2>
             <p className="mt-1 text-sm text-[var(--color-text-secondary)]">

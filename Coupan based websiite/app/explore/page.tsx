@@ -1,5 +1,8 @@
 import { getPortalSession } from '@/lib/auth';
 import {
+  getPlatformPricing,
+  hasCustomerCompletedProfile,
+  isPlanCurrentlyActive,
   listCustomerCoupons,
   listPublicOffersPaginated,
   listShopsDirectory,
@@ -17,13 +20,16 @@ export default async function ExploreOffersPage({
 }) {
   const sp = await searchParams;
   const session = await getPortalSession('CUSTOMER');
-  const offersPage = await listPublicOffersPaginated({
-    customerUserId: session?.user.id,
-    page: 1,
-    pageSize: 12,
-  });
-  const directory = await listShopsDirectory({ page: 1, pageSize: 50 });
-  const coupons = session ? await listCustomerCoupons(session.user.id) : [];
+  const [offersPage, directory, pricing, coupons] = await Promise.all([
+    listPublicOffersPaginated({
+      customerUserId: session?.user.id,
+      page: 1,
+      pageSize: 12,
+    }),
+    listShopsDirectory({ page: 1, pageSize: 50 }),
+    getPlatformPricing(),
+    session ? listCustomerCoupons(session.user.id) : Promise.resolve([]),
+  ]);
 
   const googleEnabled = Boolean(
     process.env.GOOGLE_CLIENT_ID?.trim() &&
@@ -38,6 +44,11 @@ export default async function ExploreOffersPage({
         name: session.user.name,
         role: session.user.role,
         shopId: session.user.shop_id,
+        referralCode: session.user.referral_code,
+        profileCompleted: hasCustomerCompletedProfile(session.user),
+        activePlan: session.user.active_plan,
+        planExpiresAt: session.user.plan_expires_at,
+        isPlanActive: isPlanCurrentlyActive(session.user),
       }
     : null;
 
@@ -56,6 +67,7 @@ export default async function ExploreOffersPage({
           initialOffersPage={offersPage}
           initialCategories={directory.categories}
           initialShops={directory.shops}
+          initialPricing={pricing}
           initialCoupons={coupons}
           googleEnabled={googleEnabled}
           initialAuthError={formatGoogleAuthError(sp.authError)}

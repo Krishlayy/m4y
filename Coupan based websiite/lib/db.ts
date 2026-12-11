@@ -13,6 +13,9 @@ export type DbExecutor = Client | Transaction;
 export type { Client, InValue, Transaction };
 
 export type UserRole = 'CUSTOMER' | 'OWNER' | 'CASHIER';
+export type PlanType = 'NONE' | 'MONTHLY' | 'YEARLY';
+export type OrderType = 'SINGLE_COUPON' | 'MONTHLY_PLAN' | 'YEARLY_PLAN';
+export type PaymentStatus = 'PENDING' | 'PAID' | 'FAILED';
 export type DiscountType = 'PERCENT' | 'FLAT';
 export type OfferStatus = 'ACTIVE' | 'PAUSED';
 export type CouponStatus = 'ACTIVE' | 'USED' | 'EXPIRED';
@@ -33,8 +36,12 @@ export interface ShopRow {
   description: string;
   image_url: string | null;
   address: string;
+  maps_url: string | null;
   shop_code: string;
   owner_user_id: number | null;
+  is_top_rated: number;
+  top_rated_rank: number | null;
+  rating: number;
   total_offers: number;
   total_issued: number;
   total_redeemed: number;
@@ -55,6 +62,12 @@ export interface UserRow {
   name: string;
   role: UserRole;
   shop_id: number | null;
+  referral_code: string | null;
+  referred_by_user_id: number | null;
+  profile_completed: number;
+  active_plan: PlanType;
+  plan_expires_at: string | null;
+  commission_balance: number;
   created_at: string;
 }
 
@@ -66,6 +79,7 @@ export interface OfferRow {
   discount_type: DiscountType;
   discount_value: number;
   min_bill: number;
+  price: number;
   code_prefix: string;
   valid_until: string;
   max_coupons: number;
@@ -73,6 +87,49 @@ export interface OfferRow {
   redeemed_count: number;
   status: OfferStatus;
   created_by_user_id: number;
+  created_at: string;
+}
+
+export interface PaymentOrderRow {
+  id: number;
+  order_id: string;
+  cf_order_id: string | null;
+  payment_session_id: string | null;
+  user_id: number;
+  order_type: OrderType;
+  offer_id: number | null;
+  amount: number;
+  currency: string;
+  referral_code_used: string | null;
+  referrer_user_id: number | null;
+  status: PaymentStatus;
+  gateway_mode: 'CASHFREE_LIVE' | 'CASHFREE_SANDBOX' | 'TEST_MODE';
+  cf_payment_id: string | null;
+  fulfilled_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReferralCommissionRow {
+  id: number;
+  referrer_user_id: number;
+  referred_user_id: number;
+  payment_order_id: number;
+  plan_amount: number;
+  commission_percent: number;
+  commission_amount: number;
+  status: 'CREDITED' | 'PAID_OUT';
+  created_at: string;
+}
+
+export interface ContactMessageRow {
+  id: number;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  topic: string;
+  message: string;
+  status: 'NEW' | 'RESOLVED';
   created_at: string;
 }
 
@@ -224,7 +281,11 @@ async function ensureShopColumns(db: Client): Promise<void> {
     ['category', `TEXT NOT NULL DEFAULT 'Dining & Retail'`],
     ['description', `TEXT NOT NULL DEFAULT ''`],
     ['image_url', `TEXT`],
+    ['maps_url', `TEXT`],
     ['owner_user_id', `INTEGER`],
+    ['is_top_rated', `INTEGER NOT NULL DEFAULT 0`],
+    ['top_rated_rank', `INTEGER`],
+    ['rating', `REAL NOT NULL DEFAULT 4.8`],
     ['total_offers', `INTEGER NOT NULL DEFAULT 0`],
     ['total_issued', `INTEGER NOT NULL DEFAULT 0`],
     ['total_redeemed', `INTEGER NOT NULL DEFAULT 0`],
@@ -308,6 +369,53 @@ async function ensureUserColumns(db: Client): Promise<void> {
       await db.execute('PRAGMA foreign_keys = ON;');
     }
   }
+
+  const latestCols = await queryAll<{ name: string }>(
+    db,
+    'PRAGMA table_info(users)'
+  );
+  const latestNames = new Set(latestCols.map((c) => c.name));
+  const userAdditions: Array<[string, string]> = [
+    ['referral_code', `TEXT`],
+    ['referred_by_user_id', `INTEGER`],
+    ['profile_completed', `INTEGER NOT NULL DEFAULT 0`],
+    ['active_plan', `TEXT NOT NULL DEFAULT 'NONE'`],
+    ['plan_expires_at', `TEXT`],
+    ['commission_balance', `REAL NOT NULL DEFAULT 0`],
+  ];
+
+  for (const [colName, colDef] of userAdditions) {
+    if (!latestNames.has(colName)) {
+      await db.execute(`ALTER TABLE users ADD COLUMN ${colName} ${colDef};`);
+    }
+  }
+
+  await db.execute(`
+    UPDATE users
+    SET referral_code = 'SP' || UPPER(PRINTF('%05X', (id * 7919) % 1048575)) || CAST(id AS TEXT)
+    WHERE referral_code IS NULL OR TRIM(referral_code) = '';
+  `);
+
+  await db.execute(`
+    UPDATE users
+    SET profile_completed = 1
+    WHERE profile_completed = 0
+      AND phone IS NOT NULL
+      AND TRIM(phone) != ''
+      AND TRIM(name) != ''
+      AND name != 'Guest Customer';
+  `);
+}
+
+async function ensureOfferColumns(db: Client): Promise<void> {
+  const cols = await queryAll<{ name: string }>(
+    db,
+    'PRAGMA table_info(offers)'
+  );
+  const names = new Set(cols.map((c) => c.name));
+  if (!names.has('price')) {
+    await db.execute(`ALTER TABLE offers ADD COLUMN price REAL NOT NULL DEFAULT 29;`);
+  }
 }
 
 async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
@@ -336,6 +444,9 @@ async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
       address TEXT NOT NULL,
       shop_code TEXT NOT NULL UNIQUE,
       owner_user_id INTEGER,
+      is_top_rated INTEGER NOT NULL DEFAULT 0,
+      top_rated_rank INTEGER,
+      rating REAL NOT NULL DEFAULT 4.8,
       total_offers INTEGER NOT NULL DEFAULT 0,
       total_issued INTEGER NOT NULL DEFAULT 0,
       total_redeemed INTEGER NOT NULL DEFAULT 0,
@@ -370,6 +481,12 @@ async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
       name TEXT NOT NULL,
       role TEXT NOT NULL CHECK (role IN ('CUSTOMER', 'OWNER', 'CASHIER')),
       shop_id INTEGER REFERENCES shops(id),
+      referral_code TEXT,
+      referred_by_user_id INTEGER,
+      profile_completed INTEGER NOT NULL DEFAULT 0,
+      active_plan TEXT NOT NULL DEFAULT 'NONE',
+      plan_expires_at TEXT,
+      commission_balance REAL NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
     );
 
@@ -391,6 +508,7 @@ async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
       discount_type TEXT NOT NULL CHECK (discount_type IN ('PERCENT', 'FLAT')),
       discount_value INTEGER NOT NULL CHECK (discount_value > 0),
       min_bill INTEGER NOT NULL DEFAULT 0,
+      price REAL NOT NULL DEFAULT 29,
       code_prefix TEXT NOT NULL DEFAULT 'PZ',
       valid_until TEXT NOT NULL,
       max_coupons INTEGER NOT NULL CHECK (max_coupons > 0),
@@ -446,18 +564,77 @@ async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
       email TEXT PRIMARY KEY COLLATE NOCASE,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS app_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS payment_orders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      order_id TEXT NOT NULL UNIQUE,
+      cf_order_id TEXT,
+      payment_session_id TEXT,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      order_type TEXT NOT NULL CHECK (order_type IN ('SINGLE_COUPON', 'MONTHLY_PLAN', 'YEARLY_PLAN')),
+      offer_id INTEGER REFERENCES offers(id),
+      amount REAL NOT NULL,
+      currency TEXT NOT NULL DEFAULT 'INR',
+      referral_code_used TEXT,
+      referrer_user_id INTEGER REFERENCES users(id),
+      status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'PAID', 'FAILED')),
+      gateway_mode TEXT NOT NULL DEFAULT 'CASHFREE_SANDBOX' CHECK (gateway_mode IN ('CASHFREE_LIVE', 'CASHFREE_SANDBOX', 'TEST_MODE')),
+      cf_payment_id TEXT,
+      fulfilled_at TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS referral_commissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      referrer_user_id INTEGER NOT NULL REFERENCES users(id),
+      referred_user_id INTEGER NOT NULL REFERENCES users(id),
+      payment_order_id INTEGER NOT NULL UNIQUE REFERENCES payment_orders(id),
+      plan_amount REAL NOT NULL,
+      commission_percent REAL NOT NULL DEFAULT 20,
+      commission_amount REAL NOT NULL,
+      status TEXT NOT NULL DEFAULT 'CREDITED' CHECK (status IN ('CREDITED', 'PAID_OUT')),
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS daily_deal_subscribers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      phone TEXT NOT NULL UNIQUE,
+      name TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS contact_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      phone TEXT,
+      email TEXT,
+      topic TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'NEW' CHECK (status IN ('NEW', 'RESOLVED')),
+      created_at TEXT NOT NULL
+    );
   `);
 
   await ensureShopColumns(db);
   await ensureUserColumns(db);
+  await ensureOfferColumns(db);
 
   await db.executeMultiple(`
     CREATE INDEX IF NOT EXISTS idx_shops_name ON shops(name COLLATE NOCASE);
     CREATE INDEX IF NOT EXISTS idx_shops_category ON shops(category);
     CREATE INDEX IF NOT EXISTS idx_shops_owner ON shops(owner_user_id, id ASC);
+    CREATE INDEX IF NOT EXISTS idx_shops_top_rated ON shops(is_top_rated, top_rated_rank ASC, id ASC);
     CREATE INDEX IF NOT EXISTS idx_users_shop_role ON users(shop_id, role);
     CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email) WHERE email IS NOT NULL;
     CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_users_referral_code ON users(referral_code) WHERE referral_code IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_otp_phone ON otp_challenges(phone, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_offers_active_feed ON offers(status, valid_until, shop_id, id DESC);
     CREATE INDEX IF NOT EXISTS idx_offers_shop_created ON offers(shop_id, id DESC);
@@ -465,7 +642,24 @@ async function initSchema(db: Client, isLocalFile: boolean): Promise<void> {
     CREATE INDEX IF NOT EXISTS idx_coupons_shop_status_redeemed ON coupons(shop_id, status, redeemed_at DESC, id DESC);
     CREATE INDEX IF NOT EXISTS idx_coupons_offer ON coupons(offer_id);
     CREATE INDEX IF NOT EXISTS idx_attempts_shop ON redemption_attempts(shop_id, id DESC);
+    CREATE INDEX IF NOT EXISTS idx_payment_orders_user ON payment_orders(user_id, id DESC);
+    CREATE INDEX IF NOT EXISTS idx_referral_commissions_referrer ON referral_commissions(referrer_user_id, id DESC);
   `);
+
+  const nowSettings = new Date().toISOString();
+  const defaults: Array<[string, string]> = [
+    ['monthly_plan_price', '199'],
+    ['yearly_plan_price', '999'],
+    ['default_coupon_price', '29'],
+    ['referral_commission_percent', '20'],
+  ];
+  for (const [k, v] of defaults) {
+    await runSql(
+      db,
+      `INSERT OR IGNORE INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)`,
+      [k, v, nowSettings]
+    );
+  }
 }
 
 async function seedInitialData(db: Client): Promise<void> {
@@ -485,8 +679,8 @@ async function seedInitialData(db: Client): Promise<void> {
     const shop1 = await runSql(
       tx,
       `INSERT INTO shops (
-        slug, name, category, tagline, description, address, shop_code, total_offers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 2, ?)`,
+        slug, name, category, tagline, description, address, shop_code, is_top_rated, top_rated_rank, rating, total_offers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 1, 4.9, 2, ?)`,
       [
         'marios-pizza',
         "Mario's Pizza Shop",
@@ -574,8 +768,8 @@ async function seedInitialData(db: Client): Promise<void> {
     const shop2 = await runSql(
       tx,
       `INSERT INTO shops (
-        slug, name, category, tagline, description, address, shop_code, total_offers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        slug, name, category, tagline, description, address, shop_code, is_top_rated, top_rated_rank, rating, total_offers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 2, 4.8, 1, ?)`,
       [
         'kora-coffee-roasters',
         'Kora Coffee Roasters',
@@ -625,8 +819,8 @@ async function seedInitialData(db: Client): Promise<void> {
     const shop3 = await runSql(
       tx,
       `INSERT INTO shops (
-        slug, name, category, tagline, description, address, shop_code, total_offers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        slug, name, category, tagline, description, address, shop_code, is_top_rated, top_rated_rank, rating, total_offers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 3, 4.8, 1, ?)`,
       [
         'nori-ramen-house',
         'Nori Ramen House',

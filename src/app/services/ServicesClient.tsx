@@ -17,7 +17,9 @@ const cardStyles = [
 
 const solutionGuideChips = [
   { label: "Free 48H Website Prototype →", href: "/solutions/free-website-prototype" },
+  { label: "Affordable Custom Builds →", href: "/solutions/affordable-website-design" },
   { label: "Make a Website with AI →", href: "/solutions/ai-website-builder" },
+  { label: "Tech + Meta Agency Guide →", href: "/solutions/best-tech-and-marketing-agency" },
   { label: "iOS & Android Apps →", href: "/solutions/app-development" },
   { label: "Meta Ads & Post Designs →", href: "/solutions/meta-ads" },
 ];

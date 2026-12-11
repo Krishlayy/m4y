@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/coupon-flow.test.ts tests/scale-1000-shops.test.ts"
+    "test": "node --experimental-strip-types --test tests/coupon-flow.test.ts tests/scale-1000-shops.test.ts tests/client-features.test.ts",
+    "seed:showcase": "node --experimental-strip-types scripts/reset-and-seed-showcase.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

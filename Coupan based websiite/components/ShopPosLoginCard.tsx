@@ -60,14 +60,14 @@ export function ShopPosLoginCard({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#EFE2D6] bg-white shadow-sm">
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#C2410C] via-[#D97706] to-[#15803D]" />
+    <div className="overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-md)]">
+      <div className="brand-gradient h-1.5 w-full" />
       <div className="p-6 sm:p-7">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold text-[#1C1917]">
+          <h2 className="text-lg font-extrabold text-[var(--color-text)]">
             {shopName} Staff Sign In
           </h2>
-          <p className="mt-1 text-sm text-[#57534E]">
+          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
             Enter your counter credentials to verify and redeem customer passes.
           </p>
         </div>
@@ -75,7 +75,7 @@ export function ShopPosLoginCard({
         {error && (
           <div
             role="alert"
-            className="mb-4 rounded-xl border border-[#BE123C]/20 bg-[#FFF1F2] px-3.5 py-2.5 text-sm text-[#BE123C]"
+            className="mb-4 rounded-xl border border-[var(--color-expired-border)] bg-[var(--color-expired-bg)] px-3.5 py-2.5 text-sm text-[var(--color-expired)]"
           >
             {error}
           </div>
@@ -85,13 +85,13 @@ export function ShopPosLoginCard({
           <div>
             <label
               htmlFor="pos-identifier"
-              className="mb-1.5 block text-xs font-medium text-[#57534E]"
+              className="mb-1.5 block text-xs font-semibold text-[var(--color-text-secondary)]"
             >
               Cashier Email or Mobile Number
             </label>
             <div className="relative">
               <Mail
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
                 aria-hidden="true"
               />
               <input
@@ -102,7 +102,7 @@ export function ShopPosLoginCard({
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="cashier@shop.com or +91 98765 00001"
-                className="w-full rounded-xl border border-[#DECBB9] bg-[#FFFBF5] py-2.5 pl-10 pr-3.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#C2410C] focus:bg-white focus:outline-none"
+                className="h-12 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] pl-10 pr-3.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:bg-[var(--color-surface)] focus:outline-none"
               />
             </div>
           </div>
@@ -110,13 +110,13 @@ export function ShopPosLoginCard({
           <div>
             <label
               htmlFor="pos-password"
-              className="mb-1.5 block text-xs font-medium text-[#57534E]"
+              className="mb-1.5 block text-xs font-semibold text-[var(--color-text-secondary)]"
             >
               Password
             </label>
             <div className="relative">
               <Lock
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
                 aria-hidden="true"
               />
               <input
@@ -127,13 +127,13 @@ export function ShopPosLoginCard({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter counter password"
-                className="w-full rounded-xl border border-[#DECBB9] bg-[#FFFBF5] py-2.5 pl-10 pr-10 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#C2410C] focus:bg-white focus:outline-none"
+                className="h-12 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] pl-10 pr-10 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:bg-[var(--color-surface)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-[#78716C] hover:text-[#1C1917]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -147,7 +147,7 @@ export function ShopPosLoginCard({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#9A3412] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2 disabled:opacity-50"
+            className="brand-gradient inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition hover:brightness-105 disabled:opacity-50"
           >
             <span>{loading ? 'Signing in...' : 'Open Counter Verifier'}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
