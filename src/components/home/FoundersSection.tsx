@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -52,9 +54,9 @@ export default function FoundersSection() {
 
                 <div>
                   <div className="flex items-center gap-4 mb-5 relative z-10">
-                    <div className="w-18 h-18 rounded-full border-4 border-black overflow-hidden bg-black text-[#FFD700] flex items-center justify-center font-black text-2xl shadow-[4px_4px_0_0_#000] shrink-0">
+                    <div className="relative w-18 h-18 rounded-full border-4 border-black overflow-hidden bg-black text-[#FFD700] flex items-center justify-center font-black text-2xl shadow-[4px_4px_0_0_#000] shrink-0">
                       {f.avatar ? (
-                        <img src={f.avatar} alt={f.name} className="w-full h-full object-cover" />
+                        <Image src={f.avatar} alt={f.name} fill sizes="72px" className="object-cover" />
                       ) : (
                         <span>{f.initials}</span>
                       )}

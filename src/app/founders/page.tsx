@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { founders } from "@/data/founders";
@@ -39,9 +41,9 @@ export default function FoundersPage() {
               >
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-18 h-18 rounded-full overflow-hidden border-4 border-black shrink-0 bg-black text-[#FFD700] flex items-center justify-center font-black text-2xl">
+                    <div className="relative w-18 h-18 rounded-full overflow-hidden border-4 border-black shrink-0 bg-black text-[#FFD700] flex items-center justify-center font-black text-2xl">
                       {founder.avatar ? (
-                        <img src={founder.avatar} alt={founder.name} className="w-full h-full object-cover" />
+                        <Image src={founder.avatar} alt={founder.name} fill sizes="72px" className="object-cover" />
                       ) : (
                         <span>{founder.initials}</span>
                       )}

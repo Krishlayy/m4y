@@ -83,6 +83,24 @@ export default function HeroSection() {
   const [scrollAlert, setScrollAlert] = useState(false);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Mount the heavy WebGL scene only after first paint settles, and never for
+  // users who prefer reduced motion. Keeps LCP/TBT low on phones.
+  const [canvasReady, setCanvasReady] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const start = () => setCanvasReady(true);
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(start, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(start, 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     return () => {
       if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
@@ -249,12 +267,14 @@ export default function HeroSection() {
                 />
 
                 <div className="relative z-10 w-full h-full">
-                  <HeroCharacterCanvas
-                    expression={expression}
-                    onTapExpression={cycleExpression}
-                    onDragStateChange={setIsDragging}
-                    onScrollImpulse={handleScrollImpulse}
-                  />
+                  {canvasReady && (
+                    <HeroCharacterCanvas
+                      expression={expression}
+                      onTapExpression={cycleExpression}
+                      onDragStateChange={setIsDragging}
+                      onScrollImpulse={handleScrollImpulse}
+                    />
+                  )}
                 </div>
 
                 {/* Live Mood / Drag Reaction Tag */}
