@@ -1,0 +1,14 @@
+node_modules
+.next
+.netlify
+.env*
+.git
+Coupan based websiite
+mother-earth-concepts
+leads_backup.csv
+lead_prospects_100.csv
+b2b_prospects_catalog.md
+idea1.html
+idea2.html
+scripts
+*.tsbuildinfo
