@@ -1,7 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
+  ArrowLeft,
   Bell,
   LogOut,
   MapPin,
@@ -196,6 +198,14 @@ export function ShopOffersPortal({
 
   return (
     <div className="mx-auto max-w-[var(--container-max)] space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+      <Link
+        href="/explore"
+        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full text-sm font-bold text-[var(--color-text-secondary)] transition hover:text-[var(--color-brand)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>All deals</span>
+      </Link>
+
       {/* Store Header */}
       <section className="rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)] sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
@@ -245,9 +255,9 @@ export function ShopOffersPortal({
               )}
 
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[var(--color-text-muted)]">
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-start gap-1">
                   <MapPin
-                    className="h-3.5 w-3.5 text-[var(--color-brand)]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-brand)]"
                     aria-hidden="true"
                   />
                   {shop.address}
@@ -614,6 +624,7 @@ export function ShopOffersPortal({
         <CustomerGoogleCard
           title={`Sign in for ${shop.name}`}
           subtitle={`Claim exclusive ${shop.name} coupons with Google Sign-In.`}
+          hideHeading
           googleEnabled={googleEnabled}
           nextPath={`/offers/${shop.slug}`}
           initialAuthError={initialAuthError}

@@ -16,21 +16,24 @@ export const dynamic = 'force-dynamic';
 export default async function ExploreOffersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ authError?: string }>;
+  searchParams: Promise<{ authError?: string; category?: string }>;
 }) {
   const sp = await searchParams;
   const session = await getPortalSession('CUSTOMER');
-  const [offersPage, directory, pricing, coupons] = await Promise.all([
+  const directory = await listShopsDirectory({ page: 1, pageSize: 50 });
+  // Only honour a category that really exists (links come from the landing page).
+  const initialCategory =
+    sp.category && directory.categories.includes(sp.category) ? sp.category : 'ALL';
+  const [offersPage, pricing, coupons] = await Promise.all([
     listPublicOffersPaginated({
       customerUserId: session?.user.id,
+      category: initialCategory === 'ALL' ? undefined : initialCategory,
       page: 1,
       pageSize: 12,
     }),
-    listShopsDirectory({ page: 1, pageSize: 50 }),
     getPlatformPricing(),
     session ? listCustomerCoupons(session.user.id) : Promise.resolve([]),
   ]);
-
   const googleEnabled = Boolean(
     process.env.GOOGLE_CLIENT_ID?.trim() &&
       process.env.GOOGLE_CLIENT_SECRET?.trim()
@@ -66,6 +69,7 @@ export default async function ExploreOffersPage({
           initialUser={initialUser}
           initialOffersPage={offersPage}
           initialCategories={directory.categories}
+          initialCategory={initialCategory}
           initialShops={directory.shops}
           initialPricing={pricing}
           initialCoupons={coupons}

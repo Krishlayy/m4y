@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react';
 import { ThemeToggleButton } from '@/components/ThemeProvider';
 
 const CONSUMER_LINKS = [
+  { href: '/#browse', label: 'Browse' },
   { href: '/#deals', label: "Tonight's deals" },
   { href: '/#how', label: 'How it works' },
   { href: '/#plans', label: 'Passes' },

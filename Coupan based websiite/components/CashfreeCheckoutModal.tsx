@@ -259,10 +259,7 @@ function CashfreeCheckoutContent({
             ₹{testOrder.amount}
           </p>
           <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
-            Sandbox simulator active (configure{' '}
-            <code className="font-mono-code">CASHFREE_APP_ID</code> &amp;{' '}
-            <code className="font-mono-code">CASHFREE_SECRET_KEY</code> for live
-            Cashfree gateway).
+            Test mode: this is a payment simulation, so no real money is charged.
           </p>
         </div>
 

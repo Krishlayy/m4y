@@ -45,6 +45,7 @@ interface CustomerPortalProps {
   initialUser: AuthUserSummary | null;
   initialOffersPage: PaginatedOffersResult;
   initialCategories: string[];
+  initialCategory?: string;
   initialShops: ShopDirectoryItem[];
   initialCoupons: CustomerCouponView[];
   initialPricing?: PlatformPricing;
@@ -68,6 +69,7 @@ export function CustomerPortal({
   initialUser,
   initialOffersPage,
   initialCategories,
+  initialCategory = 'ALL',
   initialShops,
   initialCoupons,
   initialPricing = {
@@ -100,7 +102,7 @@ export function CustomerPortal({
   const [totalPages, setTotalPages] = useState(initialOffersPage.totalPages);
 
   const [internalSearchQuery, setInternalSearchQuery] = useState('');
-  const [internalCategory, setInternalCategory] = useState('ALL');
+  const [internalCategory, setInternalCategory] = useState(initialCategory);
   const [selectedShopSlug, setSelectedShopSlug] = useState('ALL');
   const [loadingOffers, setLoadingOffers] = useState(false);
 
@@ -1012,6 +1014,7 @@ export function CustomerPortal({
           <CustomerGoogleCard
             title="Continue with Google"
             subtitle="Sign in once to unlock coupon passes, buy Monthly/Yearly plans, and track your savings."
+            hideHeading
             googleEnabled={googleEnabled}
             nextPath={nextPath}
             initialAuthError={initialAuthError}

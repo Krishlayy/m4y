@@ -9,6 +9,8 @@ interface CustomerGoogleCardProps {
   googleEnabled?: boolean;
   nextPath?: string;
   initialAuthError?: string | null;
+  /** Use inside a container (e.g. a modal) that already shows its own title. */
+  hideHeading?: boolean;
 }
 
 function GoogleMark() {
@@ -40,6 +42,7 @@ export function CustomerGoogleCard({
   googleEnabled = false,
   nextPath = '/',
   initialAuthError = null,
+  hideHeading = false,
 }: CustomerGoogleCardProps) {
   const [showSetupHint, setShowSetupHint] = useState(false);
 
@@ -51,19 +54,25 @@ export function CustomerGoogleCard({
     <div className="overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-sm)]">
       <div className="brand-gradient h-1.5 w-full" />
       <div className="p-6 sm:p-7">
-        <div className="mb-5 flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-extrabold text-[var(--color-text)]">
-              {title}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-              {subtitle}
-            </p>
+        {hideHeading ? (
+          <p className="mb-5 text-sm text-[var(--color-text-secondary)]">
+            {subtitle}
+          </p>
+        ) : (
+          <div className="mb-5 flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold text-[var(--color-text)]">
+                {title}
+              </h2>
+              <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                {subtitle}
+              </p>
+            </div>
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-brand-subtle)] text-[var(--color-brand)]">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </div>
+        )}
 
         {initialAuthError && (
           <div

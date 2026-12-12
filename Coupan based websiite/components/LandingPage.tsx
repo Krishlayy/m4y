@@ -4,32 +4,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import {
-  ArrowRight,
-  Building2,
   Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Coffee,
   Crown,
-  Dumbbell,
   Gift,
-  IceCream,
   MapPin,
   MessageCircle,
   Navigation,
   Phone,
-  Pizza,
-  Play,
   QrCode,
-  Scissors,
   Send,
   Sparkles,
   Star,
-  Stethoscope,
   Store,
   Ticket,
-  Utensils,
   X,
 } from 'lucide-react';
 import type { AuthUserSummary } from '@/components/OtpLoginCard';
@@ -37,6 +27,7 @@ import type { CheckoutSelection } from '@/components/CashfreeCheckoutModal';
 import { CustomerPortal } from '@/components/CustomerPortal';
 import { Button, Toast } from '@/components/ui/Primitives';
 import { CountUp, useScrollReveal } from '@/components/ui/motion';
+import { BrowseExplorer, type BrowseMode } from '@/components/BrowseExplorer';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { StoreCard } from '@/components/ui/StoreCard';
 import type {
@@ -87,18 +78,6 @@ const MARQUEE_ITEMS = [
   'Bahadurgarh',
 ];
 
-function getCategoryIcon(cat: string) {
-  const c = cat.toLowerCase();
-  if (c.includes('salon') || c.includes('beauty') || c.includes('spa')) return Scissors;
-  if (c.includes('property') || c.includes('real estate') || c.includes('dealer')) return Building2;
-  if (c.includes('gym') || c.includes('fitness')) return Dumbbell;
-  if (c.includes('clinic') || c.includes('dental') || c.includes('health')) return Stethoscope;
-  if (c.includes('cafe') || c.includes('café') || c.includes('coffee')) return Coffee;
-  if (c.includes('sweet') || c.includes('dessert') || c.includes('bakery')) return IceCream;
-  if (c.includes('pizza')) return Pizza;
-  if (c.includes('food') || c.includes('dining') || c.includes('dinner') || c.includes('restro')) return Utensils;
-  return Store;
-}
 
 const STEPS = [
   {
@@ -178,7 +157,7 @@ export function LandingPage({
   const [heroSearch, setHeroSearch] = useState('');
   const [heroCategory, setHeroCategory] = useState('ALL');
   const [selectedArea, setSelectedArea] = useState('ALL');
-  const [bentoFilter, setBentoFilter] = useState<string>('ALL');
+  const [browseMode, setBrowseMode] = useState<BrowseMode>('coupons');
   const [pendingCheckoutPlan, setPendingCheckoutPlan] =
     useState<CheckoutSelection | null>(null);
 
@@ -248,31 +227,23 @@ export function LandingPage({
     };
   }, [featuredOffer]);
 
-  // Partner spots filtered by category pill & Bahadurgarh sector/area
+  // Partner spots narrowed by Bahadurgarh sector/area only — category
+  // browsing lives in the dedicated Browse section.
   const filteredStores = useMemo(() => {
-    let pool = initialShops;
-    if (selectedArea !== 'ALL') {
-      const byArea = pool.filter((s) =>
-        s.address.toLowerCase().includes(selectedArea.toLowerCase())
-      );
-      if (byArea.length > 0) pool = byArea;
-    }
-    if (bentoFilter !== 'ALL') {
-      const filtered = pool.filter(
-        (s) => s.category.toLowerCase() === bentoFilter.toLowerCase()
-      );
-      if (filtered.length > 0) pool = filtered;
-    }
-    return pool;
-  }, [bentoFilter, selectedArea, initialShops]);
+    if (selectedArea === 'ALL') return initialShops;
+    const byArea = initialShops.filter((s) =>
+      s.address.toLowerCase().includes(selectedArea.toLowerCase())
+    );
+    return byArea.length > 0 ? byArea : initialShops;
+  }, [selectedArea, initialShops]);
 
-  const bentoShops = useMemo(() => {
-    if (bentoFilter === 'ALL' && selectedArea === 'ALL') {
-      return (topRatedShops.length > 0 ? topRatedShops : initialShops).slice(0, 3);
-    }
-    return filteredStores.slice(0, 3);
-  }, [bentoFilter, selectedArea, topRatedShops, initialShops, filteredStores]);
-
+  const bentoShops = useMemo(
+    () =>
+      selectedArea === 'ALL'
+        ? (topRatedShops.length > 0 ? topRatedShops : initialShops).slice(0, 3)
+        : filteredStores.slice(0, 3),
+    [selectedArea, topRatedShops, initialShops, filteredStores]
+  );
   const bentoOfferForShop = (slug: string) =>
     initialOffersPage.offers.find((o) => o.shopSlug === slug) ?? null;
 
@@ -310,11 +281,12 @@ export function LandingPage({
     return () => ctx.revert();
   }, []);
 
-  const pickCategory = (cat: string) => {
-    setHeroCategory((prev) => (prev === cat ? 'ALL' : cat));
-    document
-      .getElementById('deals')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const startBrowsing = (mode: BrowseMode) => {
+    setBrowseMode(mode);
+    scrollToId('browse');
   };
 
   const scrollCarousel = (dir: 'left' | 'right') => {
@@ -403,27 +375,6 @@ export function LandingPage({
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const categoryCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of initialShops) {
-      counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
-    }
-    return counts;
-  }, [initialShops]);
-
-  const heroCategoryTiles = useMemo(
-    () => [
-      { label: 'All Categories', cat: 'ALL', icon: Sparkles, count: initialShops.length },
-      ...initialCategories.map((cat) => ({
-        label: cat,
-        cat,
-        icon: getCategoryIcon(cat),
-        count: categoryCounts.get(cat) ?? 0,
-      })),
-    ],
-    [initialCategories, initialShops.length, categoryCounts]
-  );
-
   return (
     <div ref={rootRef} className="overflow-x-clip">
       {/* 1. HERO SECTION (Page 1 Layout + Search + Day/Night Ready) */}
@@ -494,81 +445,28 @@ export function LandingPage({
               />
             </div>
 
-            {/* All Categories Shelf in Hero (Mobile + Desktop) */}
-            <div data-hero-fade className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                <span>Browse by category ({initialCategories.length})</span>
-                <a
-                  href="#stores"
-                  className="text-[var(--color-brand)] hover:underline"
-                >
-                  Explore map &amp; spots →
-                </a>
-              </div>
-              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
-                {heroCategoryTiles.map((tile) => {
-                  const active =
-                    (tile.cat === 'ALL' && heroCategory === 'ALL') ||
-                    (tile.cat !== 'ALL' && heroCategory === tile.cat);
-                  return (
-                    <button
-                      key={tile.label}
-                      type="button"
-                      onClick={() => {
-                        setBentoFilter(tile.cat);
-                        pickCategory(tile.cat);
-                      }}
-                      className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 rounded-2xl border px-3 py-1.5 text-xs font-bold transition ${
-                        active
-                          ? 'brand-gradient border-transparent text-white shadow-[var(--shadow-sm)]'
-                          : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-brand)]'
-                      }`}
-                    >
-                      <tile.icon
-                        className={`h-3.5 w-3.5 shrink-0 ${
-                          active ? 'text-white' : 'text-[var(--color-brand)]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span>{tile.label}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums ${
-                          active
-                            ? 'bg-white/20 text-white'
-                            : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
-                        }`}
-                      >
-                        {tile.count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* CTAs */}
+            {/* Two ways in: coupons or restaurants */}
             <div
               data-hero-fade
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="grid max-w-lg grid-cols-1 gap-3 pt-1 sm:grid-cols-2"
             >
-              <a
-                href="#deals"
-                className="brand-gradient btn-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition hover:brightness-105"
+              <button
+                type="button"
+                onClick={() => startBrowsing('coupons')}
+                className="brand-gradient btn-shine inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition hover:brightness-105"
               >
-                <span>Explore tonight&apos;s deals</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#how"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-5 text-sm font-bold text-[var(--color-text)] shadow-[var(--shadow-sm)] transition hover:border-[var(--color-brand)]"
+                <Ticket className="h-4 w-4" aria-hidden="true" />
+                <span>Browse coupons</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => startBrowsing('restaurants')}
+                className="inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 text-sm font-bold text-[var(--color-text)] shadow-[var(--shadow-sm)] transition hover:border-[var(--color-brand)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-surface-muted)] text-[var(--color-brand)]">
-                  <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                </span>
-                <span>How it works</span>
-              </a>
+                <Store className="h-4 w-4 text-[var(--color-brand)]" aria-hidden="true" />
+                <span>Browse restaurants</span>
+              </button>
             </div>
-
             {/* Trust Checkmarks */}
             <div
               data-hero-fade
@@ -679,13 +577,23 @@ export function LandingPage({
         </div>
       </div>
 
+      {/* 2b. BROWSE: coupons / restaurants x shared categories */}
+      <BrowseExplorer
+        shops={initialShops}
+        categories={initialCategories}
+        mode={browseMode}
+        onModeChange={setBrowseMode}
+        category={heroCategory}
+        onCategoryChange={setHeroCategory}
+        onViewAllCoupons={() => scrollToId('deals')}
+      />
       {/* 3. TONIGHT NEAR YOU — BENTO GRID + TOP RATED CAROUSEL (Page 1 + Pages 5/6) */}
       <section
         id="stores"
         className="scroll-mt-20 border-b border-[var(--color-border)] bg-[var(--color-bg)] py-10 sm:py-16"
       >
         <div className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 sm:px-6">
-          {/* Header + Neighborhood Area + Category Filter Pills */}
+          {/* Header + Neighborhood Area */}
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -716,33 +624,6 @@ export function LandingPage({
               </h2>
             </div>
 
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
-              <button
-                type="button"
-                onClick={() => setBentoFilter('ALL')}
-                className={`min-h-[38px] shrink-0 cursor-pointer rounded-full border px-4 text-xs font-bold transition ${
-                  bentoFilter === 'ALL'
-                    ? 'border-[var(--color-text)] bg-[var(--color-text)] text-[var(--color-bg)]'
-                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-brand)]'
-                }`}
-              >
-                All ({initialShops.length})
-              </button>
-              {initialCategories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setBentoFilter(cat)}
-                  className={`min-h-[38px] shrink-0 cursor-pointer rounded-full border px-4 text-xs font-bold transition ${
-                    bentoFilter === cat
-                      ? 'border-[var(--color-text)] bg-[var(--color-text)] text-[var(--color-bg)]'
-                      : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-brand)]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
           </div>
 
           {/* 3-Card Bento Grid (1 Large Left + 2 Stacked Right) */}
@@ -784,7 +665,7 @@ export function LandingPage({
                           {primary.name}
                         </h3>
                         <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white/80 sm:text-sm">
-                          <span>{primary.category}</span>
+                          <span className="shrink-0 whitespace-nowrap">{primary.category}</span>
                           <span>·</span>
                           <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span className="truncate">{primary.address}</span>
@@ -947,9 +828,7 @@ export function LandingPage({
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
                   <span>
-                    {bentoFilter === 'ALL'
-                      ? `All Bahadurgarh Partner Businesses (${filteredStores.length})`
-                      : `${bentoFilter} in Bahadurgarh (${filteredStores.length})`}
+                    All Bahadurgarh partner businesses ({filteredStores.length})
                   </span>
                 </p>
 
