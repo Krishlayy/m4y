@@ -1,13 +1,11 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
-import { isAdminAuthBypassEnabled } from "@/lib/admin/bypass";
 
 export async function GET() {
   const session = await auth();
-  const isBypass = isAdminAuthBypassEnabled();
 
-  if (!session?.user && !isBypass) {
+  if (!session?.user) {
     return new NextResponse("Unauthorized", { status: 401 });
   }
 

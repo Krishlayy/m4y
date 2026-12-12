@@ -26,12 +26,6 @@ export default async function InquiriesPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/admin/spreadsheet"
-            className="inline-flex items-center gap-2 bg-[#FFD700] text-black px-4 py-2 border-2 border-black font-black text-sm uppercase tracking-wider shadow-[3px_3px_0_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all"
-          >
-            📊 Open Spreadsheet
-          </Link>
           <a
             href="/api/admin/export/inquiries"
             download
@@ -44,7 +38,7 @@ export default async function InquiriesPage() {
 
       {dbError && (
         <div className="bg-[#FFF8E7] border-2 border-black p-4 font-bold text-xs text-black shadow-[3px_3px_0_#FF5500]">
-          ⚡ Database pooler is syncing. Inquiries are safely logged and viewable via the spreadsheet export.
+          ⚡ Database pooler is syncing. Please try again in a minute.
         </div>
       )}
 

@@ -34,13 +34,7 @@ export default function AdminHeader({
               {(session.user.name || session.user.email || "A")[0].toUpperCase()}
             </div>
           </>
-        ) : (
-          <div className="hidden sm:block text-right">
-            <p className="font-bold text-sm leading-none bg-black text-[#FFD700] px-2 py-1 inline-block uppercase tracking-widest">
-              DEMO MODE
-            </p>
-          </div>
-        )}
+        ) : null}
       </div>
     </header>
   );

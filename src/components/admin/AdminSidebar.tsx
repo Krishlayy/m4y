@@ -1,27 +1,14 @@
 "use client";
 
-import Link from "next/form"; // Wait, it's next/link
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  LayoutDashboard, Users, Inbox, FileSpreadsheet, FolderKanban, 
-  FileText, PenTool, Wrench, Tag, Star, UserCircle, 
-  Image as ImageIcon, Settings, X 
-} from "lucide-react";
+import { LayoutDashboard, Users, Inbox, X } from "lucide-react";
 import LogoutButton from "./LogoutButton";
 
 const NAV_ITEMS = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
-  { name: "Excel Sheet", href: "/admin/spreadsheet", icon: FileSpreadsheet },
   { name: "Leads", href: "/admin/leads", icon: Users },
   { name: "Inquiries", href: "/admin/inquiries", icon: Inbox },
-  { name: "Projects", href: "/admin/projects", icon: FolderKanban },
-  { name: "Case Studies", href: "/admin/case-studies", icon: FileText },
-  { name: "Blog", href: "/admin/blog", icon: PenTool },
-  { name: "Services", href: "/admin/services", icon: Wrench },
-  { name: "Pricing", href: "/admin/pricing", icon: Tag },
-  { name: "Media", href: "/admin/media", icon: ImageIcon },
-  { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 import { useSession } from "next-auth/react";

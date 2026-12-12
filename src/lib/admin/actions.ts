@@ -30,7 +30,7 @@ export async function addLeadNote(leadId: string, content: string) {
     data: {
       content,
       leadId,
-      authorId: user.id
+      authorId: user.id === "owner" ? null : user.id
     }
   });
 

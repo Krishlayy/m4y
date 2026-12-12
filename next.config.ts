@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === "production",
   },
 
+  // Secret admin sign-in URL (set ADMIN_PATH in the environment). Without it
+  // there is no way to reach the login page, so the panel stays locked.
+  async rewrites() {
+    const secret = process.env.ADMIN_PATH?.replace(/^\/+|\/+$/g, "");
+    return secret ? [{ source: `/${secret}`, destination: "/admin/login" }] : [];
+  },
+
   // Headers for better caching & security
   async headers() {
     return [

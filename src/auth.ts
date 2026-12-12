@@ -1,119 +1,72 @@
 import NextAuth from "next-auth";
+import { authConfig } from "./auth.config";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { createHash, timingSafeEqual } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 
+/** Constant-time string comparison (hashes first so lengths always match). */
+function safeEqual(a: string, b: string) {
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+/**
+ * Admin sign-in. Two sources, no hardcoded credentials:
+ *  1. A user row in the database (bcrypt-hashed password).
+ *  2. A single owner account from ADMIN_EMAIL + ADMIN_PASSWORD env vars,
+ *     so the panel still works if the database is unreachable.
+ * AUTH_SECRET must be set in the environment; there is no default.
+ */
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  trustHost: true,
-  secret: process.env.AUTH_SECRET || "m4y_super_secret_production_key_9258735381_ayushman_kishalay_secure",
+  ...authConfig,
   providers: [
     CredentialsProvider({
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" }
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const parsedCredentials = z
-          .object({ email: z.string().email(), password: z.string().min(4) })
+        const parsed = z
+          .object({ email: z.string().email(), password: z.string().min(1) })
           .safeParse(credentials);
+        if (!parsed.success) return null;
 
-        if (!parsedCredentials.success) {
-          return null;
+        const email = parsed.data.email.toLowerCase().trim();
+        const password = parsed.data.password;
+
+        const ownerEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+        const ownerPassword = process.env.ADMIN_PASSWORD;
+        if (
+          ownerEmail &&
+          ownerPassword &&
+          safeEqual(email, ownerEmail) &&
+          safeEqual(password, ownerPassword)
+        ) {
+          return { id: "owner", email, name: "M4Y Admin", role: "ADMIN" };
         }
 
-        const rawEmail = parsedCredentials.data.email;
-        const rawPassword = parsedCredentials.data.password;
-        const normalizedEmail = rawEmail.toLowerCase().trim();
-        const cleanPassword = rawPassword.trim();
-
-        // 1. Primary check: Query PostgreSQL / Supabase user
         try {
           const user = await prisma.user.findFirst({
-            where: {
-              email: {
-                equals: normalizedEmail,
-                mode: "insensitive"
-              }
-            }
+            where: { email: { equals: email, mode: "insensitive" } },
           });
-
-          if (user && user.password) {
-            const passwordsMatch = 
-              (await bcrypt.compare(cleanPassword, user.password)) ||
-              (await bcrypt.compare(rawPassword, user.password));
-            if (passwordsMatch) {
-              return {
-                id: user.id,
-                email: user.email,
-                name: user.name || "Admin",
-                role: user.role || "ADMIN",
-              };
-            }
+          if (user?.password && (await bcrypt.compare(password, user.password))) {
+            return {
+              id: user.id,
+              email: user.email,
+              name: user.name || "Admin",
+              role: user.role || "ADMIN",
+            };
           }
         } catch (dbError) {
-          console.error("Database connection error during auth:", dbError);
-        }
-
-        // 2. Founder fail-safe fallback: prevents lockout if database connection pauses
-        const isFounderEmail = 
-          normalizedEmail === "admin@marketing4you.com" ||
-          normalizedEmail === "admin@m4y.com" ||
-          normalizedEmail === "admin@m4y.agency" ||
-          normalizedEmail === "kishalay@m4y.com" ||
-          normalizedEmail === "kishalay@m4y.agency" ||
-          normalizedEmail === "krishlay@m4y.com" ||
-          normalizedEmail === "krishlay@m4y.agency" ||
-          normalizedEmail === "ayushman@m4y.com" ||
-          normalizedEmail === "ayushman@m4y.agency";
-
-        const isFounderPassword = 
-          cleanPassword === "password123" || 
-          cleanPassword === "m4y@2026" ||
-          cleanPassword === "Admin@123" ||
-          rawPassword === "password123" ||
-          rawPassword === "m4y@2026";
-
-        if (isFounderEmail && isFounderPassword) {
-          return {
-            id: "founder-admin-fallback",
-            email: normalizedEmail,
-            name: (normalizedEmail.includes("kishalay") || normalizedEmail.includes("krishlay"))
-              ? "Kishalay Sharma"
-              : normalizedEmail.includes("ayushman")
-              ? "Ayushman Singh"
-              : "M4Y Technical Founder",
-            role: "ADMIN",
-          };
+          console.error("Database error during auth:", dbError);
         }
 
         return null;
-      }
-    })
+      },
+    }),
   ],
-  pages: {
-    signIn: "/admin/login",
-  },
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.id = user.id;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        token.role = (user as any).role || "ADMIN";
-      }
-      return token;
-    },
-    async session({ session, token }) {
-      if (token && session.user) {
-        session.user.id = token.id as string;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (session.user as any).role = token.role as string;
-      }
-      return session;
-    }
-  },
-  session: {
-    strategy: "jwt",
-  }
 });

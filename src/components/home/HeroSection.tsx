@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -186,7 +187,7 @@ export default function HeroSection() {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.22 }}
               className="max-w-2xl text-base sm:text-xl text-black font-bold leading-relaxed mb-8 bg-white p-5 sm:p-6 border-4 border-black shadow-[6px_6px_0_#000]"
@@ -402,8 +403,8 @@ export default function HeroSection() {
                 transition={{ duration: 0.15 }}
                 className="p-4 sm:p-5 flex items-center gap-4 group transition-colors"
               >
-                <div className="w-16 h-16 border-4 border-black rounded-full overflow-hidden bg-white shrink-0 shadow-[3px_3px_0px_#000]">
-                  <img src={f.avatar} alt={f.name} className="w-full h-full object-cover" />
+                <div className="relative w-16 h-16 border-4 border-black rounded-full overflow-hidden bg-white shrink-0 shadow-[3px_3px_0px_#000]">
+                  <Image src={f.avatar} alt={f.name} fill sizes="64px" className="object-cover" />
                 </div>
                 <div className="min-w-0">
                   <p className="font-black text-sm sm:text-base uppercase tracking-tight text-black truncate">
