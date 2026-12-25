@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Phone, Mail, Sparkles, PackagePlus } from "lucide-react";
+import { ArrowRight, Phone, Mail, Sparkles, PackagePlus, ShieldCheck, Star } from "lucide-react";
 import { InstagramIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import M4YLogo from "@/components/ui/M4YLogo";
+import { businessRegistration } from "@/data/business";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -76,8 +77,32 @@ export default function Footer() {
             <p className="text-sm font-bold text-white/65 leading-relaxed mb-5">
               Technology &amp; AI engineering studio building automations, AI agents, websites, mobile apps, SaaS, plus Meta Ads &amp; post designs.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 border-2 border-white/20 text-xs font-bold text-white/85">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" /> India • Remote &amp; Global
+            <div className="flex flex-col items-start gap-2.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 border-2 border-white/20 text-xs font-bold text-white/85">
+                <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" /> {businessRegistration.locationLabel}
+              </div>
+              <div className="inline-flex flex-col gap-0.5 px-3 py-2 bg-[#FFD700] text-black border-2 border-white text-xs font-black uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#FF3B00] shrink-0" />
+                  {businessRegistration.udyamBadgeLabel}
+                </span>
+                {businessRegistration.udyamNumber && (
+                  <span className="font-mono text-[11px] font-bold text-black/85">
+                    UDYAM: {businessRegistration.udyamNumber}
+                  </span>
+                )}
+              </div>
+              {businessRegistration.googleReviewUrl && (
+                <a
+                  href={businessRegistration.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 bg-white text-black border-2 border-[#FFD700] text-xs font-black uppercase tracking-wide hover:bg-[#FFD700] transition-colors"
+                >
+                  <Star className="w-3.5 h-3.5 text-[#FF3B00] fill-[#FF3B00]" />
+                  <span>Review Us on Google ↗</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -149,6 +174,11 @@ export default function Footer() {
                   About &amp; 3 Founders →
                 </Link>
               </li>
+              <li>
+                <Link href="/careers" className="text-[#FFD700] hover:text-[#FF3B00] transition-colors">
+                  Careers (We&apos;re Hiring) →
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -198,8 +228,14 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 md:pr-24 border-t-2 border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-white/55">
-          <p>&copy; {currentYear} M4Y — Marketing For You (m4y.world)</p>
-          <div className="flex items-center gap-6">
+          <p>
+            &copy; {currentYear} M4Y — Marketing For You (m4y.world) · MSME Udyam Registered
+            {businessRegistration.udyamNumber ? ` · ${businessRegistration.udyamNumber}` : ""}
+          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/careers" className="hover:text-white transition-colors">
+              Careers
+            </Link>
             <Link href="/book-call" className="hover:text-white transition-colors">
               Book Call
             </Link>

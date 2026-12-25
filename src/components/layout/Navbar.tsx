@@ -39,7 +39,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-6">
+            <nav className="hidden md:flex items-center gap-5 lg:gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -49,6 +49,12 @@ export default function Navbar() {
                   {link.name}
                 </Link>
               ))}
+              <Link
+                href="/careers"
+                className="hidden lg:inline-block text-sm lg:text-base font-black text-black uppercase tracking-wider hover:text-[#FF3B00] transition-colors"
+              >
+                Careers
+              </Link>
               <Link href="/pricing#custom-builder" className="btn-accent !py-2.5 !px-5 text-xs lg:text-sm">
                 <PackagePlus className="w-4 h-4 mr-1.5" />
                 <span>Custom Package</span>
@@ -103,7 +109,12 @@ export default function Navbar() {
               </div>
 
               <nav className="flex flex-col flex-1 px-6 py-6 gap-2 overflow-y-auto">
-                {[...navLinks, { name: "FAQ", href: "/faq" }, { name: "Contact", href: "/contact" }].map(
+                {[
+                  ...navLinks,
+                  { name: "Careers", href: "/careers" },
+                  { name: "FAQ", href: "/faq" },
+                  { name: "Contact", href: "/contact" },
+                ].map(
                   (link) => (
                     <Link
                       key={link.name}

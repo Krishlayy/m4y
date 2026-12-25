@@ -8,6 +8,7 @@ import GoogleScripts from "@/components/analytics/GoogleScripts";
 import { getSiteSettings } from "@/lib/public-data";
 import { getSiteUrl } from "@/lib/site-url";
 import { services } from "@/data/services";
+import { businessRegistration } from "@/data/business";
 import "./globals.css";
 
 const inter = Inter({
@@ -166,7 +167,14 @@ export default function RootLayout({
           "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
           "https://www.linkedin.com/in/ayushmansingh21/",
           "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
+          ...(businessRegistration.googleProfileUrl ? [businessRegistration.googleProfileUrl] : []),
         ],
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "UDYAM_MSME",
+          name: "MSME Udyam Registration (Government of India)",
+          value: businessRegistration.udyamNumber || "Udyam Registered Enterprise",
+        },
         areaServed: [
           { "@type": "Place", name: "Worldwide" },
           { "@type": "Country", name: "United States" },

@@ -565,3 +565,145 @@ export async function submitEmailCapture(formData: FormData) {
     return { success: false, error: "Failed to submit email capture" };
   }
 }
+
+const careerSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(150, "Name too long"),
+  email: z.string().trim().email("Valid email is required").max(255, "Email too long"),
+  phone: z.string().trim().min(5, "Phone / WhatsApp is required").max(50, "Phone too long"),
+  role: z.string().trim().min(1, "Role is required").max(150, "Role too long"),
+  portfolioUrl: z.string().trim().min(3, "Portfolio, GitHub, or Resume link is required").max(500),
+  experience: z.string().trim().max(100).optional(),
+  linkedinUrl: z.string().trim().max(500).optional(),
+  note: z.string().trim().min(10, "Tell us a bit about what you've built (min 10 chars)").max(3000),
+});
+
+export async function submitCareerApplication(formData: FormData) {
+  try {
+    const honeypot = formData.get("website_hp") as string;
+    if (honeypot && honeypot.trim().length > 0) {
+      return { success: true, whatsappUrl: buildWhatsAppRedirectUrl(["Hi M4Y Team!"]) };
+    }
+
+    const rawData = {
+      name: (formData.get("name") as string) || "",
+      email: (formData.get("email") as string) || "",
+      phone: (formData.get("phone") as string) || "",
+      role: (formData.get("role") as string) || "",
+      portfolioUrl: (formData.get("portfolioUrl") as string) || "",
+      experience: (formData.get("experience") as string) || undefined,
+      linkedinUrl: (formData.get("linkedinUrl") as string) || undefined,
+      note: (formData.get("note") as string) || "",
+    };
+
+    const data = careerSchema.parse(rawData);
+    const dateStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+    const formLabel = `Career Application — ${data.role}`;
+
+    const fullMessage = [
+      `Role: ${data.role}`,
+      `Phone / WhatsApp: ${data.phone}`,
+      `Experience: ${data.experience || "N/A"}`,
+      `Portfolio / GitHub / Resume URL: ${data.portfolioUrl}`,
+      data.linkedinUrl ? `LinkedIn: ${data.linkedinUrl}` : "",
+      "",
+      "Builder Pitch / Proof of Work:",
+      data.note,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    appendToLocalCsv({
+      date: dateStr,
+      formType: formLabel,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.role,
+      budget: data.experience || "N/A",
+      message: `${data.portfolioUrl} | ${data.note}`,
+    });
+
+    try {
+      await prisma.contactInquiry.create({
+        data: {
+          name: data.name,
+          email: data.email,
+          subject: formLabel,
+          message: fullMessage,
+        },
+      });
+    } catch (dbErr) {
+      console.warn("Database save skipped (non-fatal on serverless without DB):", dbErr);
+    }
+
+    const [smtpRes] = await Promise.allSettled([
+      sendLeadSmtpNotifications({
+        formType: formLabel,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        company: data.portfolioUrl,
+        services: data.role,
+        timeline: data.experience || "Immediate / Flexible",
+        message: fullMessage,
+      }),
+      dispatchGoogleSheet({
+        date: dateStr,
+        formType: formLabel,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        company: data.portfolioUrl,
+        budget: data.experience || "N/A",
+        message: data.note,
+      }),
+      dispatchLeadAlert(`New Career Application: ${data.role}`, {
+        Applicant: data.name,
+        Email: data.email,
+        Phone: data.phone,
+        Role: data.role,
+        Experience: data.experience,
+        Portfolio: data.portfolioUrl,
+        LinkedIn: data.linkedinUrl,
+        Pitch: data.note,
+      }),
+      dispatchWhatsAppAlert({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        company: data.portfolioUrl,
+        budget: data.experience,
+        message: `${data.role}: ${data.note}`,
+        source: "Careers Page",
+      }),
+    ]);
+
+    const whatsappUrl = buildWhatsAppRedirectUrl([
+      `Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I just applied on m4y.world/careers:`,
+      `Name: ${data.name}`,
+      `Role: ${data.role}`,
+      `Portfolio / GitHub: ${data.portfolioUrl}`,
+      data.experience ? `Experience: ${data.experience}` : "",
+      `Note: ${data.note}`,
+    ]);
+
+    return {
+      success: true,
+      emailSent: smtpRes.status === "fulfilled" ? smtpRes.value.sent : false,
+      whatsappUrl,
+    };
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return {
+        success: false,
+        error: error.issues[0]?.message || "Please check all required fields.",
+      };
+    }
+    console.error("Failed to submit career application", error);
+    return {
+      success: false,
+      error:
+        "Unable to submit application right now. Send your links directly to support.m4y@gmail.com or WhatsApp +91 92587 35381.",
+    };
+  }
+}

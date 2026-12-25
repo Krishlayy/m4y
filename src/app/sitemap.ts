@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/book-call", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/careers", priority: 0.86, changeFrequency: "weekly" as const },
     { path: "/founders", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/faq", priority: 0.82, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },

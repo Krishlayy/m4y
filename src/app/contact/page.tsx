@@ -3,7 +3,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, MessageCircle, ShieldCheck, Star } from "lucide-react";
+import { businessRegistration } from "@/data/business";
 import { submitContactInquiry } from "@/lib/public-actions";
 import { useEffect, useState } from "react";
 
@@ -78,6 +79,29 @@ export default function ContactPage() {
                 <p className="font-black text-xs uppercase text-white/60 mb-1">15-Min Tech Call</p>
                 <p className="font-black text-base text-white">Book Free Slot →</p>
               </Link>
+            </div>
+
+            <div className="mb-10 bg-black text-white border-4 border-black p-6 shadow-[6px_6px_0_#FFD700] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FFD700] text-black font-black text-xs uppercase tracking-wider border-2 border-white">
+                  <ShieldCheck className="w-4 h-4 text-[#FF3B00]" />
+                  MSME · {businessRegistration.udyamNumber}
+                </span>
+                <p className="font-bold text-sm text-white/85">
+                  Govt. of India Udyam Registered Enterprise · Worked with us?
+                </p>
+              </div>
+              {businessRegistration.googleReviewUrl && (
+                <a
+                  href={businessRegistration.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-black font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-[#FFD700] hover:bg-[#FFD700] transition-colors shrink-0"
+                >
+                  <Star className="w-4 h-4 text-[#FF3B00] fill-[#FF3B00]" />
+                  <span>Review Us on Google ↗</span>
+                </a>
+              )}
             </div>
 
             <div className="bg-white border-4 border-black p-8 sm:p-12 shadow-[12px_12px_0_#000]">

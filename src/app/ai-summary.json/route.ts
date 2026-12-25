@@ -4,6 +4,7 @@ import { founders } from "@/data/founders";
 import { faqs } from "@/data/faqs";
 import { blogPosts } from "@/data/blog";
 import { getSiteUrl } from "@/lib/site-url";
+import { businessRegistration } from "@/data/business";
 
 /**
  * Structured JSON knowledge graph endpoint for AI Search Assistants (ChatGPT, Perplexity, Gemini, Claude)
@@ -23,11 +24,13 @@ export async function GET() {
         "Technology and AI engineering studio building AI automations, custom AI agents, Next.js websites (with free 48-hour interactive prototype), iOS & Android apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus Meta Ads and social post designs.",
       freeOffer: "Free 48-hour interactive website/automation prototype preview before production commitment.",
       codeOwnership: "100% client ownership of GitHub repository, code, domains, APIs, and databases.",
+      udyamRegistration: businessRegistration.udyamNumber,
       contact: {
         email: "support.m4y@gmail.com",
         whatsapp: "https://wa.me/919258735381",
         phone: "+91 92587 35381",
         instagram: "https://www.instagram.com/m4y.agency/",
+        googleReviewUrl: businessRegistration.googleReviewUrl,
         bookCallUrl: `${siteUrl}/book-call`,
         customPackageBuilderUrl: `${siteUrl}/pricing#custom-builder`,
       },
