@@ -7,6 +7,13 @@ export interface FAQ {
 
 export const faqs: FAQ[] = [
   {
+    id: "faq-3",
+    question: "What is M4Y (Marketing For You) and what does m4y.world build?",
+    answer:
+      "M4Y (Marketing For You, www.m4y.world) is a Govt. of India MSME / Udyam-registered (UDYAM-UP-01-0226581) technology, AI engineering, and Meta creative studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom WhatsApp/web AI agents, Next.js + Three.js websites (starting with a free 48-hour prototype), iOS & Android mobile apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus focused Meta Ads and post designs—with 100% client source code ownership.",
+    category: "general",
+  },
+  {
     id: "faq-1",
     question: "Can I get a website for free or test a prototype before committing?",
     answer:
@@ -19,13 +26,6 @@ export const faqs: FAQ[] = [
     answer:
       "AI website generators can mock up a quick static page, but they rarely handle real authentication, PostgreSQL databases, WhatsApp API automation, technical Schema.org SEO, or fast Core Web Vitals. M4Y combines AI speed with real Next.js, TypeScript, and Three.js engineering so your website ranks on Google and gets cited across AI platforms.",
     category: "seo",
-  },
-  {
-    id: "faq-3",
-    question: "What does M4Y (Marketing For You) build?",
-    answer:
-      "M4Y (m4y.world) is a technology and AI engineering studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom AI agents, Next.js websites, iOS & Android mobile apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus focused Meta Ads and post designs.",
-    category: "general",
   },
   {
     id: "faq-4",

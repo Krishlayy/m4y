@@ -170,6 +170,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/what-is-m4y" className="text-white/90 hover:text-[#FFD700] transition-colors">
+                  What Is M4Y? →
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="text-white/90 hover:text-[#FFD700] transition-colors">
                   About &amp; 3 Founders →
                 </Link>
@@ -233,6 +238,9 @@ export default function Footer() {
             {businessRegistration.udyamNumber ? ` · ${businessRegistration.udyamNumber}` : ""}
           </p>
           <div className="flex flex-wrap items-center gap-6">
+            <Link href="/what-is-m4y" className="hover:text-white transition-colors">
+              What is M4Y?
+            </Link>
             <Link href="/careers" className="hover:text-white transition-colors">
               Careers
             </Link>
@@ -244,6 +252,9 @@ export default function Footer() {
             </Link>
             <Link href="/llms.txt" className="hover:text-white transition-colors">
               llms.txt
+            </Link>
+            <Link href="/llms-full.txt" className="hover:text-white transition-colors">
+              llms-full.txt
             </Link>
           </div>
         </div>

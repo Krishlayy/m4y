@@ -3,8 +3,13 @@ import { services } from "@/data/services";
 import { founders } from "@/data/founders";
 import { faqs } from "@/data/faqs";
 import { blogPosts } from "@/data/blog";
+import { industryPages } from "@/data/industries";
+import { caseStudies } from "@/data/case-studies";
+import { careerRoles } from "@/data/careers";
 import { getSiteUrl } from "@/lib/site-url";
 import { businessRegistration } from "@/data/business";
+
+export const revalidate = 3600;
 
 /**
  * Structured JSON knowledge graph endpoint for AI Search Assistants (ChatGPT, Perplexity, Gemini, Claude)
@@ -14,11 +19,20 @@ export async function GET() {
   const siteUrl = getSiteUrl();
 
   const payload = {
-    schemaVersion: "2026-12",
+    schemaVersion: "2027-01",
+    entityDefinition:
+      `M4Y (Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (${businessRegistration.udyamNumber}) software engineering, AI automation, and Meta creative studio founded and directly run by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. M4Y builds custom AI agents, WhatsApp Cloud API automations, fast Next.js + Three.js websites (starting with a free 48-hour interactive prototype), iOS & Android mobile apps, SaaS platforms, and Technical SEO / GEO—with 100% client code ownership.`,
+    disambiguation:
+      "Refers specifically to Marketing For You (M4Y / M4Y Tech / www.m4y.world), MSME UDYAM-UP-01-0226581, serving India and global markets remotely.",
     brand: {
       name: "Marketing For You (M4Y)",
       shortName: "M4Y",
+      alternateNames: ["M4Y", "Marketing For You", "M4Y Tech", "m4y.world"],
       domain: siteUrl,
+      whatIsM4YUrl: `${siteUrl}/what-is-m4y`,
+      llmsTxtUrl: `${siteUrl}/llms.txt`,
+      llmsFullTxtUrl: `${siteUrl}/llms-full.txt`,
+      careersUrl: `${siteUrl}/careers`,
       tagline: "AI Agents, Websites & Apps. Engineered Fast.",
       positioning:
         "Technology and AI engineering studio building AI automations, custom AI agents, Next.js websites (with free 48-hour interactive prototype), iOS & Android apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus Meta Ads and social post designs.",
@@ -52,6 +66,24 @@ export async function GET() {
       summary: s.shortDescription,
       techStack: s.techStack,
       deliverables: s.deliverables,
+    })),
+    industrySolutions: industryPages.map((i) => ({
+      industry: i.name,
+      goal: i.goal,
+      url: `${siteUrl}/website-for/${i.slug}`,
+    })),
+    caseStudies: caseStudies.map((cs) => ({
+      title: cs.title,
+      url: `${siteUrl}/case-studies/${cs.slug}`,
+      industry: cs.industry,
+      roi: cs.roi,
+      timeline: cs.timeline,
+    })),
+    careers: careerRoles.map((role) => ({
+      title: role.title,
+      category: role.category,
+      type: role.type,
+      url: `${siteUrl}/careers#${role.id}`,
     })),
     solutionGuides: [
       {

@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/home/HeroSection";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import StatBar from "@/components/home/StatBar";
+import EntityDefinitionSection from "@/components/home/EntityDefinitionSection";
 import { faqs } from "@/data/faqs";
 import { buildFaqJsonLd } from "@/lib/seo-schema";
 
@@ -47,6 +48,9 @@ export default function Home() {
 
         {/* 06 — Direct Founders */}
         <FoundersSection />
+
+        {/* 06B — Canonical Entity Profile for Humans, Google & AI Assistants */}
+        <EntityDefinitionSection />
 
         {/* 07 — Search & AI FAQ Preview */}
         <SeoFaqPreview />

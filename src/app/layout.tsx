@@ -120,13 +120,33 @@ export default function RootLayout({
         "@type": ["Organization", "ProfessionalService"],
         "@id": `${siteUrl}/#organization`,
         name: "Marketing For You (M4Y)",
-        alternateName: ["M4Y", "Marketing For You", "m4y.world"],
+        alternateName: ["M4Y", "Marketing For You", "M4Y Tech", "m4y.world"],
         url: siteUrl,
         logo: `${siteUrl}/logo.png`,
         image: `${siteUrl}/logo.png`,
         email: "support.m4y@gmail.com",
+        foundingDate: "2024",
+        foundingLocation: { "@type": "Country", name: "India" },
+        slogan: "AI Agents, Websites & Apps. Engineered Fast.",
+        disambiguatingDescription:
+          "M4Y (Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (UDYAM-UP-01-0226581) software engineering, AI automation, and Meta creative studio founded by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma.",
         description:
           "Technology and AI engineering studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom AI agents, websites (free 48-hour prototype), mobile apps, SaaS platforms, cloud APIs, technical SEO/GEO, plus Meta Ads and social post designs.",
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "MSME Udyam Registration",
+          identifier: businessRegistration.udyamNumber,
+          recognizedBy: {
+            "@type": "GovernmentOrganization",
+            name: "Ministry of Micro, Small and Medium Enterprises, Government of India",
+          },
+        },
+        subjectOf: [
+          { "@type": "AboutPage", url: `${siteUrl}/what-is-m4y`, name: "What Is M4Y (Marketing For You)?" },
+          { "@type": "CreativeWork", url: `${siteUrl}/llms.txt`, name: "M4Y LLM Discovery Profile" },
+          { "@type": "CreativeWork", url: `${siteUrl}/llms-full.txt`, name: "M4Y Full AI Reference" },
+          { "@type": "Dataset", url: `${siteUrl}/ai-summary.json`, name: "M4Y Structured AI Summary" },
+        ],
         knowsAbout: [
           "AI Automation",
           "AI Agents",
@@ -167,6 +187,7 @@ export default function RootLayout({
           "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
           "https://www.linkedin.com/in/ayushmansingh21/",
           "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
+          ...(businessRegistration.googleReviewUrl ? [businessRegistration.googleReviewUrl] : []),
           ...(businessRegistration.googleProfileUrl ? [businessRegistration.googleProfileUrl] : []),
         ],
         identifier: {
@@ -218,6 +239,41 @@ export default function RootLayout({
           "query-input": "required name=search_term_string",
         },
       },
+      {
+        "@type": "WebPage",
+        "@id": `${siteUrl}/#webpage`,
+        url: siteUrl,
+        name: "M4Y (Marketing For You) — AI Automations, AI Agents, Web & App Engineering",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "[data-speakable='true']"],
+        },
+      },
+      {
+        "@type": "SiteNavigationElement",
+        name: [
+          "What Is M4Y?",
+          "All 12 Services",
+          "Free 48H Website Prototype",
+          "Custom Package Builder",
+          "Work & Case Studies",
+          "Insights & 2027 Guides",
+          "Careers",
+          "Book Free Tech Call",
+        ],
+        url: [
+          `${siteUrl}/what-is-m4y`,
+          `${siteUrl}/services`,
+          `${siteUrl}/solutions/free-website-prototype`,
+          `${siteUrl}/pricing`,
+          `${siteUrl}/work`,
+          `${siteUrl}/blog`,
+          `${siteUrl}/careers`,
+          `${siteUrl}/book-call`,
+        ],
+      },
     ],
   };
 
@@ -242,9 +298,21 @@ export default function RootLayout({
         />
         <link
           rel="alternate"
+          type="text/markdown"
+          title="M4Y Full LLM Knowledge Base"
+          href={`${siteUrl}/llms-full.txt`}
+        />
+        <link
+          rel="alternate"
           type="application/json"
           title="M4Y Structured AI Summary"
           href={`${siteUrl}/ai-summary.json`}
+        />
+        <link
+          rel="alternate"
+          type="application/json"
+          title="M4Y Brand Identity Manifest"
+          href={`${siteUrl}/.well-known/brand.json`}
         />
       </head>
       <body className="min-h-screen font-sans bg-white text-black selection:bg-[#FFD700] selection:text-black overflow-x-hidden pb-16 md:pb-0">
