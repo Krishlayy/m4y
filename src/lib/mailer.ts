@@ -45,8 +45,8 @@ export function buildThankYouEmailTemplate(params: {
   const enquiryLabel = params.enquiryType?.trim() || "Project Enquiry";
   const servicesLabel =
     params.services?.trim() ||
-    "AI Automations, AI Agents, Next.js Websites, Mobile Apps & Meta Creative";
-  const timelineLabel = params.timeline?.trim() || "Direct Co-Founder Review (Within 2 Hours)";
+    "Custom Software & SaaS, Next.js Websites, Mobile Apps & AI Agents";
+  const timelineLabel = params.timeline?.trim() || "Engineering Team Review (Within 2 Hours)";
 
   const subject = "Thank You! We Received Your Enquiry — M4Y (Marketing For You)";
 
@@ -60,7 +60,7 @@ export function buildThankYouEmailTemplate(params: {
     `Expected Response: ${timelineLabel}`,
     params.summary ? `Notes: ${params.summary}` : "",
     "",
-    "You work directly with our 3 co-founders — Kishalay Sharma, Ayushman Singh & Bhairav K Sharma — with zero middlemen.",
+    "You work directly with M4Y's engineering team — building custom websites, SaaS software products, mobile apps, and AI agents with zero middlemen.",
     "Want to fast-track with a free 48-hour prototype? Chat on WhatsApp: https://wa.me/919258735381",
     "",
     "Team M4Y",
@@ -112,7 +112,7 @@ export function buildThankYouEmailTemplate(params: {
           THANK YOU! WE HAVE RECEIVED YOUR ENQUIRY.
         </h1>
         <p style="margin:0;font-size:15px;line-height:1.55;font-weight:700;color:#111111;">
-          Hi ${escapeHtml(safeName)}, our co-founders <strong>Kishalay Sharma</strong>, <strong>Ayushman Singh</strong>, and <strong>Bhairav K Sharma</strong> have received your request and will reply within <strong>2 hours</strong>.
+          Hi ${escapeHtml(safeName)}, the engineering team at <strong>M4Y (Marketing For You)</strong> has received your request and will reply within <strong>2 hours</strong>.
         </p>
       </td>
     </tr>
@@ -155,9 +155,9 @@ export function buildThankYouEmailTemplate(params: {
                 WHAT WE CAN BUILD TOGETHER
               </p>
               <p style="margin:0;font-size:13px;line-height:1.6;font-weight:700;color:#111111;">
-                • Custom AI Agents &amp; WhatsApp Automations<br />
+                • Custom Software Products &amp; SaaS Platforms<br />
                 • High-Speed Next.js Websites (Free 48H Prototype) &amp; iOS/Android Apps<br />
-                • Technical SEO &amp; AI Search (GEO) + Focused Meta Ads &amp; Post Designs
+                • Custom AI Agents, WhatsApp Automations &amp; Technical SEO / GEO
               </p>
             </td>
           </tr>
@@ -186,7 +186,7 @@ export function buildThankYouEmailTemplate(params: {
           M<span style="color:#FF3B00;">4</span>Y <span style="color:#666666;">/</span> <span style="color:#FFFFFF;font-size:11px;letter-spacing:0.14em;">MARKETING FOR YOU</span>
         </p>
         <p style="margin:0;font-size:12px;font-weight:600;color:#CCCCCC;line-height:1.5;">
-          Kishalay Sharma · Ayushman Singh · Bhairav K Sharma<br />
+          Software, Websites &amp; AI Engineering Studio · UDYAM-UP-01-0226581<br />
           <a href="https://www.m4y.world" style="color:#FFD700;text-decoration:none;">www.m4y.world</a> · support.m4y@gmail.com · +91 92587 35381
         </p>
       </td>

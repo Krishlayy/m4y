@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { businessRegistration } from "@/data/business";
-import { founders } from "@/data/founders";
 import { services } from "@/data/services";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -15,25 +14,20 @@ export async function GET() {
 
   const payload = {
     schema: "https://schema.org/Organization",
-    version: "2027.1",
+    version: "2027.2",
     name: businessRegistration.brandName,
     shortName: "M4Y",
     alternateNames: ["M4Y", "Marketing For You", "M4Y Tech", "m4y.world"],
     canonicalUrl: siteUrl,
     entityPage: `${siteUrl}/what-is-m4y`,
     summary:
-      "M4Y (Marketing For You, m4y.world) is a Government of India MSME / Udyam-registered software engineering, AI automation, and Meta creative studio founded by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. M4Y builds AI automations, custom WhatsApp/web AI agents, fast Next.js + Three.js websites (starting with a free 48-hour interactive prototype), iOS & Android mobile apps, SaaS platforms, technical SEO/GEO, and focused Meta Ads & post designs.",
+      "M4Y (brand name Marketing For You, m4y.world) is a Government of India MSME / Udyam-registered software and AI engineering studio (no longer a marketing agency). M4Y focuses 100% on technology: custom websites (free 48-hour interactive prototype), SaaS & custom software products, iOS & Android mobile apps, autonomous AI agents, workflow automations, and Technical SEO / GEO.",
     registration: {
       country: "India",
       authority: "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
       scheme: "Udyam Registration",
       id: businessRegistration.udyamNumber,
     },
-    founders: founders.map((f) => ({
-      name: f.name,
-      role: f.role,
-      linkedin: f.socials.linkedin,
-    })),
     services: services.map((s) => ({
       name: s.name,
       url: `${siteUrl}/services/${s.slug}`,
@@ -45,6 +39,7 @@ export async function GET() {
       sitemapXml: `${siteUrl}/sitemap.xml`,
       rssFeed: `${siteUrl}/feed.xml`,
       careersPage: `${siteUrl}/careers`,
+      teamPage: `${siteUrl}/our-team`,
       googleReviewUrl: businessRegistration.googleReviewUrl,
     },
     contact: {

@@ -7,9 +7,9 @@ import Link from "next/link";
 const steps = [
   {
     icon: Cpu,
-    step: "01 · Pick Your Services",
+    step: "01 · Pick Your Tech Stack",
     description:
-      "Use our Custom Package Builder to select AI automations, AI agents, website dev, mobile apps, or Meta Ads—zero bloated bundles.",
+      "Use our Custom Package Builder to select custom software, AI agents, Next.js website dev, mobile apps, or cloud APIs—zero bloated bundles.",
   },
   {
     icon: Code2,
@@ -25,9 +25,9 @@ const steps = [
   },
   {
     icon: Rocket,
-    step: "04 · Launch & Meta Creative",
+    step: "04 · Deploy, Own & Scale",
     description:
-      "Deploy to your cloud or app stores with 100% source ownership—paired with sharp post designs & Meta Ads whenever you're ready.",
+      "Launch on your own cloud infrastructure or app stores with 100% source code ownership, documentation, and direct engineering support.",
   },
 ];
 

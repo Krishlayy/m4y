@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "How does M4Y stay affordable compared to big agencies without sacrificing code quality?",
-    a: "You work directly with M4Y's three co-founders (Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma)—zero sales layers, zero middlemen, and zero rigid agency retainers. You only select the exact technologies you want via our Custom Package Builder.",
+    a: "You work directly with M4Y's product engineering team—zero sales layers, zero middlemen, and zero rigid agency retainers. You only select the exact software, website, app, or AI modules you want via our Custom Package Builder.",
   },
   {
     q: "What is the risk if I compare a cheap template vs M4Y?",
@@ -51,7 +51,7 @@ const faqs = [
 const steps = [
   {
     name: "Pick Only What You Need",
-    text: "Use /pricing#custom-builder to pick exact modules (Website, AI Agent, Mobile App, SEO/GEO, or Meta Ads) instead of paying for a bloated bundle.",
+    text: "Use /pricing#custom-builder to pick exact modules (Website, Custom Software/SaaS, AI Agent, Mobile App, or SEO/GEO) instead of paying for a bloated bundle.",
   },
   {
     name: "Preview Your Free 48-Hour Prototype",
@@ -98,7 +98,7 @@ export default function AffordableWebsiteDesignPage() {
       highlights={[
         {
           title: "No Bloated Retainers",
-          desc: "Traditional agencies pad budgets with account managers. M4Y lets you mix AI agents, Next.js sites, apps, and Meta ads in a lean Custom Package.",
+          desc: "Traditional agencies pad budgets with account managers. M4Y lets you mix AI agents, Next.js sites, SaaS products, and mobile apps in a lean Custom Package.",
         },
         {
           title: "Free 48-Hour Validation",

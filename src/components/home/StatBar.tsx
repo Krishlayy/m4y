@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { number: "12+", label: "Tech Capabilities" },
+  { number: "10+", label: "Software & AI Services" },
   { number: "48 Hrs", label: "Free Prototype Preview" },
-  { number: "3", label: "Co-Founders" },
+  { number: "UDYAM", label: "MSME Govt. Registered" },
   { number: "100%", label: "Code Ownership" },
 ];
 

@@ -25,7 +25,7 @@ export default function FAQPage() {
               Frequently Asked Questions
             </h1>
             <p className="text-lg sm:text-xl font-bold max-w-2xl mx-auto text-black/85">
-              Plain-English answers on AI automations, AI agents, website &amp; app development, SEO/GEO, and Meta Ads.
+              Plain-English answers on custom websites, software products, AI agents, mobile apps, and Technical SEO / GEO.
             </p>
           </div>
         </section>
@@ -82,7 +82,7 @@ export default function FAQPage() {
                 Have another question?
               </h2>
               <p className="font-bold text-white/80">
-                Talk directly with Kishalay, Ayushman &amp; Bhairav in a free 15-min call.
+                Talk directly with our engineering team in a free 15-min technical call.
               </p>
             </div>
             <Link href="/book-call" className="btn-accent shrink-0 text-base">

@@ -40,10 +40,10 @@ export async function GET() {
       pubDate: new Date("2026-12-10").toUTCString(),
     },
     {
-      title: "Global AI Engineering, Websites, Apps & Meta Ads Studio Comparison",
+      title: "Pure Software, Web & AI Studio vs Marketing Agencies",
       link: `${siteUrl}/solutions/best-tech-and-marketing-agency`,
       description:
-        "Comparing traditional marketing agencies vs M4Y's unified engineering + Meta creative co-founder team worldwide.",
+        "Why founders choose M4Y's pure technology & engineering focus—custom software, websites, mobile apps, and AI agents—over bloated marketing retainers.",
       category: "Global Strategy",
       pubDate: new Date("2026-12-11").toUTCString(),
     },
@@ -63,9 +63,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>M4Y — Marketing For You | Technology, AI &amp; SEO Insights</title>
+    <title>M4Y — Marketing For You | Software, Web &amp; AI Engineering Insights</title>
     <link>${siteUrl}</link>
-    <description>Guides and architectures for AI automations, AI agents, Next.js website development, iOS/Android mobile apps, Technical SEO &amp; GEO, and Meta creatives.</description>
+    <description>Guides and architectures for custom software &amp; SaaS engineering, AI agents, automations, Next.js website development, iOS/Android mobile apps, and Technical SEO &amp; GEO.</description>
     <language>en-in</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />

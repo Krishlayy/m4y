@@ -20,6 +20,36 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === "production",
   },
 
+  async redirects() {
+    return [
+      {
+        source: "/services/meta-ads",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/services/post-designs",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/blog/high-converting-post-designs-meta-ads",
+        destination: "/blog/custom-saas-internal-software-architecture-guide",
+        permanent: true,
+      },
+      {
+        source: "/blog/global-ai-engineering-plus-meta-ads-agency-guide",
+        destination: "/blog/why-global-startups-choose-pure-engineering-studios",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/meta-ads-post-design-system",
+        destination: "/case-studies/custom-saas-billing-portal",
+        permanent: true,
+      },
+    ];
+  },
+
   // Secret admin sign-in URL (set ADMIN_PATH in the environment). Without it
   // there is no way to reach the login page, so the panel stays locked.
   async rewrites() {

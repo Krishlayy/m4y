@@ -6,9 +6,9 @@ import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Book a Free Tech Call — Free 48H Prototype & Custom Package | M4Y",
+  title: "Book a Free Tech Call — Free 48H Prototype & Software Scope | M4Y",
   description:
-    "15-minute technical call with Kishalay, Ayushman & Bhairav for AI automations, AI agents, free 48-hour website prototype, mobile apps, or Meta Ads & post designs.",
+    "15-minute technical call with M4Y's engineering team for AI automations, AI agents, free 48-hour website prototypes, custom software, or mobile apps.",
   alternates: {
     canonical: `${getSiteUrl()}/book-call`,
   },
@@ -39,7 +39,7 @@ export default function BookCallPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl font-bold max-w-2xl text-black/85">
-              Speak directly with Kishalay, Ayushman &amp; Bhairav about your AI automation, AI agent, website, mobile app, or Meta creative needs.
+              Speak directly with our engineering team about your custom website, software product, mobile app, or AI agent build.
             </p>
           </div>
         </section>

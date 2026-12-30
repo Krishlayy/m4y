@@ -51,15 +51,6 @@ export const serviceCategories: ServiceCategory[] = [
       "Cloud APIs, DevOps, real-time BI dashboards, technical SEO, and AI search optimization (GEO).",
     color: "text-black",
   },
-  {
-    id: "digital-marketing",
-    name: "Meta Ads & Post Designs",
-    slug: "digital-marketing",
-    icon: "Megaphone",
-    description:
-      "Focused creative marketing strictly covering scroll-stopping post designs and Meta (Instagram & Facebook) ads.",
-    color: "text-[#FF3B00]",
-  },
 ];
 
 export const services: Service[] = [
@@ -322,81 +313,25 @@ export const services: Service[] = [
     category: "cloud-seo-data",
     icon: "BarChart2",
     shortDescription:
-      "Unified real-time business dashboards, server-side event tracking, and automated daily reporting pipelines.",
+      "Unified real-time business dashboards, server-side product telemetry, and automated daily reporting pipelines.",
     fullDescription:
-      "Stop guessing from scattered spreadsheets. We build custom live analytics dashboards and server-side tracking pipelines (GA4, PostHog, Meta Conversions API, SQL views) so you see every user action, lead, and conversion in one clean place.",
+      "Stop guessing from scattered spreadsheets. We build custom live analytics dashboards and server-side telemetry pipelines (GA4, PostHog, SQL views) so you see every user action, pipeline state, and system metric in one clean interface.",
     features: [
       "Custom Real-Time Web & Mobile Dashboards",
-      "Server-Side Event & Meta Conversions API Tracking",
+      "Server-Side Event & Product Telemetry",
       "Automated SQL & Spreadsheet Reporting",
       "Funnel Drop-Off & Retention Metrics",
       "CSV/Excel Export & Role-Based Views",
     ],
     deliverables: [
       "Custom Analytics Dashboard",
-      "Server-Side Tracking Implementation",
-      "Automated Daily/Weekly Alerts",
+      "Server-Side Telemetry Implementation",
+      "Automated Daily/Weekly Reports",
       "Data Pipeline Documentation",
     ],
     timeline: "1–2 weeks",
     priceStartsFrom: "Custom Package",
     gradient: "from-[#0044FF] to-[#FF3B00]",
-    techStack: ["PostgreSQL", "GA4", "PostHog", "Meta CAPI", "Chart.js", "Next.js"],
-  },
-  {
-    id: "meta-ads",
-    name: "Meta Ads (Instagram & Facebook)",
-    slug: "meta-ads",
-    category: "digital-marketing",
-    icon: "Megaphone",
-    shortDescription:
-      "Focused Instagram and Facebook ad campaigns structured cleanly to drive direct WhatsApp inquiries and web signups.",
-    fullDescription:
-      "Our focused digital marketing covers Meta Ads (Instagram & Facebook) only—no bloated multi-channel agency fluff. We configure Meta Pixel & server-side Conversions API, test crisp creative hooks, and optimize Click-to-WhatsApp and landing page campaigns.",
-    features: [
-      "Instagram & Facebook Campaign Architecture",
-      "Meta Pixel & Server-Side Conversions API Setup",
-      "Click-to-WhatsApp & Lead Form Funnels",
-      "Creative Hook Testing & Audience Refinement",
-      "Clear Weekly Performance Summary",
-    ],
-    deliverables: [
-      "Meta Business & Pixel CAPI Setup",
-      "Active Instagram & Facebook Campaigns",
-      "Ad Copy & Hook Variations",
-      "Weekly Results Breakdown",
-    ],
-    timeline: "3–5 days launch",
-    priceStartsFrom: "Custom Package",
-    gradient: "from-[#FF3B00] to-[#FFD700]",
-    techStack: ["Meta Ads Manager", "Conversions API", "WhatsApp Click-to-Chat", "GA4"],
-  },
-  {
-    id: "post-designs",
-    name: "Post Designs & Ad Creatives",
-    slug: "post-designs",
-    category: "digital-marketing",
-    icon: "Palette",
-    shortDescription:
-      "High-contrast social media post designs, carousels, and ad creatives built to stop the scroll and explain your tech clearly.",
-    fullDescription:
-      "Alongside Meta Ads, we design sharp social media posts, product carousels, launch announcements, and static/motion ad creatives tailored for Instagram and Facebook—giving your brand a bold, modern visual presence.",
-    features: [
-      "Scroll-Stopping Instagram & Meta Ad Creatives",
-      "Product Carousels & Feature Explainers",
-      "Consistent Brand Typography & Color System",
-      "Feed, Story & Reel Cover Formats",
-      "Fast 48-Hour Design Turnaround",
-    ],
-    deliverables: [
-      "Custom Social Post & Carousel Pack",
-      "Meta Ad Creative Variations",
-      "Reusable Brand Design Templates",
-      "Editable Source Files",
-    ],
-    timeline: "48-hour batches",
-    priceStartsFrom: "Custom Package",
-    gradient: "from-[#FFD700] to-[#FF3B00]",
-    techStack: ["Figma", "After Effects", "Illustrator", "Motion Graphics"],
+    techStack: ["PostgreSQL", "GA4", "PostHog", "SQL", "Chart.js", "Next.js"],
   },
 ];

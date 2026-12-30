@@ -95,15 +95,15 @@ const coreBlogPosts: BlogPost[] = [
   },
   {
     id: "blog-6",
-    title: "High-Converting Post Designs & Meta Ads: Why Simple Creative Wins",
-    slug: "high-converting-post-designs-meta-ads",
+    title: "Custom SaaS Platforms & Internal Business Software: Clean Architecture Guide",
+    slug: "custom-saas-internal-software-architecture-guide",
     excerpt:
-      "Why bold visual hierarchy, clear headlines, and Click-to-WhatsApp Meta campaigns outperform bloated multi-platform ad retainers.",
+      "When spreadsheets and stitched no-code tools slow operations down, custom multi-tenant SaaS portals with PostgreSQL, Prisma, and role-based auth ship fast and scale cleanly.",
     content:
-      "You don't need complex agency jargon to promote a great product. Focused Instagram and Facebook Meta Ads paired with sharp, high-contrast post designs and server-side Conversions API tracking give your technology or brand immediate reach.",
-    category: "Meta Ads & Design",
+      "Modern businesses often outgrow off-the-shelf tools once multi-role approvals, automated billing webhooks, and custom reporting pipelines enter the picture. M4Y engineers clean Next.js + PostgreSQL software products with full source-code ownership.",
+    category: "Custom Software & SaaS",
     author: "Bhairav K Sharma",
-    readTime: "4 min read",
+    readTime: "5 min read",
     date: "2026-09-24",
     featured: false,
     gradient: "from-[#FFD700] to-[#000000]",
@@ -155,12 +155,12 @@ const coreBlogPosts: BlogPost[] = [
   },
   {
     id: "blog-10",
-    title: "Why Global Brands Pair AI Engineering With Focused Meta Ads Instead of Bloat Agencies",
-    slug: "global-ai-engineering-plus-meta-ads-agency-guide",
+    title: "Why Global Startups Hire Pure Engineering Studios Over Marketing Agencies for Tech",
+    slug: "why-global-startups-choose-pure-engineering-studios",
     excerpt:
-      "How top global companies connect Next.js websites, AI WhatsApp agents, and Technical SEO/GEO directly with Click-to-WhatsApp Meta Ads and sharp post designs.",
+      "How top companies build custom Next.js websites, SaaS software products, mobile apps, and AI WhatsApp agents cleanly with 100% repository ownership.",
     content:
-      "Instead of hiring one agency for generic social posts and another contractor for your website, modern brands partner with an engineering-led studio. Marketing For You (M4Y) builds AI automations, RAG chatbots, websites, and mobile apps worldwide while pairing them strictly with Meta Ads (Conversions API) and crisp social post designs for measurable revenue.",
+      "Hiring a marketing agency to build software products usually ends in slow WordPress templates and outsourced code. M4Y (Marketing For You) focuses 100% on technology—custom software, AI agents, RAG chatbots, Next.js websites, and mobile apps delivered globally with zero bloat.",
     category: "Global Strategy",
     author: "Bhairav K Sharma",
     readTime: "6 min read",

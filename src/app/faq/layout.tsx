@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   description:
     "Answers on getting a free 48-hour website prototype vs free website builders, making a website with AI vs Next.js engineering, custom AI agents, mobile apps, GEO SEO, and custom packages.",
   openGraph: {
-    title: "Frequently Asked Questions | M4Y — Marketing For You",
+    title: "Frequently Asked Questions | M4Y — Software, Web & AI Studio",
     description:
-      "Clear answers on AI automations, AI agents, website & app development, pricing, and Meta creative builds.",
+      "Clear answers on custom websites, SaaS software products, AI agents, mobile apps, and Technical SEO / GEO.",
     url: `${getSiteUrl()}/faq`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
   },

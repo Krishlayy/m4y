@@ -7,9 +7,9 @@ import { getSiteUrl } from "@/lib/site-url";
 import { caseStudies } from "@/data/case-studies";
 
 export const metadata: Metadata = {
-  title: "Work & Tech Blueprints — AI Agents, Web, Apps & Meta Designs",
+  title: "Work & Tech Blueprints — Software, AI Agents, Web & Apps",
   description:
-    "Explore M4Y technology blueprints: WhatsApp AI agents, CRM automation, Next.js web platforms, mobile apps, and Meta post design systems.",
+    "Explore M4Y engineering blueprints: WhatsApp AI agents, CRM automation, Next.js 3D web platforms, mobile apps, and custom SaaS billing software.",
   alternates: {
     canonical: `${getSiteUrl()}/work`,
   },
@@ -40,7 +40,7 @@ export default function WorkPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl font-bold text-black/80 max-w-2xl mb-8">
-              See the exact AI agents, automations, websites, mobile apps, and Meta creative builds we deliver.
+              See the exact AI agents, automations, custom websites, SaaS software, and mobile apps we deliver.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/book-call" className="btn-primary text-base">

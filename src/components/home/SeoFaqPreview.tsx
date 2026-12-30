@@ -7,13 +7,13 @@ import { ArrowRight, ChevronDown, ChevronUp, Search } from "lucide-react";
 import { faqs } from "@/data/faqs";
 
 const quickLinks = [
+  { label: "What Is M4Y (Pure Tech Studio)? →", href: "/what-is-m4y" },
   { label: "Free Websites / 48H Prototype Guide →", href: "/solutions/free-website-prototype" },
   { label: "Cheap vs. Affordable Custom Builds →", href: "/solutions/affordable-website-design" },
   { label: "How to Make a Website with AI →", href: "/solutions/ai-website-builder" },
-  { label: "Best Tech & Meta Creative Agency Guide →", href: "/solutions/best-tech-and-marketing-agency" },
   { label: "AI Agents & Workflow Automation →", href: "/solutions/ai" },
+  { label: "Custom Software, Websites & SaaS →", href: "/solutions/website" },
   { label: "iOS & Android App Development →", href: "/solutions/app-development" },
-  { label: "Meta Ads & Post Designs →", href: "/solutions/meta-ads" },
 ];
 
 export default function SeoFaqPreview() {

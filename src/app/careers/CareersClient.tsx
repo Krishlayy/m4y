@@ -9,7 +9,7 @@ import CareerApplicationForm from "./CareerApplicationForm";
 const categories: ("All" | CareerCategory)[] = [
   "All",
   "Engineering & AI",
-  "Creative & Growth",
+  "Product Design",
   "Internships",
 ];
 
@@ -178,7 +178,7 @@ export default function CareersClient() {
                 </p>
               )}
               <p className="font-bold text-sm text-white/80 leading-relaxed">
-                Prefer sending a quick voice note or Loom walkthrough directly to the founders?
+                Prefer sending a quick voice note or Loom walkthrough directly to the engineering team?
               </p>
               <div className="space-y-2.5 pt-1">
                 <a

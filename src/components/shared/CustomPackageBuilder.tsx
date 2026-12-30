@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, CheckCircle2, MessageCircle, PackagePlus } from "lucide-react";
-import { services } from "@/data/services";
+import { serviceCategories, services } from "@/data/services";
 import { submitContactInquiry } from "@/lib/public-actions";
 
 export default function CustomPackageBuilder({
@@ -28,7 +28,7 @@ export default function CustomPackageBuilder({
     selected.length > 0 ? selected.join(", ") : "Custom Tech Consultation";
 
   const whatsappText = encodeURIComponent(
-    `Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I built a custom package on m4y.world:\n\nSelected Services: ${selectedLabel}\nTarget Timeline: ${timeline}`
+    `Hi M4Y Engineering Team! I built a custom package on m4y.world:\n\nSelected Services: ${selectedLabel}\nTarget Timeline: ${timeline}`
   );
 
   useEffect(() => {
@@ -76,6 +76,8 @@ export default function CustomPackageBuilder({
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {services.map((svc) => {
               const isSelected = selected.includes(svc.name);
+              const categoryLabel =
+                serviceCategories.find((c) => c.id === svc.category)?.name || "Engineering";
               return (
                 <motion.button
                   key={svc.id}
@@ -89,17 +91,22 @@ export default function CustomPackageBuilder({
                       : "bg-[#F4F4F5] text-black shadow-[4px_4px_0_#000] hover:bg-white"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="font-black text-base sm:text-lg uppercase leading-tight">
-                      {svc.name}
+                  <div>
+                    <span className="inline-block px-2 py-0.5 mb-2 bg-black text-[#FFD700] font-black text-[10px] uppercase tracking-wider">
+                      {categoryLabel}
                     </span>
-                    <span
-                      className={`w-7 h-7 border-3 border-black shrink-0 flex items-center justify-center ${
-                        isSelected ? "bg-black text-[#FFD700]" : "bg-white text-transparent"
-                      }`}
-                    >
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-black text-base sm:text-lg uppercase leading-tight">
+                        {svc.name}
+                      </span>
+                      <span
+                        className={`w-7 h-7 border-3 border-black shrink-0 flex items-center justify-center ${
+                          isSelected ? "bg-black text-[#FFD700]" : "bg-white text-transparent"
+                        }`}
+                      >
+                        <Check className="w-4 h-4 stroke-[3]" />
+                      </span>
+                    </div>
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-black/75 line-clamp-2">
                     {svc.shortDescription}

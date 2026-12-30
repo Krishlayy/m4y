@@ -9,13 +9,13 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 const path = "/tools/website-cost-calculator";
 
 export const metadata: Metadata = {
-  title: "Free Website Cost Calculator (India, 2026)",
+  title: "Free Website & Software Cost Calculator (India, 2027)",
   description:
-    "Estimate how much a website costs in India. Pick a site type and features to see a typical market price range, free and with no sign-up.",
+    "Estimate how much a custom website or software build costs in India in 2027. Pick a site type and features to see a typical market price range, free with no sign-up.",
   alternates: { canonical: `${getSiteUrl()}${path}` },
   openGraph: {
-    title: "Free Website Cost Calculator (India, 2026) | M4Y",
-    description: "Pick a site type and features to see a typical price range instantly.",
+    title: "Free Website Cost Calculator (India, 2027) | M4Y",
+    description: "Pick a site type and features to see a typical 2027 price range instantly.",
     url: `${getSiteUrl()}${path}`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y" }],
   },

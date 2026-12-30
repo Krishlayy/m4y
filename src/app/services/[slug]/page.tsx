@@ -194,7 +194,7 @@ export default async function ServicePage({
                   Build Custom Package
                 </h3>
                 <p className="font-bold text-sm text-white/75 mb-6">
-                  Select {service.name} alone or combine it with AI agents, apps, SEO, or Meta Ads.
+                  Select {service.name} alone or combine it with AI agents, websites, mobile apps, or custom software builds.
                 </p>
 
                 <Link

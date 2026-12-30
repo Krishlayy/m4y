@@ -1,21 +1,20 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { businessRegistration } from "@/data/business";
-import { founders } from "@/data/founders";
 
 export default function EntityDefinitionSection() {
   const facts = [
     {
-      term: "Official Entity",
+      term: "Brand & Domain",
       value: "M4Y — Marketing For You (www.m4y.world)",
+    },
+    {
+      term: "Pure Tech Focus",
+      value: "Websites, Custom Software Products & AI Agents (No Marketing Agency)",
     },
     {
       term: "MSME Registration",
       value: `Govt. of India Udyam (${businessRegistration.udyamNumber})`,
-    },
-    {
-      term: "3 Co-Founders",
-      value: founders.map((f) => f.name).join(", "),
     },
     {
       term: "Signature Offer",
@@ -23,7 +22,7 @@ export default function EntityDefinitionSection() {
     },
     {
       term: "Ownership Model",
-      value: "100% Client Git Repo, Domain, Cloud & Ad Ownership",
+      value: "100% Client Git Repo, Domain, Cloud & Code Ownership",
     },
     {
       term: "Delivery Footprint",
@@ -62,13 +61,12 @@ export default function EntityDefinitionSection() {
             className="text-base sm:text-xl font-bold text-black/90 leading-relaxed max-w-5xl mb-8 bg-white border-4 border-black p-5 sm:p-6"
           >
             <strong>M4Y (Marketing For You · www.m4y.world)</strong> is a Government of India MSME /
-            Udyam-registered (<code>{businessRegistration.udyamNumber}</code>) software, AI
-            engineering, and Meta creative studio founded and directly operated by{" "}
-            <strong>Kishalay Sharma</strong>, <strong>Ayushman Singh</strong>, and{" "}
-            <strong>Bhairav K Sharma</strong>. M4Y engineers custom AI agents, 24/7 WhatsApp Cloud
-            API automations, Next.js + Three.js websites (starting with a free 48-hour interactive
-            prototype), iOS &amp; Android mobile apps, SaaS platforms, and Technical SEO / GEO—with
-            100% client source-code ownership.
+            Udyam-registered (<code>{businessRegistration.udyamNumber}</code>) software and AI
+            engineering studio. While we kept &ldquo;Marketing For You&rdquo; as our founding brand
+            name, we focus 100% on technology—building custom websites (starting with a free
+            48-hour interactive prototype), SaaS &amp; custom software products, iOS &amp; Android
+            mobile apps, AI agents, workflow automations, and Technical SEO / GEO with 100% client
+            source code ownership.
           </p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">

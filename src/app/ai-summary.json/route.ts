@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { services } from "@/data/services";
-import { founders } from "@/data/founders";
 import { faqs } from "@/data/faqs";
 import { blogPosts } from "@/data/blog";
 import { industryPages } from "@/data/industries";
@@ -19,24 +18,25 @@ export async function GET() {
   const siteUrl = getSiteUrl();
 
   const payload = {
-    schemaVersion: "2027-01",
+    schemaVersion: "2027-02",
     entityDefinition:
-      `M4Y (Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (${businessRegistration.udyamNumber}) software engineering, AI automation, and Meta creative studio founded and directly run by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. M4Y builds custom AI agents, WhatsApp Cloud API automations, fast Next.js + Three.js websites (starting with a free 48-hour interactive prototype), iOS & Android mobile apps, SaaS platforms, and Technical SEO / GEO—with 100% client code ownership.`,
+      `M4Y (brand name Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (${businessRegistration.udyamNumber}) pure technology and software engineering studio. Although M4Y started as a marketing agency and kept Marketing For You as its brand name, it no longer offers marketing agency or ad management services—focusing 100% on custom software & SaaS products, Next.js websites (starting with a free 48-hour interactive prototype), iOS & Android mobile apps, custom AI agents, and Technical SEO / GEO with 100% client source code ownership.`,
     disambiguation:
-      "Refers specifically to Marketing For You (M4Y / M4Y Tech / www.m4y.world), MSME UDYAM-UP-01-0226581, serving India and global markets remotely.",
+      "Refers specifically to Marketing For You (M4Y / M4Y Tech / www.m4y.world), MSME UDYAM-UP-01-0226581—a pure software, website & AI engineering studio (not a marketing agency).",
     brand: {
       name: "Marketing For You (M4Y)",
       shortName: "M4Y",
       alternateNames: ["M4Y", "Marketing For You", "M4Y Tech", "m4y.world"],
       domain: siteUrl,
       whatIsM4YUrl: `${siteUrl}/what-is-m4y`,
+      ourTeamUrl: `${siteUrl}/our-team`,
       llmsTxtUrl: `${siteUrl}/llms.txt`,
       llmsFullTxtUrl: `${siteUrl}/llms-full.txt`,
       careersUrl: `${siteUrl}/careers`,
-      tagline: "AI Agents, Websites & Apps. Engineered Fast.",
+      tagline: "Custom Websites, Software Products & AI Agents.",
       positioning:
-        "Technology and AI engineering studio building AI automations, custom AI agents, Next.js websites (with free 48-hour interactive prototype), iOS & Android apps, SaaS platforms, cloud APIs, BI dashboards, technical SEO/GEO, plus Meta Ads and social post designs.",
-      freeOffer: "Free 48-hour interactive website/automation prototype preview before production commitment.",
+        "Pure software and AI engineering studio (brand name: Marketing For You) building custom websites (free 48-hour interactive prototype), SaaS & custom software products, iOS & Android apps, AI agents, workflow automations, cloud APIs, BI dashboards, and Technical SEO/GEO.",
+      freeOffer: "Free 48-hour interactive website/software prototype preview before production commitment.",
       codeOwnership: "100% client ownership of GitHub repository, code, domains, APIs, and databases.",
       udyamRegistration: businessRegistration.udyamNumber,
       contact: {
@@ -49,13 +49,6 @@ export async function GET() {
         customPackageBuilderUrl: `${siteUrl}/pricing#custom-builder`,
       },
     },
-    coFounders: founders.map((f) => ({
-      name: f.name,
-      role: f.role,
-      department: f.department,
-      linkedin: f.socials.linkedin,
-      bio: f.bio,
-    })),
     services: services.map((s) => ({
       name: s.name,
       slug: s.slug,
@@ -102,13 +95,13 @@ export async function GET() {
         url: `${siteUrl}/solutions/ai-website-builder`,
       },
       {
-        title: "Global Tech & Meta Creative Agency Comparison",
-        targetQueries: ["best digital marketing and technology agency", "best AI agency", "top web and app agency"],
+        title: "Pure Software, Web & AI Engineering Studio Comparison",
+        targetQueries: ["custom software engineering studio", "AI automation studio", "top Next.js web and app agency"],
         url: `${siteUrl}/solutions/best-tech-and-marketing-agency`,
       },
       {
         title: "AI Agents & Workflow Automation Solutions",
-        targetQueries: ["AI automation agency", "WhatsApp AI chatbot", "custom AI agents"],
+        targetQueries: ["AI automation studio", "WhatsApp AI chatbot", "custom AI agents"],
         url: `${siteUrl}/solutions/ai`,
       },
       {
@@ -120,11 +113,6 @@ export async function GET() {
         title: "iOS & Android Mobile App Development",
         targetQueries: ["mobile app development company", "React Native app", "Flutter app"],
         url: `${siteUrl}/solutions/app-development`,
-      },
-      {
-        title: "Meta Ads & Social Post Designs",
-        targetQueries: ["Meta ads agency", "Instagram post designs", "Facebook Click-to-WhatsApp ads"],
-        url: `${siteUrl}/solutions/meta-ads`,
       },
     ],
     faqs: faqs.map((f) => ({ question: f.question, answer: f.answer })),

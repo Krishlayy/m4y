@@ -67,7 +67,7 @@ export default function AppDevelopmentSolutionPage() {
       badge="MOBILE APP ENGINEERING · iOS & ANDROID"
       headline="Custom Mobile Apps."
       highlight="Both Stores. One Team."
-      intro="Ship fast, responsive iOS & Android mobile apps backed by scalable cloud APIs, Razorpay/Stripe payments, push notifications, and optional AI copilots—engineered directly by M4Y co-founders."
+      intro="Ship fast, responsive iOS & Android mobile apps backed by scalable cloud APIs, Razorpay/Stripe payments, push notifications, and optional AI copilots—engineered cleanly from prototype to app stores."
       heroBg="bg-[#FFD700]"
       primaryCtaText="Plan Your Mobile App"
       primaryCtaHref="/book-call"
@@ -93,7 +93,7 @@ export default function AppDevelopmentSolutionPage() {
         {
           feature: "Communication Layer",
           generic: "Non-technical sales reps & middlemen",
-          m4y: "Direct engineering with our 3 co-founders",
+          m4y: "Direct collaboration with our mobile engineering team",
         },
         {
           feature: "Backend & Admin Dashboard",

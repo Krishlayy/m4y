@@ -349,7 +349,7 @@ ${cta}`,
 </ul>
 
 <h2>Why engineering-led marketing works</h2>
-<p>Ads, site, tracking and follow-up are one system. If one part is weak, the others waste money. An engineering-led studio such as M4Y builds the <a href="/solutions/website">website</a>, connects <a href="/solutions/meta-ads">Meta Ads</a> with Click-to-WhatsApp, and deploys <a href="/solutions/ai">AI agents</a> that qualify leads around the clock. Read the full case in our <a href="/solutions/best-tech-and-marketing-agency">agency comparison</a>.</p>
+<p>Ads, site, tracking and follow-up are one system. Before spending on traffic, make sure your technical foundation is airtight: M4Y builds fast <a href="/solutions/website">Next.js websites</a>, custom <a href="/services/custom-saas-platforms">SaaS software</a>, and 24/7 <a href="/solutions/ai">AI agents</a>—and keeps marketing work out of scope so every sprint goes into real engineering. Read more in our <a href="/solutions/best-tech-and-marketing-agency">engineering studio overview</a>.</p>
 
 <h2>Organic versus paid</h2>
 <p>Paid ads buy speed. SEO and GEO build compounding, free visibility. A balanced plan builds technical SEO and content first, then adds ads where unit economics are proven.</p>
@@ -607,7 +607,7 @@ ${cta}`,
 <h2>SaaS Keyword Bots vs Custom AI Agents in 2027</h2>
 <ul>
 <li><strong>SaaS Flow Builders (ManyChat, Wati, Interakt):</strong> Quick to turn on for simple broadcast campaigns, comment-to-DM triggers, and static FAQ menus. Limitation: monthly per-contact/markup fees add up quickly, and custom ERP/database logic still feels bolted-on.</li>
-<li><strong>Automation Glue Platforms (n8n / Make + OpenAI or Gemini API):</strong> Ideal middle ground when you want webhook triggers from forms, Meta Lead Ads, or Google Sheets to trigger instant AI summarization and WhatsApp template alerts.</li>
+<li><strong>Automation Glue Platforms (n8n / Make + OpenAI or Gemini API):</strong> Ideal middle ground when you want webhook triggers from forms, CRM webhooks, or Google Sheets to trigger instant AI summarization and WhatsApp template alerts.</li>
 <li><strong>Production Custom Agent Architecture — e.g. M4Y (Ours, m4y.world):</strong> Best for service businesses, clinics, D2C brands, and SaaS teams that want a dedicated agent reading real product inventory, qualifying budget/timeline, syncing Postgres/CRM records, sending payment or booking links, and handing edge cases cleanly to a founder on WhatsApp—with zero per-seat SaaS lock-in.</li>
 </ul>
 
@@ -655,7 +655,7 @@ ${cta}`,
 </ul>
 
 <h2>How we keep budgets predictable at M4Y (Ours)</h2>
-<p>As a Govt. of India MSME / Udyam registered studio (<code>UDYAM-UP-01-0226581</code>), we eliminate guesswork in two steps: first, we build a <a href="/solutions/free-website-prototype">free 48-hour interactive prototype</a> so you see real quality before paying; second, our <a href="/pricing">Custom Package Builder</a> lets you toggle only the exact modules (Website, AI Agent, SEO/GEO, Mobile App, or Meta Ads) your stage actually needs.</p>
+<p>As a Govt. of India MSME / Udyam registered studio (<code>UDYAM-UP-01-0226581</code>), we eliminate guesswork in two steps: first, we build a <a href="/solutions/free-website-prototype">free 48-hour interactive prototype</a> so you see real quality before paying; second, our <a href="/pricing">Custom Package Builder</a> lets you toggle only the exact modules (Website, Custom Software/SaaS, AI Agent, Mobile App, or SEO/GEO) your stage actually needs.</p>
 <p>Try estimating your exact module scope using our <a href="/tools/website-cost-calculator">interactive Website Cost Calculator</a>.</p>
 ${cta}`,
   },

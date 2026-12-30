@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -18,7 +17,6 @@ import {
   Zap,
 } from "lucide-react";
 import AnimatedTextBackground from "@/components/ui/AnimatedTextBackground";
-import { founders } from "@/data/founders";
 import type { BitmojiExpression } from "@/components/home/HeroCharacterCanvas";
 
 const HeroCharacterCanvas = dynamic(
@@ -70,7 +68,7 @@ const expressionMeta: Record<
     badge: "MOOD: HEADSET FOCUS",
     bubble: "SHIPPING REAL CODE.",
     title: "Zero Templates. 100% Real Code.",
-    copy: "Next.js, TypeScript, iOS & Android apps, cloud APIs & Meta creatives built directly by 3 co-founders.",
+    copy: "Next.js, custom SaaS software, mobile apps, AI agents & cloud APIs built cleanly by our engineering team.",
     stageBg: "bg-[#FF3B00]",
     icon: Bot,
   },
@@ -140,7 +138,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 px-4 py-2 border-4 border-black bg-black text-[#FFD700] font-black uppercase text-xs sm:text-sm tracking-wider shadow-[4px_4px_0px_#FF3B00] mb-6"
             >
               <Terminal className="w-4 h-4 text-[#FF3B00]" />
-              M4Y · Marketing For You · Technology Studio
+              M4Y (Marketing For You) · Software &amp; AI Engineering Studio
             </motion.div>
 
             {/* Masked Kinetic Reveal Headline */}
@@ -193,10 +191,10 @@ export default function HeroSection() {
               className="max-w-2xl text-base sm:text-xl text-black font-bold leading-relaxed mb-8 bg-white p-5 sm:p-6 border-4 border-black shadow-[6px_6px_0_#000]"
             >
               Beyond generic free website builders or raw AI templates: we build{" "}
-              <span className="bg-[#FFD700] text-black px-1.5">AI automations</span>,{" "}
+              <span className="bg-[#FFD700] text-black px-1.5">custom software &amp; SaaS</span>,{" "}
               <span className="bg-[#0044FF] text-white px-1.5">custom AI agents</span>,{" "}
               <span className="bg-[#FFD700] text-black px-1.5">Next.js websites (free 48H preview)</span>, and{" "}
-              <span className="bg-[#FF3B00] text-white px-1.5">iOS &amp; Android apps</span>—plus Meta Ads &amp; post designs.
+              <span className="bg-[#FF3B00] text-white px-1.5">mobile apps</span>—100% focused on technology.
             </motion.p>
 
             {/* Big Unmistakable Neo-Brutalist Buttons */}
@@ -227,7 +225,7 @@ export default function HeroSection() {
                 href="#technologies"
                 className="btn-outline text-base px-6 py-4"
               >
-                12 Services
+                All 10 Services
                 <ArrowDown className="w-5 h-5 ml-1.5" />
               </a>
             </motion.div>
@@ -374,7 +372,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* 3-Co-Founder Bitmoji Strip */}
+        {/* 3 Core Engineering Pillars Strip */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -383,38 +381,49 @@ export default function HeroSection() {
         >
           <div className="border-b-4 border-black px-4 py-2.5 bg-black flex flex-wrap items-center justify-between gap-2">
             <p className="text-[#FFD700] font-black text-xs uppercase tracking-widest">
-              Expanded To 3 Co-Founders · Direct Engineering
+              100% Technology Focus · Websites, Software Products &amp; AI Agents
             </p>
             <Link
-              href="/founders"
+              href="/services"
               className="text-white font-black text-xs uppercase tracking-wider hover:text-[#FFD700] underline underline-offset-4"
             >
-              Meet The Team →
+              Explore All 10 Tech Services →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y-4 sm:divide-y-0 sm:divide-x-4 divide-black">
-            {founders.map((f) => (
-              <motion.a
-                key={f.id}
-                href={f.socials.linkedin || "/founders"}
-                target={f.socials.linkedin ? "_blank" : undefined}
-                rel={f.socials.linkedin ? "noopener noreferrer" : undefined}
-                whileHover={{ backgroundColor: "#FFD700" }}
-                transition={{ duration: 0.15 }}
-                className="p-4 sm:p-5 flex items-center gap-4 group transition-colors"
+            {[
+              {
+                tag: "01 · CUSTOM WEBSITES",
+                title: "Next.js & 3D Web",
+                sub: "Free 48H interactive prototype · Core Web Vitals & GEO",
+                href: "/solutions/free-website-prototype",
+              },
+              {
+                tag: "02 · SOFTWARE PRODUCTS",
+                title: "SaaS, Apps & Tools",
+                sub: "Custom portals, APIs, PostgreSQL & iOS/Android mobile apps",
+                href: "/services/custom-saas-platforms",
+              },
+              {
+                tag: "03 · AUTONOMOUS AI",
+                title: "Custom AI Agents",
+                sub: "24/7 WhatsApp Cloud API, RAG knowledge & workflow automation",
+                href: "/solutions/ai",
+              },
+            ].map((pillar) => (
+              <Link
+                key={pillar.tag}
+                href={pillar.href}
+                className="p-4 sm:p-5 block hover:bg-[#FFD700] transition-colors group"
               >
-                <div className="relative w-16 h-16 border-4 border-black rounded-full overflow-hidden bg-white shrink-0 shadow-[3px_3px_0px_#000]">
-                  <Image src={f.avatar} alt={f.name} fill sizes="64px" className="object-cover" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-black text-sm sm:text-base uppercase tracking-tight text-black truncate">
-                    {f.name}
-                  </p>
-                  <p className="font-bold text-[11px] bg-black text-white px-2 py-0.5 mt-1 inline-block">
-                    {f.department}
-                  </p>
-                </div>
-              </motion.a>
+                <span className="inline-block font-black text-[11px] bg-black text-[#FFD700] px-2 py-0.5 mb-2 uppercase tracking-wider">
+                  {pillar.tag}
+                </span>
+                <p className="font-black text-base sm:text-lg uppercase tracking-tight text-black">
+                  {pillar.title} →
+                </p>
+                <p className="font-bold text-xs text-black/75 mt-1">{pillar.sub}</p>
+              </Link>
             ))}
           </div>
         </motion.div>

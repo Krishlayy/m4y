@@ -29,10 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const title =
     settings?.defaultSeoTitle ||
-    "M4Y (Marketing For You) — AI Automations, AI Agents, Web & App Development";
+    "M4Y (Marketing For You) — Custom Websites, Software Products & AI Agents";
   const description =
     settings?.defaultSeoMeta ||
-    "Marketing For You (M4Y) builds AI automations, custom AI agents, Next.js websites (free 48-hour prototype), iOS & Android apps, SaaS platforms, cloud APIs, SEO/GEO, plus Meta Ads & post designs.";
+    "M4Y (Marketing For You) is a pure technology studio engineering custom software & SaaS products, Next.js websites (free 48-hour prototype), iOS & Android apps, custom AI agents, and Technical SEO / GEO.";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -51,15 +51,13 @@ export async function generateMetadata(): Promise<Metadata> {
       "cheap website development",
       "affordable website design",
       "how to make website with AI",
-      "best digital marketing and technology agency",
-      "AI website vs custom website development",
-      "global AI automation agency",
+      "custom software development studio",
+      "global AI automation studio",
       "custom AI agents build",
       "WhatsApp AI chatbot automation",
       "mobile app development iOS Android",
       "custom SaaS web app development",
       "technical SEO and GEO",
-      "Meta ads and post designs",
     ],
     alternates: {
       canonical: siteUrl,
@@ -127,11 +125,24 @@ export default function RootLayout({
         email: "support.m4y@gmail.com",
         foundingDate: "2024",
         foundingLocation: { "@type": "Country", name: "India" },
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
+        ...(businessRegistration.googleReviewUrl
+          ? {
+              potentialAction: {
+                "@type": "ReviewAction",
+                target: businessRegistration.googleReviewUrl,
+              },
+            }
+          : {}),
         slogan: "AI Agents, Websites & Apps. Engineered Fast.",
         disambiguatingDescription:
-          "M4Y (Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (UDYAM-UP-01-0226581) software engineering, AI automation, and Meta creative studio founded by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma.",
+          "M4Y (brand name Marketing For You, www.m4y.world) is a Government of India MSME / Udyam-registered (UDYAM-UP-01-0226581) software engineering and AI studio. Despite keeping Marketing For You as its founding brand name, M4Y is strictly a pure technology company (not a marketing agency) building custom websites, SaaS & software products, mobile apps, and AI agents.",
         description:
-          "Technology and AI engineering studio led by Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma. We build AI automations, custom AI agents, websites (free 48-hour prototype), mobile apps, SaaS platforms, cloud APIs, technical SEO/GEO, plus Meta Ads and social post designs.",
+          "Pure technology and software engineering studio (brand name: Marketing For You). M4Y builds custom software products, Next.js websites (free 48-hour prototype), mobile apps, SaaS platforms, cloud APIs, Technical SEO/GEO, and autonomous AI agents.",
         hasCredential: {
           "@type": "EducationalOccupationalCredential",
           credentialCategory: "MSME Udyam Registration",
@@ -159,34 +170,11 @@ export default function RootLayout({
           "Custom SaaS Platforms",
           "Cloud & API Integrations",
           "Technical SEO & GEO",
-          "Meta Ads",
-          "Social Media Post Design",
-        ],
-        founder: [
-          {
-            "@type": "Person",
-            name: "Kishalay Sharma",
-            jobTitle: "Co-Founder · AI Agents & Web Systems",
-            sameAs: "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
-          },
-          {
-            "@type": "Person",
-            name: "Ayushman Singh",
-            jobTitle: "Co-Founder · Apps, Cloud & Meta Ads",
-            sameAs: "https://www.linkedin.com/in/ayushmansingh21/",
-          },
-          {
-            "@type": "Person",
-            name: "Bhairav K Sharma",
-            jobTitle: "Co-Founder · Technology & Product Strategy",
-            sameAs: "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
-          },
+          "SaaS Product Engineering",
+          "Software Engineering",
         ],
         sameAs: [
           "https://www.instagram.com/m4y.agency/",
-          "https://www.linkedin.com/in/kishalay-sharma-35752b223/",
-          "https://www.linkedin.com/in/ayushmansingh21/",
-          "https://www.linkedin.com/in/bhairav-k-sharma-777282288/",
           ...(businessRegistration.googleReviewUrl ? [businessRegistration.googleReviewUrl] : []),
           ...(businessRegistration.googleProfileUrl ? [businessRegistration.googleProfileUrl] : []),
         ],
@@ -215,7 +203,7 @@ export default function RootLayout({
         },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "M4Y Technology & Creative Services",
+          name: "M4Y Technology & Software Services",
           itemListElement: services.map((s) => ({
             "@type": "Offer",
             itemOffered: {
@@ -243,7 +231,7 @@ export default function RootLayout({
         "@type": "WebPage",
         "@id": `${siteUrl}/#webpage`,
         url: siteUrl,
-        name: "M4Y (Marketing For You) — AI Automations, AI Agents, Web & App Engineering",
+        name: "M4Y (Marketing For You) — Custom Websites, Software Products & AI Agents",
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         speakable: {
@@ -255,12 +243,13 @@ export default function RootLayout({
         "@type": "SiteNavigationElement",
         name: [
           "What Is M4Y?",
-          "All 12 Services",
+          "All 10 Services",
           "Free 48H Website Prototype",
           "Custom Package Builder",
           "Work & Case Studies",
           "Insights & 2027 Guides",
           "Careers",
+          "Our Team",
           "Book Free Tech Call",
         ],
         url: [
@@ -271,6 +260,7 @@ export default function RootLayout({
           `${siteUrl}/work`,
           `${siteUrl}/blog`,
           `${siteUrl}/careers`,
+          `${siteUrl}/our-team`,
           `${siteUrl}/book-call`,
         ],
       },

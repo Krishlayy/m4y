@@ -245,7 +245,7 @@ ${data.message}
     ]);
 
     const whatsappUrl = buildWhatsAppRedirectUrl([
-      `Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I just submitted a ${formLabel} on m4y.world:`,
+      `Hi M4Y Engineering Team! I just submitted a ${formLabel} on m4y.world:`,
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       data.phone ? `Phone: ${data.phone}` : "",
@@ -357,7 +357,7 @@ export async function submitLead(formData: FormData) {
     ]);
 
     const whatsappUrl = buildWhatsAppRedirectUrl([
-      "Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I submitted a lead on m4y.world:",
+      "Hi M4Y Engineering Team! I submitted a lead on m4y.world:",
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       data.company ? `Company: ${data.company}` : "",
@@ -470,7 +470,7 @@ export async function submitStrategyCall(formData: FormData) {
     ]);
 
     const whatsappUrl = buildWhatsAppRedirectUrl([
-      "Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I just booked a free 15-min tech call on m4y.world:",
+      "Hi M4Y Engineering Team! I just booked a free 15-min tech call on m4y.world:",
       `Name: ${data.name}`,
       `Business: ${data.business}`,
       `WhatsApp: ${data.phone}`,
@@ -551,7 +551,7 @@ export async function submitEmailCapture(formData: FormData) {
     ]);
 
     const whatsappUrl = buildWhatsAppRedirectUrl([
-      `Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I requested a custom 48H prototype roadmap on m4y.world.`,
+      `Hi M4Y Engineering Team! I requested a custom 48H prototype roadmap on m4y.world.`,
       `My Email: ${cleanEmail}`,
     ]);
 
@@ -679,7 +679,7 @@ export async function submitCareerApplication(formData: FormData) {
     ]);
 
     const whatsappUrl = buildWhatsAppRedirectUrl([
-      `Hi M4Y Team (Kishalay, Ayushman & Bhairav K Sharma)! I just applied on m4y.world/careers:`,
+      `Hi M4Y Engineering Team! I just applied on m4y.world/careers:`,
       `Name: ${data.name}`,
       `Role: ${data.role}`,
       `Portfolio / GitHub: ${data.portfolioUrl}`,

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Phone, Mail, Sparkles, PackagePlus, ShieldCheck, Star } from "lucide-react";
-import { InstagramIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { InstagramIcon } from "@/components/ui/BrandIcons";
 import M4YLogo from "@/components/ui/M4YLogo";
 import { businessRegistration } from "@/data/business";
 
@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white pb-12 overflow-hidden relative border-t-4 border-black">
       <div className="w-full bg-[#FFD700] text-black border-b-4 border-black py-3 px-6 text-center font-black text-xs sm:text-sm uppercase tracking-widest">
-        AI Automations • Custom AI Agents • Websites &amp; Apps • SaaS &amp; Cloud • Meta Ads &amp; Post Designs
+        Custom Software Products • Next.js Websites &amp; Apps • Custom AI Agents • Cloud &amp; Technical SEO / GEO
       </div>
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 relative z-10">
@@ -28,7 +28,7 @@ export default function Footer() {
               </span>
             </h2>
             <p className="text-base sm:text-lg font-bold text-white/75 max-w-xl mb-6">
-              Work directly with Kishalay, Ayushman &amp; Bhairav K Sharma for AI automations, AI agents, websites, mobile apps, and focused Meta Ads &amp; post designs.
+              Partner directly with M4Y&apos;s engineering team to build custom websites, SaaS &amp; software products, mobile apps, and autonomous AI agents—100% focused on technology.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a
@@ -75,7 +75,7 @@ export default function Footer() {
               <M4YLogo variant="dark" responsiveTagline={false} />
             </div>
             <p className="text-sm font-bold text-white/65 leading-relaxed mb-5">
-              Technology &amp; AI engineering studio building automations, AI agents, websites, mobile apps, SaaS, plus Meta Ads &amp; post designs.
+              Pure software &amp; AI engineering studio (brand name: Marketing For You) building websites, custom software products, mobile apps, AI agents, and cloud systems.
             </p>
             <div className="flex flex-col items-start gap-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 border-2 border-white/20 text-xs font-bold text-white/85">
@@ -113,7 +113,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 font-bold text-sm sm:text-base">
               <li>
                 <Link href="/services" className="text-white/90 hover:text-[#FFD700] transition-colors">
-                  All 12 Services →
+                  All 10 Tech Services →
                 </Link>
               </li>
               <li>
@@ -132,13 +132,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/solutions/app-development" className="text-white/90 hover:text-[#FFD700] transition-colors">
-                  Mobile Apps (iOS &amp; Android) →
+                <Link href="/services/custom-saas-platforms" className="text-white/90 hover:text-[#FFD700] transition-colors">
+                  Custom Software &amp; SaaS →
                 </Link>
               </li>
               <li>
-                <Link href="/solutions/meta-ads" className="text-white/90 hover:text-[#FFD700] transition-colors">
-                  Meta Ads &amp; Post Designs →
+                <Link href="/solutions/app-development" className="text-white/90 hover:text-[#FFD700] transition-colors">
+                  Mobile Apps (iOS &amp; Android) →
                 </Link>
               </li>
             </ul>
@@ -176,7 +176,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/about" className="text-white/90 hover:text-[#FFD700] transition-colors">
-                  About &amp; 3 Founders →
+                  About M4Y Studio →
                 </Link>
               </li>
               <li>
@@ -189,41 +189,35 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs font-black text-white/45 uppercase tracking-widest mb-5">
-              Founders &amp; Channels
+              Connect &amp; Studio
             </h4>
             <div className="flex flex-col gap-3">
-              <a
-                href="https://www.linkedin.com/in/kishalay-sharma-35752b223/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold bg-white text-black px-3 py-2 border-2 border-black hover:bg-[#FFD700] transition-colors"
+              <Link
+                href="/book-call"
+                className="inline-flex items-center justify-between text-sm font-black bg-[#FFD700] text-black px-3.5 py-2.5 border-2 border-white hover:bg-[#FF3B00] hover:text-white transition-colors"
               >
-                <LinkedinIcon className="w-4 h-4 text-[#0077B5]" />
-                <span>Kishalay Sharma ↗</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ayushmansingh21/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold bg-white text-black px-3 py-2 border-2 border-black hover:bg-[#FFD700] transition-colors"
+                <span>Free 48H Prototype Call</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/tools/website-cost-calculator"
+                className="inline-flex items-center justify-between text-sm font-bold bg-white text-black px-3.5 py-2 border-2 border-black hover:bg-[#FFD700] transition-colors"
               >
-                <LinkedinIcon className="w-4 h-4 text-[#0077B5]" />
-                <span>Ayushman Singh ↗</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bhairav-k-sharma-777282288/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold bg-[#CCFF00] text-black px-3 py-2 border-2 border-black hover:bg-[#FFD700] transition-colors"
+                <span>Cost Calculator</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/our-team"
+                className="inline-flex items-center justify-between text-sm font-bold bg-white/10 text-white px-3.5 py-2 border-2 border-white/25 hover:border-[#FFD700] hover:text-[#FFD700] transition-colors"
               >
-                <LinkedinIcon className="w-4 h-4 text-[#0077B5]" />
-                <span>Bhairav K Sharma ↗</span>
-              </a>
+                <span>Our Team</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
               <a
                 href="https://www.instagram.com/m4y.agency/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold bg-white/10 text-white px-3 py-2 border-2 border-white/25 hover:border-[#FFD700] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-bold bg-white/10 text-white px-3.5 py-2 border-2 border-white/25 hover:border-[#FFD700] transition-colors"
               >
                 <InstagramIcon className="w-4 h-4 text-[#FFD700]" />
                 <span>@m4y.agency</span>
@@ -241,6 +235,19 @@ export default function Footer() {
             <Link href="/what-is-m4y" className="hover:text-white transition-colors">
               What is M4Y?
             </Link>
+            <Link href="/our-team" className="hover:text-white transition-colors">
+              Our Team
+            </Link>
+            {businessRegistration.googleReviewUrl && (
+              <a
+                href={businessRegistration.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#FFD700] transition-colors"
+              >
+                Google Reviews ↗
+              </a>
+            )}
             <Link href="/careers" className="hover:text-white transition-colors">
               Careers
             </Link>

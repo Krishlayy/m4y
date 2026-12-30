@@ -45,7 +45,7 @@ export default function ContactPage() {
               Talk directly with us.
             </h1>
             <p className="text-lg sm:text-xl font-bold text-black/85">
-              Direct access to Kishalay, Ayushman &amp; Bhairav K Sharma for AI, web, app, and Meta creative builds.
+              Direct engineering communication for custom websites, software products, mobile apps, and AI agents.
             </p>
           </div>
         </section>
@@ -193,7 +193,7 @@ export default function ContactPage() {
                       rows={4}
                       required
                       disabled={status === "loading"}
-                      placeholder="Tell us what you want to build (AI agent, automation, website, app, or Meta ads/designs)..."
+                      placeholder="Tell us what you want to build (custom software, SaaS, website, mobile app, or AI agent)..."
                       className="w-full border-4 border-black p-4 text-base font-bold bg-[#F4F4F5] focus:bg-white resize-none"
                     />
                   </div>

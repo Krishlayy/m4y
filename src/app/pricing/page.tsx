@@ -10,9 +10,9 @@ import { faqs } from "@/data/faqs";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Custom Packages & Service Builder — AI, Web, Apps & Meta Ads | M4Y",
+  title: "Custom Packages & Software Scope Builder — Web, SaaS, Apps & AI | M4Y",
   description:
-    "Build your own custom technology package at M4Y (Marketing For You). Mix AI automations, AI agents, Next.js websites (free 48H prototype), mobile apps, SaaS, SEO/GEO, and Meta Ads.",
+    "Build your own custom software and technology package at M4Y (Marketing For You). Mix custom SaaS, AI agents, Next.js websites (free 48H prototype), mobile apps, and Technical SEO/GEO.",
   alternates: {
     canonical: `${getSiteUrl()}/pricing`,
   },

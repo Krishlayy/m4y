@@ -8,9 +8,9 @@ import { getSiteUrl } from "@/lib/site-url";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Case Studies & Tech Blueprints | M4Y — Marketing For You",
+  title: "Case Studies & Engineering Blueprints | M4Y — Marketing For You",
   description:
-    "Explore M4Y engineering case studies: WhatsApp AI agents, workflow automation, Next.js web platforms, mobile apps, and Meta creative systems.",
+    "Explore M4Y engineering case studies: WhatsApp AI agents, workflow automation, Next.js web platforms, mobile apps, and custom SaaS software.",
   alternates: {
     canonical: `${getSiteUrl()}/case-studies`,
   },
@@ -36,7 +36,7 @@ export default async function CaseStudiesPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl font-bold text-black/85 max-w-2xl">
-              How we replace slow manual work with AI agents, websites, mobile apps, and focused Meta creatives.
+              How we replace slow manual work with custom software, Next.js websites, mobile apps, and autonomous AI agents.
             </p>
           </div>
         </section>

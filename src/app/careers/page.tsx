@@ -9,16 +9,16 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo-schema";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Careers at M4Y — Build AI Agents, Next.js WebGL & Apps",
+  title: "Careers at M4Y — Build Software Products, Next.js Web & AI Agents",
   description:
-    "Join M4Y (Marketing For You), a Govt. of India MSME / Udyam registered technology and AI engineering studio. Open remote roles in AI agents, Next.js, Three.js, React Native, Meta creative, and paid internships.",
+    "Join M4Y (Marketing For You), a Govt. of India MSME / Udyam registered software and AI engineering studio. Open remote roles in AI agents, Next.js, custom SaaS, React Native, product UI/UX, and paid internships.",
   alternates: {
     canonical: `${getSiteUrl()}/careers`,
   },
   openGraph: {
-    title: "Careers | M4Y — Marketing For You",
+    title: "Careers | M4Y — Software, Web & AI Studio",
     description:
-      "Work directly with Kishalay Sharma, Ayushman Singh & Bhairav K Sharma building AI automations, Next.js websites, mobile apps & Meta creatives.",
+      "Build production custom software products, AI agents, Next.js websites, and mobile apps at M4Y.",
     url: `${getSiteUrl()}/careers`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Careers" }],
   },
@@ -85,13 +85,13 @@ export default function CareersPage() {
               CAREERS AT M4Y · REMOTE &amp; MSME REGISTERED
             </div>
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter leading-[0.95] mb-6">
-              Ship Real AI &amp; Web Tech{" "}
+              Ship Real Software &amp; AI{" "}
               <span className="bg-white px-3 py-1 border-4 border-black inline-block mt-2">
-                With the Founders.
+                With Zero Fluff.
               </span>
             </h1>
             <p className="text-lg sm:text-xl font-bold max-w-3xl mx-auto text-black/85 mb-9 leading-relaxed">
-              No corporate layers, no endless resume filters. Build production AI agents, Next.js + Three.js experiences, mobile apps, and high-converting Meta creatives directly alongside Kishalay, Ayushman &amp; Bhairav K Sharma.
+              No corporate layers, no endless resume filters. Build custom software products, production AI agents, Next.js + Three.js websites, and mobile apps directly alongside M4Y&apos;s engineering team.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a href="#open-roles" className="btn-primary text-base">
@@ -99,7 +99,7 @@ export default function CareersPage() {
                 <ArrowDown className="w-5 h-5 ml-2" />
               </a>
               <Link href="/about" className="btn-outline text-base">
-                Meet the 3 Co-Founders
+                About M4Y Studio
               </Link>
             </div>
           </div>

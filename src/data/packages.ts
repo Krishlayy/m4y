@@ -13,7 +13,7 @@ export interface Package {
   isRecommended: boolean;
   badge?: string;
   gradient: string;
-  category: "ai" | "web-app" | "marketing";
+  category: "ai" | "web-app" | "cloud";
 }
 
 export const packages: Package[] = [
@@ -39,7 +39,7 @@ export const packages: Package[] = [
       "Full Git Repository Ownership",
     ],
     timeline: "1–2 weeks",
-    support: "Direct Founding Team Access",
+    support: "Direct Engineering Team Access",
     isRecommended: false,
     gradient: "from-[#0044FF] to-[#FFD700]",
     category: "web-app",
@@ -100,30 +100,30 @@ export const packages: Package[] = [
     category: "web-app",
   },
   {
-    id: "meta-ads-designs",
-    name: "Meta Ads & Post Designs",
-    slug: "meta-ads-designs",
-    tagline: "Focused digital marketing: creatives + Instagram/Facebook ads only",
+    id: "custom-software-cloud",
+    name: "Custom Software, APIs & Cloud",
+    slug: "custom-software-cloud",
+    tagline: "Internal business software, CRM integrations & scalable cloud APIs",
     price: "Custom Package",
     period: "tailored scope",
     description:
-      "Clean social media post designs, ad creatives, and Meta (Instagram & Facebook) ad campaigns driving direct WhatsApp or web leads.",
+      "Custom REST/GraphQL backends, ERP/payment connectors, AWS & Cloudflare infrastructure, and real-time analytics dashboards.",
     features: [
-      "Custom social post & carousel designs",
-      "Meta Ads setup & ongoing optimization",
-      "Scroll-stopping static & motion ad creatives",
-      "Meta Pixel & Conversions API tracking",
-      "Weekly plain-English results summary",
+      "Custom REST & GraphQL API engineering",
+      "Razorpay, Stripe, ERP & webhook integrations",
+      "AWS, Cloudflare & Vercel cloud deployments",
+      "Real-time BI dashboards & SQL pipelines",
+      "Automated backups & security hardening",
     ],
     deliverables: [
-      "Custom Post & Ad Creative Pack",
-      "Managed Instagram & Facebook Campaigns",
-      "Weekly Lead & Ad Tracking Report",
+      "Production Cloud API & Backend",
+      "Unified Internal Ops Dashboard",
+      "Architecture & API Documentation",
     ],
-    timeline: "Launch in 4 days",
-    support: "Direct WhatsApp Updates",
+    timeline: "1–3 weeks",
+    support: "Direct Engineering Updates",
     isRecommended: false,
     gradient: "from-[#FF3B00] to-[#FFD700]",
-    category: "marketing",
+    category: "cloud",
   },
 ];

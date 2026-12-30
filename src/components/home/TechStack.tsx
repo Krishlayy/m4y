@@ -18,8 +18,8 @@ const tools = [
   { name: "PostgreSQL & Prisma", cat: "Backend" },
   { name: "AWS & Cloudflare", cat: "Cloud" },
   { name: "Schema.org & llms.txt", cat: "SEO / GEO" },
-  { name: "Meta Ads & CAPI", cat: "Meta Ads" },
-  { name: "Figma & Motion", cat: "Post Design" },
+  { name: "Docker & CI/CD", cat: "DevOps" },
+  { name: "Figma Systems", cat: "UI/UX Design" },
 ];
 
 const catColors: Record<string, string> = {
@@ -31,8 +31,8 @@ const catColors: Record<string, string> = {
   Backend: "bg-[#25D366] text-black",
   Cloud: "bg-white text-black",
   "SEO / GEO": "bg-[#FFD700] text-black",
-  "Meta Ads": "bg-[#FF3B00] text-white",
-  "Post Design": "bg-white text-black",
+  DevOps: "bg-[#FF3B00] text-white",
+  "UI/UX Design": "bg-white text-black",
 };
 
 export default function TechStack() {
@@ -52,7 +52,7 @@ export default function TechStack() {
             </h2>
           </div>
           <p className="text-base sm:text-lg font-bold text-white/75 max-w-md">
-            Production AI models, full-stack web &amp; mobile frameworks, cloud infrastructure, and focused Meta creative tools.
+            Production AI models, custom software backends, full-stack web &amp; mobile frameworks, and resilient cloud infrastructure.
           </p>
         </div>
 

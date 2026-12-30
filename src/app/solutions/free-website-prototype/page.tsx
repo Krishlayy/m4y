@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "What happens after I approve the free 48-hour prototype?",
-    a: "Kishalay Sharma, Ayushman Singh, and Bhairav K Sharma engineer the full Next.js site with Schema.org SEO, llms.txt for AI Search, WhatsApp Cloud API routing, and 100% source-code ownership.",
+    a: "Our engineering team builds the full production Next.js site with Schema.org SEO, llms.txt for AI Search, WhatsApp Cloud API routing, and 100% source-code ownership.",
   },
 ];
 

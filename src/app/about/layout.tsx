@@ -2,13 +2,13 @@ import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "About M4Y (Marketing For You) — Kishalay, Ayushman & Bhairav K Sharma",
+  title: "About M4Y (Marketing For You) — Pure Software, Web & AI Engineering Studio",
   description:
-    "Meet Kishalay Sharma, Ayushman Singh & Bhairav K Sharma—the co-founders engineering AI automations, custom AI agents, Next.js websites, mobile apps, SaaS, plus Meta Ads & post designs at M4Y.",
+    "M4Y (Marketing For You, m4y.world) kept its founding brand name while focusing 100% on technology: building custom websites, SaaS software products, mobile apps, and AI agents.",
   openGraph: {
-    title: "About Us | M4Y — Marketing For You",
+    title: "About M4Y | Software, Websites & AI Agents",
     description:
-      "Meet Kishalay Sharma, Ayushman Singh & Bhairav K Sharma—building AI automations, AI agents, websites, and mobile apps.",
+      "Pure technology & software engineering studio building custom software products, Next.js websites (free 48H prototype), mobile apps, and AI agents.",
     url: `${getSiteUrl()}/about`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y Logo" }],
   },

@@ -50,7 +50,7 @@ export default function CareerApplicationForm({
           Application Received!
         </h3>
         <p className="text-base font-bold text-black/80 max-w-md mx-auto mb-6 leading-relaxed">
-          Thanks for applying for <span className="underline">{appliedRole}</span>. Kishalay, Ayushman &amp; Bhairav review every builder pitch directly.
+          Thanks for applying for <span className="underline">{appliedRole}</span>. M4Y&apos;s engineering team reviews every builder pitch directly.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
@@ -238,12 +238,12 @@ export default function CareerApplicationForm({
           disabled={status === "submitting"}
           className="btn-primary w-full justify-center text-base py-4 disabled:opacity-50 cursor-pointer"
         >
-          {status === "submitting" ? "Submitting Application..." : "Submit Application to Founders"}
+          {status === "submitting" ? "Submitting Application..." : "Submit Application to Engineering Team"}
           <ArrowRight className="w-5 h-5 ml-2" />
         </button>
 
         <p className="text-center font-black text-xs text-black/55 uppercase tracking-wider">
-          Reviewed directly by Kishalay, Ayushman &amp; Bhairav · Zero ATS black hole
+          Reviewed directly by our engineering team · Zero ATS black hole
         </p>
       </form>
     </div>

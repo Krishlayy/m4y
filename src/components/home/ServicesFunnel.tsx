@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Bot, Code2, Megaphone, PackagePlus, Server } from "lucide-react";
+import { ArrowRight, Bot, Code2, Layers, PackagePlus, Server } from "lucide-react";
 import Link from "next/link";
 
 const capabilityBoxes = [
@@ -55,19 +55,19 @@ const capabilityBoxes = [
   },
   {
     number: "04",
-    title: "Meta Ads & Post Designs",
-    badge: "FOCUSED CREATIVE MARKETING",
+    title: "Custom Software & SaaS Products",
+    badge: "FULL-STACK PRODUCT ENGINEERING",
     bg: "bg-white",
     badgeClass: "bg-[#FF3B00] text-white",
-    desc: "Clean, high-contrast social post designs, carousels, and targeted Meta (Instagram & Facebook) ad campaigns—zero bloated agency retainers.",
+    desc: "Custom web software, multi-tenant SaaS platforms, booking engines, client portals, and internal operational tools engineered from scratch.",
     items: [
-      "Scroll-Stopping Social Post & Carousel Designs",
-      "Instagram & Facebook Meta Ad Campaigns",
-      "Direct Click-to-WhatsApp & Pixel CAPI Tracking",
+      "Custom SaaS Portals & Role-Based Dashboards",
+      "Subscription Billing, Razorpay/Stripe & Webhooks",
+      "Automated Testing, Auth & PostgreSQL Backends",
     ],
-    href: "/services/meta-ads",
-    cta: "Explore Ads & Designs",
-    icon: Megaphone,
+    href: "/services/custom-saas-platforms",
+    cta: "Explore Software Builds",
+    icon: Layers,
   },
 ];
 
@@ -81,9 +81,9 @@ export default function ServicesFunnel() {
               01 · WHAT WE BUILD
             </p>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] uppercase">
-              12 Tech Services.{" "}
+              10 Tech Services.{" "}
               <span className="bg-[#FFD700] px-2.5 border-4 border-black inline-block mt-1">
-                Custom Packages.
+                Custom Built.
               </span>
             </h2>
           </div>
@@ -94,7 +94,7 @@ export default function ServicesFunnel() {
               Build Custom Package
             </Link>
             <Link href="/services" className="btn-primary text-sm sm:text-base">
-              View All 12 Services
+              View All 10 Services
               <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
           </div>

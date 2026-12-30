@@ -1,4 +1,4 @@
-export type CareerCategory = "Engineering & AI" | "Creative & Growth" | "Internships";
+export type CareerCategory = "Engineering & AI" | "Product Design" | "Internships";
 
 export interface CareerRole {
   id: string;
@@ -66,36 +66,36 @@ export const careerRoles: CareerRole[] = [
     accentBg: "bg-[#D0E5FF]",
   },
   {
-    id: "performance-creative-motion-designer",
-    title: "Performance Creative & Motion Designer",
-    category: "Creative & Growth",
-    type: "Full-Time / Freelance Retainer",
+    id: "product-uiux-3d-designer",
+    title: "Product UI/UX & Interactive Web Designer",
+    category: "Product Design",
+    type: "Full-Time / Contract",
     location: "Remote (India)",
     experience: "1–3 Years",
     summary:
-      "Design thumb-stopping Meta Ad creatives, carousel systems, product UI mockups, and punchy 15–30s motion reels built to convert attention into leads.",
-    stack: ["Figma", "After Effects / Premiere", "GSAP / Motion", "Meta Ad Specs", "Brand Typography"],
+      "Design clean, conversion-ready Figma design systems, SaaS dashboards, mobile app interfaces, and tactile web/3D interaction prototypes for software products.",
+    stack: ["Figma", "Design Systems", "Framer Motion", "Prototyping", "Responsive UI"],
     deliverables: [
-      "Produce scroll-stopping ad hooks, brand post kits, and high-CTR landing visuals",
-      "Rapidly iterate creative variations based on Meta Ads CTR & CPA feedback",
-      "Design clean social proof assets and interactive prototype visuals",
+      "Craft high-clarity UI systems for SaaS web apps, mobile apps, and custom websites",
+      "Build interactive component libraries and Figma prototypes ready for Next.js",
+      "Collaborate directly with frontend engineers on motion polish & accessibility",
     ],
     accentBg: "bg-white",
   },
   {
-    id: "tech-growth-seo-intern",
-    title: "AI Web & Technical SEO / Growth Intern",
+    id: "ai-web-technical-seo-intern",
+    title: "Software, AI & Technical SEO Engineering Intern",
     category: "Internships",
     type: "Paid Internship (3–6 Months + PPO)",
     location: "Remote (India)",
     experience: "Students / Fresh Grads with Proof of Work",
     summary:
-      "Learn hands-on engineering & growth directly alongside M4Y's 3 co-founders—shipping live client sites, schema/GEO optimizations, and automation workflows.",
-    stack: ["Next.js / HTML / CSS", "Technical SEO & GEO", "Prompt Workflows", "Content & Outreach"],
+      "Work hands-on alongside M4Y engineers—shipping live Next.js prototypes, SaaS features, Schema/GEO architecture, and AI agent workflows.",
+    stack: ["Next.js / TypeScript", "Technical SEO & GEO", "AI Workflows", "PostgreSQL"],
     deliverables: [
-      "Ship real client prototypes and SEO/GEO landing pages within your first 2 weeks",
-      "Assist with B2B outreach research, audit decks, and automation QA",
-      "Fast-track conversion to full-time role based on shipped output",
+      "Ship real website prototypes and software modules within your first 2 weeks",
+      "Assist with Schema.org JSON-LD audits, Core Web Vitals tuning, and QA",
+      "Fast-track conversion to full-time engineering role based on shipped output",
     ],
     accentBg: "bg-[#CCFF00]",
   },
@@ -119,10 +119,10 @@ export const careerRoles: CareerRole[] = [
 
 export const careerPerks = [
   {
-    badge: "01 · DIRECT ACCESS",
-    title: "Work Directly With Founders",
+    badge: "01 · DIRECT ENGINEERING",
+    title: "Zero Corporate Layers",
     description:
-      "Zero corporate layers or middle managers. You build alongside Kishalay, Ayushman & Bhairav from day one.",
+      "Work directly with the product engineering team from day one—fast code reviews, zero bloated management meetings.",
   },
   {
     badge: "02 · REMOTE-FIRST",
@@ -153,7 +153,7 @@ export const hiringSteps = [
   {
     step: "02",
     title: "15-Min Builder Chat",
-    detail: "Quick, zero-fluff conversation with a co-founder about what you built and how you think.",
+    detail: "Quick, zero-fluff conversation with our engineering team about what you built and how you think.",
   },
   {
     step: "03",

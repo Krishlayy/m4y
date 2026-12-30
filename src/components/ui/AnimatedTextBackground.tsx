@@ -42,7 +42,7 @@ export default function AnimatedTextBackground() {
           transition={{ ease: "linear", duration: 22, repeat: Infinity }}
           className="whitespace-nowrap font-black text-[8.5vw] leading-[0.88] text-black/[0.035] tracking-tighter w-[200vw] mt-4"
         >
-          SAAS • CLOUD APIS • TECHNICAL SEO • META ADS • SAAS • CLOUD APIS •
+          SAAS • CLOUD APIS • TECHNICAL SEO • AI AGENTS • SAAS • CLOUD APIS •
         </motion.div>
       </div>
 

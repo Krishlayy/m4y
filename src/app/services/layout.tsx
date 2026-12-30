@@ -4,11 +4,12 @@ import { services } from "@/data/services";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "12 Technology Services & Custom Packages — AI, Web, Apps & Meta Ads",
+  title: "10 Software, Web & AI Engineering Services | M4Y",
   description:
-    "Explore M4Y (Marketing For You) technology services: AI Automations, AI Agents, Website Development (free 48-hour prototype), iOS & Android Apps, Custom SaaS, Cloud APIs, E-Commerce, UI/UX, Technical SEO/GEO, BI Dashboards, Meta Ads & Post Designs.",
+    "Explore M4Y (Marketing For You) technology services: Custom Software & SaaS, AI Automations, AI Agents, Next.js Websites (free 48-hour prototype), iOS & Android Apps, Cloud APIs, E-Commerce, UI/UX, Technical SEO/GEO & BI Dashboards.",
   keywords: [
-    "AI automation agency India",
+    "custom software development",
+    "AI automation studio India",
     "custom AI agents build",
     "website development beyond AI builders",
     "get website for free prototype",
@@ -16,12 +17,11 @@ export const metadata: Metadata = {
     "mobile app development iOS Android",
     "custom SaaS development",
     "technical SEO and GEO",
-    "Meta ads and post design",
   ],
   openGraph: {
-    title: "12 Technology Services & Custom Packages | M4Y",
+    title: "10 Software, Web & AI Services | M4Y",
     description:
-      "AI automations, AI agents, Next.js websites (free 48H preview), mobile apps, SaaS, cloud APIs, SEO/GEO & Meta creatives.",
+      "Custom software, AI automations, AI agents, Next.js websites (free 48H preview), mobile apps, cloud APIs & Technical SEO/GEO.",
     url: `${getSiteUrl()}/services`,
     images: [{ url: "/logo.png", width: 800, height: 600, alt: "M4Y" }],
   },
@@ -41,7 +41,7 @@ export default function ServicesLayout({
       { name: "Services", path: "/services" },
     ]),
     buildItemListJsonLd({
-      name: "M4Y Technology & Creative Services",
+      name: "M4Y Software, Web & AI Engineering Services",
       items: services.map((s) => ({
         name: s.name,
         url: `/services/${s.slug}`,

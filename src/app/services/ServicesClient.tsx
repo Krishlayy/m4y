@@ -19,9 +19,9 @@ const solutionGuideChips = [
   { label: "Free 48H Website Prototype →", href: "/solutions/free-website-prototype" },
   { label: "Affordable Custom Builds →", href: "/solutions/affordable-website-design" },
   { label: "Make a Website with AI →", href: "/solutions/ai-website-builder" },
-  { label: "Tech + Meta Agency Guide →", href: "/solutions/best-tech-and-marketing-agency" },
+  { label: "AI Agents & Automations →", href: "/solutions/ai" },
   { label: "iOS & Android Apps →", href: "/solutions/app-development" },
-  { label: "Meta Ads & Post Designs →", href: "/solutions/meta-ads" },
+  { label: "Web & SaaS Engineering →", href: "/solutions/website" },
 ];
 
 export default function ServicesClient({ initialQuery = "" }: { initialQuery?: string }) {
@@ -63,13 +63,13 @@ export default function ServicesClient({ initialQuery = "" }: { initialQuery?: s
         <section className="px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 border-b-4 border-black bg-[#FFD700]">
           <div className="max-w-5xl mx-auto text-center">
             <p className="inline-block px-4 py-1.5 bg-black text-[#FFD700] font-black text-xs uppercase tracking-widest border-2 border-black mb-5">
-              12 TECHNOLOGIES &amp; CREATIVE SERVICES · M4Y
+              10 SOFTWARE, WEB &amp; AI SERVICES · M4Y
             </p>
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-6 text-black">
               Everything we engineer.
             </h1>
             <p className="text-lg sm:text-xl font-bold bg-white p-5 border-4 border-black shadow-[8px_8px_0_#000] max-w-3xl mx-auto mb-8">
-              Select the exact technologies you want—AI automations, AI agents, Next.js websites (free 48H preview), mobile apps, SaaS, cloud APIs, SEO/GEO, or Meta Ads &amp; post designs—and build your custom package.
+              Select the exact technologies you want—custom software &amp; SaaS, AI automations, AI agents, Next.js websites (free 48H preview), mobile apps, cloud APIs, or Technical SEO/GEO—and build your custom package.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href={packageHref} className="btn-primary text-base">
@@ -95,7 +95,7 @@ export default function ServicesClient({ initialQuery = "" }: { initialQuery?: s
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search AI agents, Next.js, free website, React Native, Meta Ads..."
+                placeholder="Search AI agents, SaaS software, Next.js website, React Native, PostgreSQL..."
                 aria-label="Search M4Y services and technologies"
                 className="w-full bg-transparent px-3 py-3.5 font-bold text-black placeholder:text-black/45 focus:outline-none text-sm sm:text-base"
               />
@@ -172,7 +172,7 @@ export default function ServicesClient({ initialQuery = "" }: { initialQuery?: s
                 }}
                 className="btn-primary text-sm"
               >
-                Show All 12 Services
+                Show All 10 Services
               </button>
             </div>
           ) : (
@@ -266,7 +266,7 @@ export default function ServicesClient({ initialQuery = "" }: { initialQuery?: s
                 : "Want a custom tech combination?"}
             </h2>
             <p className="text-lg font-bold mb-8 text-white/95">
-              Combine any AI agents, websites, mobile apps, or Meta creatives into one custom build plan.
+              Combine any custom software, AI agents, websites, or mobile apps into one custom build plan.
             </p>
             <Link
               href={packageHref}

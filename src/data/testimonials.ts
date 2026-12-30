@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
     company: "Kala Studio",
     industry: "D2C & Retail",
     quote:
-      "Our new interactive website loads in under a second and visitors immediately understand what we do. Their Meta post designs also lifted our click-through rate right away.",
+      "Our new interactive website loads in under a second and visitors immediately understand our product. Custom checkout and WhatsApp automation lifted conversions right away.",
     rating: 5,
     avatar: "/avatars/AK.png",
     gradient: "from-[#14B8A6] to-[#F97316]",

@@ -2,6 +2,9 @@ export const businessRegistration = {
   brandName: "M4Y — Marketing For You",
   legalName: "Marketing For You (M4Y)",
   domain: "https://www.m4y.world",
+  tagline: "Custom Websites, Software Products & AI Agents.",
+  positioning:
+    "M4Y (Marketing For You) is a pure technology and software engineering studio (not a marketing agency). We build custom software & SaaS products, high-speed Next.js websites (free 48-hour prototype), iOS & Android mobile apps, custom AI agents, and Technical SEO / GEO.",
   udyamRegistered: true,
   udyamBadgeLabel: "MSME · Udyam Registered Enterprise (Govt. of India)",
   /**

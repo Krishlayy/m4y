@@ -11,7 +11,6 @@ import { buildFaqJsonLd } from "@/lib/seo-schema";
 const ServicesFunnel = dynamic(() => import("@/components/home/ServicesFunnel"));
 const Approach = dynamic(() => import("@/components/home/Approach"));
 const TechStack = dynamic(() => import("@/components/home/TechStack"));
-const FoundersSection = dynamic(() => import("@/components/home/FoundersSection"));
 const SeoFaqPreview = dynamic(() => import("@/components/home/SeoFaqPreview"));
 const EmailCapture = dynamic(() => import("@/components/shared/EmailCapture"));
 
@@ -46,10 +45,7 @@ export default function Home() {
         {/* 05 — Core Tech Stack */}
         <TechStack />
 
-        {/* 06 — Direct Founders */}
-        <FoundersSection />
-
-        {/* 06B — Canonical Entity Profile for Humans, Google & AI Assistants */}
+        {/* 06 — Canonical Entity Profile for Humans, Google & AI Assistants */}
         <EntityDefinitionSection />
 
         {/* 07 — Search & AI FAQ Preview */}

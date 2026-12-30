@@ -46,7 +46,7 @@ export default function BookCallForm() {
           Redirecting to WhatsApp...
         </h3>
         <p className="text-base font-bold text-black/80 max-w-md mx-auto mb-8 leading-relaxed">
-          Kishalay, Ayushman &amp; Bhairav K Sharma received your call booking. Opening WhatsApp now to confirm your free 15-min slot...
+          M4Y&apos;s engineering team received your call booking. Opening WhatsApp now to confirm your free 15-min slot...
         </p>
         <a
           href={whatsappUrl}
@@ -145,8 +145,7 @@ export default function BookCallForm() {
             <option>Custom SaaS &amp; Web Platforms</option>
             <option>Cloud, DevOps &amp; API Integrations</option>
             <option>Technical SEO &amp; AI Search (GEO)</option>
-            <option>Meta Ads &amp; Social Post Designs</option>
-            <option>Custom Multi-Service Package</option>
+            <option>Custom Multi-Service Tech Package</option>
           </select>
         </div>
 
@@ -173,7 +172,7 @@ export default function BookCallForm() {
         </button>
 
         <p className="text-center font-black text-xs text-black/50 uppercase tracking-wider">
-          Direct founder review · Reply within 2 hours
+          Direct engineering review · Reply within 2 hours
         </p>
       </form>
     </div>

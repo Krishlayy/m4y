@@ -13,12 +13,12 @@ export default function AnnouncementBar() {
       <div className="flex items-center justify-center gap-3 px-10 py-2.5 text-center">
         <span className="w-2.5 h-2.5 bg-[#FFD700] rounded-full animate-pulse shrink-0" />
         <p className="font-black text-xs sm:text-sm uppercase tracking-wider">
-          AI Agents, Automations, Websites &amp; Apps —{" "}
+          Custom Websites, Software Products &amp; AI Agents —{" "}
           <Link
             href="/book-call"
             className="underline underline-offset-4 text-[#FFD700] hover:text-white transition-colors"
           >
-            Book a Free 15-Min Tech Call →
+            Claim a Free 48H Prototype →
           </Link>
         </p>
         <button
